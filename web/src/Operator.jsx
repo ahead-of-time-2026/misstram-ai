@@ -348,7 +348,7 @@ function Desk({ lang, setLang }) {
                     </details>
                   )}
                   <p className="metriques">
-                    <span>{t("Coût", "Cost")} <b>{run.cost_eur != null ? `${run.cost_eur.toLocaleString(lang === "en" ? "en-GB" : "fr-FR")} €` : "–"}</b></span>
+                    <span>{t("Coût", "Cost")} <b>{run.cost_usd != null ? `${run.cost_usd.toLocaleString(lang === "en" ? "en-GB" : "fr-FR")} $` : "–"}</b></span>
                     <span>{t("Temps", "Time")} <b>{run.latency_ms != null ? `${(run.latency_ms / 1000).toLocaleString(lang === "en" ? "en-GB" : "fr-FR")} s` : "–"}</b></span>
                     {run.langfuse_trace_url ? <a href={run.langfuse_trace_url} target="_blank" rel="noreferrer">{t("Trace Langfuse", "Langfuse trace")}</a> : <span>{t("Trace Langfuse : à venir", "Langfuse trace: to come")}</span>}
                   </p>
@@ -509,7 +509,7 @@ function localRun(sc, crowd, summary, t) {
   const steps = [{ agent: "forecast", tool: "forecast_station_days", args: { model: summary.model.replace("mistralai/", "") },
     sql: "-- requête type, pas celle de ce run\nSELECT station_id, day, sum(nb_vald) AS entries FROM ridership_daily GROUP BY station_id, day",
     timestral_call: `forecaster.forecast(context, prediction_length=${summary.horizon_days})` }];
-  return { trigger, plan, steps, cost_eur: null, latency_ms: null, langfuse_trace_url: null };
+  return { trigger, plan, steps, cost_usd: null, latency_ms: null, langfuse_trace_url: null };
 }
 
 function StationDetail({ r, summary, day, date, onBack }) {

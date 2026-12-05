@@ -1,6 +1,7 @@
 """FastAPI app: traveler, operator and supervision endpoints. See docs/contracts.md."""
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -12,6 +13,8 @@ from common.models import (
     Decision, DecisionRequest, Disruption, Proposal, RouteRequest, RouteResponse,
     RunSummary, StationCrowd,
 )
+
+PARIS = ZoneInfo("Europe/Paris")
 
 # Proposals seen by this process (from the operator agent or the stubs).
 PROPOSALS: dict[str, Proposal] = {}
@@ -62,8 +65,13 @@ def health() -> dict:
 
 @app.get("/api/stations/crowd", response_model=list[StationCrowd])
 def stations_crowd(at: datetime | None = None):
-    """Crowd forecast per station (mock data until the forecast module serves it)."""
-    return agents_bridge.mock_crowd()
+    """Crowd forecast per station for one hour: Timestral hourly quantiles of the widest run of that day."""
+    if config.USE_STUBS:
+        return agents_bridge.mock_crowd()
+    at = at or datetime.now(PARIS)
+    if at.tzinfo is not None:
+        at = at.astimezone(PARIS).replace(tzinfo=None)
+    return _safe(store.load_crowd, at, default=[])
 
 
 @app.post("/api/route", response_model=RouteResponse)
@@ -137,7 +145,10 @@ def operator_trigger(body: TriggerRequest):
 def get_run(run_id: str):
     stored = _safe(store.load_agent_outputs, "run_summary", run_id, default=[])
     if stored:
-        return RunSummary.model_validate(stored[0])
+        payload = stored[0]
+        if "cost_eur" in payload:  # runs stored before the USD rename (prices were already USD)
+            payload["cost_usd"] = payload.pop("cost_eur")
+        return RunSummary.model_validate(payload)
     if config.USE_STUBS:
         return agents_bridge.mock_run().model_copy(update={"run_id": run_id})
     raise HTTPException(404, "Unknown run")
