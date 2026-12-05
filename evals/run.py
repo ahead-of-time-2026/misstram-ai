@@ -3,6 +3,8 @@
 Usage: uv run python -m evals.run [--only name1,name2]
 """
 import argparse
+import logging
+import time
 import uuid
 from datetime import timedelta
 from pathlib import Path
@@ -56,6 +58,17 @@ def score_scenario(scenario: Scenario) -> dict:
             "cost_eur": summary.cost_eur if summary else 0.0, "judge_cost_eur": judge_cost}
 
 
+def score_with_retry(scenario: Scenario, attempts: int = 3) -> dict | None:
+    """Retry a scenario after transient API errors; skip it (and say so) when it keeps failing."""
+    for attempt in range(1, attempts + 1):
+        try:
+            return score_scenario(scenario)
+        except Exception as error:
+            logging.warning("%s failed (attempt %d/%d): %s", scenario.name, attempt, attempts, str(error)[:160])
+            time.sleep(30)
+    return None
+
+
 def store(results: list[dict]) -> None:
     client = get_client()
     for statement in SQL_FILE.read_text().split(";"):
@@ -98,7 +111,9 @@ def main() -> None:
     for scenario in SCENARIOS:
         if names and scenario.name not in names:
             continue
-        result = score_scenario(scenario)
+        result = score_with_retry(scenario)
+        if result is None:
+            continue
         print(result["scenario"], result["rules"], result["judge"], f"{result['latency_ms']}ms", flush=True)
         results.append(result)
     tracing.flush()
