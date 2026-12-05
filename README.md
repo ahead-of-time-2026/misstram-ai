@@ -8,7 +8,7 @@ out until a human approves it.
 Built at the "Ahead of Time" hackathon (Mistral AI x ClickHouse, Paris, 5 December 2026) by Guillaume, Greg, Lenny,
 Derek and Noah.
 
-Demo video: _to be added at submission_ · Langfuse project: [cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb](https://cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb) ·
+Demo video: [watch](https://github.com/ahead-of-time-2026/paris-crowd-forecast/blob/main/docs/videos/misstram-demo.mp4) · Langfuse project: [cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb](https://cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb) ·
 Example run: [operator run with line 9 closed](https://cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb/traces/382c8da7cf4cc402be67c9da8eeb649e)
 
 ## How it works
