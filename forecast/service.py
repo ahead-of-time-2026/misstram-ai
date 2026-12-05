@@ -68,7 +68,7 @@ def build_tensors(context: pd.DataFrame, covariates: pd.DataFrame, station_ids: 
     used = [c for c in KNOWN_COVARIATES if with_events or c not in EVENT_COVARIATES]
     ctx = np.full((len(station_ids), t), np.nan, dtype=np.float32)
     known = np.zeros((len(station_ids), len(used), len(days)), dtype=np.float32)
-    codes = np.tile(days.dayofweek.to_numpy(dtype=np.float64), (len(station_ids), 1, 1))
+    codes = np.tile(days.day_of_week.to_numpy(dtype=np.float64), (len(station_ids), 1, 1))
     context = context.assign(day=pd.to_datetime(context["day"]))
     covariates = covariates.assign(day=pd.to_datetime(covariates["day"]))
     for i, sid in enumerate(station_ids):
@@ -170,3 +170,15 @@ def anomaly_score(station_id: int, day: date, actual: float, run_id: str | None 
     values = df.iloc[0][QUANTILE_COLUMNS].to_numpy(dtype=float)
     level = float(np.interp(actual, values, QUANTILE_LEVELS))
     return {"level": level, "is_anomaly": bool(actual < values[0] or actual > values[-1])}
+
+
+if __name__ == "__main__":
+    import argparse
+
+    p = argparse.ArgumentParser(prog="forecast", description="Forecast the venue stations and store the rows.")
+    p.add_argument("--start", type=date.fromisoformat, default=date.today())
+    p.add_argument("--days", type=int, default=14)
+    p.add_argument("--model", default="28M", help="5M, 28M, 123M or 209M")
+    args = p.parse_args()
+    venues = clickhouse.query_df("SELECT DISTINCT toString(station_id) AS station_id FROM venue_stations")
+    print("run_id", forecast_station_days(venues["station_id"].tolist(), args.start, args.days, model=args.model))

@@ -4,13 +4,17 @@ ingest:
 	uv run python -m ingest.run
 
 covariates:
-	uv run python -m forecast.covariates
+	uv run python -m sources.weather
+	uv run python -m sources.calendar
+	uv run python -m sources.events
 
 forecast:
 	uv run python -m forecast.service
 
+MODEL ?= 209M
+
 backtest:
-	uv run python -m backtest.run --start $(START) --end $(END)
+	uv run python -m backtest.run --start $(START) --end $(END) --model $(MODEL)
 
 api:
 	uv run uvicorn api.main:app --reload --port 8000
