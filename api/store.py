@@ -47,6 +47,8 @@ def save_sandbox_message(run_id: str, proposal_id: str, kind: str, payload: dict
 
 
 def save_disruption(line: str, from_station: str, to_station: str, ts: datetime) -> None:
+    """Store an injected incident. `ts` is sent timezone-aware (UTC) so ClickHouse never reads it as local time."""
+    ts = ts.replace(tzinfo=timezone.utc) if ts.tzinfo is None else ts.astimezone(timezone.utc)
     _insert(
         "disruptions",
         ["ts", "line", "from_station", "to_station", "source"],
@@ -81,3 +83,16 @@ def load_decisions() -> dict[str, str]:
         "FROM operator_decisions GROUP BY proposal_id"
     ).result_rows
     return {row[0]: row[1] for row in rows}
+
+
+def load_crowd(at: datetime) -> list[dict]:
+    """Hourly crowd per station at `at` (Paris time) from the run of that day covering the most stations."""
+    from forecast.hourly import hourly_crowd
+
+    rows = get_client().query(
+        "SELECT run_id FROM forecasts WHERE target_day = {d:Date} AND source = 'timestral' "
+        "AND isNotNull(target_hour) GROUP BY run_id ORDER BY uniqExact(station_id) DESC, max(created_at) DESC "
+        "LIMIT 1", parameters={"d": at.date()}).result_rows
+    if not rows:
+        return []
+    return hourly_crowd(rows[0][0], at.date(), at.hour)

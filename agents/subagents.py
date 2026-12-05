@@ -145,16 +145,24 @@ def traveler_drafter(recorder: RunRecorder, facts: list[dict]) -> TravelerDraft:
     return draft
 
 
-_LINE_MENTION = re.compile(r"(?i)\b(?:lines?|lignes?|metro|métro|rer|m)\s*([0-9]{1,2}\s?(?:bis)?|[a-e])\b")
+_LINE_MENTION = re.compile(r"(?i)(?<![\w-])(?:lines?|lignes?|metro|métro|rer|m)[\s-]*([0-9]{1,2}\s?(?:bis)?|[a-e])\b")
+_LINE_PREFIX = re.compile(r"(?i)^(?:lines?|lignes?|metro|métro|rer|m)[\s-]*")
+
+
+def normalize_line(line) -> str:
+    """Canonical line key: 'METRO 9', 'M9', 'ligne 9' -> '9'; 'RER B', 'RER-B' -> 'b'; '7 bis' -> '7bis'."""
+    text = str(line).strip()
+    return _LINE_PREFIX.sub("", text).replace(" ", "").lower() if _LINE_PREFIX.match(text + " ") else \
+        text.replace(" ", "").lower()
 
 
 def mentioned_lines(text: str) -> set[str]:
-    """Line names a free text refers to ("line 9", "ligne 7 bis", "RER A", "M9")."""
+    """Line names a free text refers to ("line 9", "ligne 7 bis", "M9", "métro 9", "RER B", "RER-B")."""
     return {match.replace(" ", "").lower() for match in _LINE_MENTION.findall(text)}
 
 
 def relies_on_disrupted_line(text: str, disrupted_lines) -> bool:
-    return bool(mentioned_lines(text) & {str(line).replace(" ", "").lower() for line in disrupted_lines})
+    return bool(mentioned_lines(text) & {normalize_line(line) for line in disrupted_lines})
 
 
 def operator_facts(station, normal_hour: float, redirected: int, window: str,
