@@ -4,7 +4,7 @@ Hackathon rule 4: one backtest on a window the model never saw, with the error s
 Judges may also score a holdout at judging time, so `backtest --start --end` must be
 runnable live on any window they pick (see `docs/plan.md`, open questions).
 
-## 1. What we backtest
+## 1. What we backtests
 
 Two layers, both stored in ClickHouse and scored in Langfuse:
 
