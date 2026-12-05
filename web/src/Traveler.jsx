@@ -50,17 +50,13 @@ function Phone({ lang, setLang }) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(0);
   const [followed, setFollowed] = useState(null);
-  const [tracking, setTracking] = useState(false);
   const [notice, setNotice] = useState(null); // MissTram's alert while a route is followed
   const [log, setLog] = useState([]);
   const sceneKey = JSON.stringify([sc.venue, sc.outage, sc.weather?.pluie, sc.weather?.ferie]);
   const lastScene = useRef(sceneKey);
   const [apiRoute, setApiRoute] = useState(null);
   const [pref, setPref] = useState(null); // null until chosen: "calme" | "rapide"
-  const [ask, setAsk] = useState("");
   const [tab, setTab] = useState("trajet");
-  const [msgs, setMsgs] = useState([]); // {who, fr, en, best?}
-  const [askedPref, setAskedPref] = useState(false);
   const [stubs, setStubs] = useState(true);
   useEffect(() => { api("/api/health").then((h) => setStubs(h?.stubs !== false)).catch(() => setStubs(true)); }, []);
   const [favs, setFavsState] = useState(readFavs);
@@ -68,7 +64,6 @@ function Phone({ lang, setLang }) {
   const setFavs = (f) => { setFavsState(f); localStorage.setItem(FAVS, JSON.stringify(f)); };
   const isFav = (name) => favs.lieux.some((x) => norm(x) === norm(name));
   const toggleFav = (name) => setFavs({ ...favs, lieux: isFav(name) ? favs.lieux.filter((x) => norm(x) !== norm(name)) : [...favs.lieux, name].slice(-6) });
-  const [hello] = useState(() => ({ from: "Bercy", to: "Chatelet" })); // the greeting keeps the trip it was written for
 
   const st = (name) => data?.stations.find((s) => norm(s.name) === norm(name));
   const a = st(trip.from), b = st(trip.to);
@@ -178,50 +173,14 @@ function Phone({ lang, setLang }) {
   const best = options.find((o) => !o.blocked);
   const go = (patch) => { setTrip(patch); setPref(null); setTab("trajet"); };
   const today = cap(dayName(crowd.date, { weekday: "long", day: "numeric", month: "long" }));
-  const say = (who, fr, en, extra = {}) => ({ who, fr, en, ...extra });
-
-  /* What the traveler writes to MissTram: a station, and whether they want speed or room. Understood on the device
-     until the agents answer; the reply points to the best way for what was understood, then asks the one question left. */
-  const understand = (text) => {
-    const q = norm(text);
-    if (!q) return;
-    const out = [say("moi", text, text)];
-    const hit = data.stations.filter((s) => s.name.length > 3 && q.includes(norm(s.name))).sort((x, y) => y.name.length - x.name.length);
-    const fast = /rapide|vite|press|urgent|fast|quick|hurry/.test(q), calm = /calme|foule|bond|monde|tranquille|place|crowd|quiet|calm|room/.test(q);
-    const exit = /concert|sors|sortie|match|salle|leave|leaving|exit|gig|game/.test(q) && venueNow;
-    const fr = [], en = [];
-    let next = trip;
-    if (hit.length >= 2 && /\bde\b|\bdepuis\b|\bfrom\b/.test(q)) {
-      const [x, y] = [...hit].sort((p, r) => q.indexOf(norm(p.name)) - q.indexOf(norm(r.name)));
-      next = { from: x.name, to: y.name }; fr.push(`de ${pretty(x.name)} à ${pretty(y.name)}`); en.push(`from ${pretty(x.name)} to ${pretty(y.name)}`);
-    } else if (hit[0]) { next = { ...trip, to: hit[0].name }; fr.push(`vers ${pretty(hit[0].name)}`); en.push(`to ${pretty(hit[0].name)}`); }
-    if (exit && !hit.length) { const p = PRESETS.find(([, , , id]) => id === venueNow.id); if (p) { next = { from: p[0], to: p[1] }; fr.push(`depuis la sortie de ${venueNow.name}`); en.push(`from the ${venueNow.name} exit`); } }
-    if (fast) { setPref("rapide"); fr.push("le plus rapide"); en.push("the fastest"); } else if (calm) { setPref("calme"); fr.push("le moins bondé"); en.push("the least crowded"); }
-    if (next !== trip) setTrip(next);
-    if (fr.length) {
-      out.push(say("mt", `C'est noté : ${fr.join(", ")}.`, `Got it: ${en.join(", ")}.`, { best: true }));
-      if (!fast && !calm && !askedPref) { setAskedPref(true); out.push(say("mt", "Le plus rapide, ou le moins bondé ?", "Fastest, or least crowded?", { pref: true })); }
-    } else out.push(say("mt", "Je n'ai pas compris. Dites-moi une gare, et si vous préférez aller vite ou éviter la foule.", "I did not get that. Tell me a station, and whether you want speed or room."));
-    setMsgs((m) => [...m, ...out]);
-    setAsk("");
-  };
-  const choosePref = (p) => {
-    setPref(p);
-    setMsgs((m) => [...m, say("moi", p === "rapide" ? "Le plus rapide" : "Le moins bondé", p === "rapide" ? "Fastest" : "Least crowded"),
-      say("mt", `C'est noté : ${p === "rapide" ? "le plus rapide" : "le moins bondé"}.`, `Got it: ${p === "rapide" ? "the fastest" : "the least crowded"}.`, { best: true })]);
-  };
-  const sayLang = (m) => (lang === "en" ? m.en : m.fr);
-  const suggestions = msgs.some((m) => m.who === "moi")
-    ? (pref || msgs.some((m) => m.pref) ? [[t("Vers Bastille", "To Bastille")], [t("Vers Nation", "To Nation")]] : [[t("Le plus rapide", "Fastest"), "rapide"], [t("Éviter la foule", "Avoid the crowd"), "calme"]])
-    : [...(venueNow ? [[t(`Je sors de ${venueNow.name}`, `Leaving ${venueNow.name}`)]] : []), [t("Vers Gare du Nord", "To Gare du Nord")], [t("Vers Bastille", "To Bastille")]];
   const clock = (m) => { const x = ((m % 1440) + 1440) % 1440; return `${String(Math.floor(x / 60)).padStart(2, "0")}:${String(x % 60).padStart(2, "0")}`; };
 
   return (
     <div className="telephone">
       <div className="ecran">
         <header className="v-tete">
-          <button type="button" className="chat-bouton" onClick={() => setTab("misstram")} aria-label={t("Parler à MissTram", "Talk to MissTram")}><MissTram size={40} talking={drivers.length + open + msgs.length} /></button>
-          <div><p className="v-bonsoir">{tab === "misstram" ? "MissTram" : tab === "soir" ? t("Ce soir", "Tonight") : t("Bonsoir.", "Good evening.")}</p><p className="v-quand">{today}</p></div>
+          <span className="chat-bouton" aria-hidden="true"><MissTram size={40} talking={drivers.length + open} /></span>
+          <div><p className="v-bonsoir">{tab === "soir" ? t("Ce soir", "Tonight") : tab === "suivi" ? t("Suivi", "Follow") : t("Bonsoir.", "Good evening.")}</p><p className="v-quand">{today}</p></div>
           <LangSwitch lang={lang} setLang={setLang} />
         </header>
 
@@ -230,12 +189,12 @@ function Phone({ lang, setLang }) {
             <MissTram size={28} talking={1} />
             <p><b>MissTram</b>{lang === "en" ? notice.en : notice.fr}</p>
             <div>
-              {notice.alt && <button type="button" onClick={() => { setFollowed(notice.alt); setTracking(true); setTab("trajet"); setNotice(null); }}>{t("Suivre ce trajet", "Follow it")}</button>}
+              {notice.alt && <button type="button" onClick={() => { setFollowed(notice.alt); setTab("suivi"); setNotice(null); }}>{t("Suivre ce trajet", "Follow it")}</button>}
               <button type="button" aria-label={t("Fermer", "Close")} onClick={() => setNotice(null)}>{t("OK", "OK")}</button>
             </div>
           </div>
         )}
-        {tracking && followed != null && options.find((x) => x.title === followed) ? <Suivi o={options.find((x) => x.title === followed)} crowd={crowd} sc={sc} clock={clock} drivers={drivers} log={log} lang={lang} onClose={() => setTracking(false)} /> : (
+        {tab === "suivi" && followed != null && options.find((x) => x.title === followed) ? <Suivi o={options.find((x) => x.title === followed)} crowd={crowd} sc={sc} clock={clock} drivers={drivers} log={log} lang={lang} onClose={() => { setFollowed(null); setTab("trajet"); }} /> : (
         <div className="v-corps">
           {tab === "trajet" && (
             <>
@@ -307,7 +266,7 @@ function Phone({ lang, setLang }) {
                           </ol>
                           <Pourquoi o={o} crowd={crowd} sc={sc} />
                           {(o.blocked || o.explanation) && <p className="v-pourquoi">{o.blocked ? t("Ce trajet utilise une ligne interrompue.", "This route uses a line that is down.") : o.explanation}</p>}
-                          {!o.blocked && <button type="button" className="suivre" onClick={() => { setFollowed(o.title); setTracking(true); document.querySelector(".ecran")?.scrollTo(0, 0); }}>{followed === o.title ? t("Revoir le suivi", "Back to the route") : t("Suivre ce trajet", "Follow this route")}</button>}
+                          {!o.blocked && <button type="button" className="suivre" onClick={() => { setFollowed(o.title); setTab("suivi"); document.querySelector(".ecran")?.scrollTo(0, 0); }}>{followed === o.title ? t("Revoir le suivi", "Back to the route") : t("Suivre ce trajet", "Follow this route")}</button>}
                         </div>
                       )}
                     </li>
@@ -323,35 +282,11 @@ function Phone({ lang, setLang }) {
             </>
           )}
 
-          {tab === "misstram" && (
-            <section className="chat">
-              <ol className="bulles">
-                <li className="bulle mt"><p>{t(`Bonsoir. Vous allez de ${pretty(hello.from)} à ${pretty(hello.to)} ? Dites-moi une autre gare, ou ce que vous préférez : je regarde l'affluence de chaque gare.`, `Good evening. Going from ${pretty(hello.from)} to ${pretty(hello.to)}? Tell me another station, or what you prefer: I check the crowd at every station.`)}</p></li>
-                {msgs.map((m, i) => (
-                  <li key={i} className={m.who === "moi" ? "bulle moi" : "bulle mt"}>
-                    <p>{sayLang(m)}</p>
-                    {m.pref && !pref && (
-                      <div className="choix-bulle"><button type="button" onClick={() => choosePref("rapide")}>{t("Le plus rapide", "Fastest")}</button><button type="button" onClick={() => choosePref("calme")}>{t("Le moins bondé", "Least crowded")}</button></div>
-                    )}
-                    {m.best && best && i === msgs.findLastIndex((x) => x.best) && (
-                      <button type="button" className="carte-trajet" onClick={() => setTab("trajet")}>
-                        <span className="v-lignes">{best.legs.map((l, j) => l.line ? <Badge key={j} line={l.line} /> : <Walk key={j} {...walk(l)} />)}</span>
-                        <span><b>{clock(best.arrive)}</b> · {best.minutes} min{best.estimate && <Estime />} · <Carreaux ratio={best.worst} /></span>
-                        <span className="voir">{t("Voir le trajet", "See the route")} <Fleche /></span>
-                      </button>
-                    )}
-                  </li>
-                ))}
-              </ol>
-              {suggestions.length > 0 && (
-                <div className="suggestions" role="group" aria-label={t("Suggestions", "Suggestions")}>
-                  {suggestions.map(([label, p]) => <button key={label} type="button" onClick={() => (p ? choosePref(p) : understand(label))}>{label}</button>)}
-                </div>
-              )}
-              <form className="demander" onSubmit={(e) => { e.preventDefault(); understand(ask); }}>
-                <input value={ask} onChange={(e) => setAsk(e.target.value)} placeholder={t("Écrire à MissTram", "Message MissTram")} aria-label={t("Écrire à MissTram", "Message MissTram")} />
-                <button type="submit" aria-label={t("Envoyer", "Send")}><Fleche /></button>
-              </form>
+          {tab === "suivi" && (
+            <section className="suivi-vide">
+              <span className="voie-vide" aria-hidden="true"><Rame size={3} /></span>
+              <p><b>{t("Aucun trajet suivi", "No route followed")}</b>{t("Choisissez un trajet, puis « Suivre ce trajet » : MissTram affiche chaque étape et vous prévient si la situation change.", "Pick a route, then “Follow this route”: MissTram shows every step and tells you if things change.")}</p>
+              <button type="button" onClick={() => setTab("trajet")}>{t("Choisir un trajet", "Pick a route")}</button>
             </section>
           )}
 
@@ -377,13 +312,14 @@ function Phone({ lang, setLang }) {
                 {sc.weather?.pluie && <li className="evt"><div><p className="evt-titre">{t("Pluie", "Rain")}</p><p className="evt-sous">{t("Effet mesuré sur l'année : presque nul sur le réseau.", "Effect measured over the year: almost none on the network.")}</p></div></li>}
                 {sc.weather?.ferie && <li className="evt"><div><p className="evt-titre">{t("Jour férié", "Bank holiday")}</p><p className="evt-sous">{t("Le réseau est bien plus calme qu'un jour ordinaire.", "The network is much quieter than on an ordinary day.")}</p></div></li>}
               </ul>
+              <a className="vers-operateur" href="/operator">{t("Vue opérateur", "Operator view")}</a>
             </section>
           )}
         </div>
         )}
 
         <nav className="onglets-bas" aria-label={t("Sections", "Sections")}>
-          {[["trajet", t("Trajet", "Route")], ["misstram", "MissTram"], ["soir", t("Ce soir", "Tonight")]].map(([id, label]) => (
+          {[["trajet", t("Trajet", "Route")], ["suivi", t("Suivi", "Follow")], ["soir", t("Ce soir", "Tonight")]].map(([id, label]) => (
             <button key={id} type="button" className={tab === id ? "on" : ""} aria-current={tab === id ? "page" : undefined} onClick={() => setTab(id)}>
               <span className="ico" aria-hidden="true"><TabIco id={id} /></span>{label}
               {id === "soir" && drivers.length > 0 && <b className="pastille-n">{drivers.length}</b>}
@@ -562,6 +498,7 @@ function Estime() { const { t } = useT(); return <span className="estime">{t("es
 const ICONS = {
   trajet: ["kkk.............", "kkk.............", "kkk.............", ".k..............", ".k..............", ".kkkkkkkkkk.....", "..........k.....", "..........k.....", "..........k.....", "..........k.....", ".....kkkkkk.....", ".....k..........", ".....k......kkk.", ".....kkkkkkkkkk.", "............kkk.", "................"],
   misstram: ["................", ".kkkkkkkkkkkkkk.", ".k............k.", ".k............k.", ".k..kk.kk.kk..k.", ".k..kk.kk.kk..k.", ".k............k.", ".k............k.", ".kkkkkkkkkkkkkk.", "...kk...........", "...k............", "..k.............", "................", "................", "................", "................"],
+  suivi: ["................", "...kkkkkkkkkk...", "..kk........kk..", "..k..kk..kk..k..", "..k..kk..kk..k..", "..k..........k..", "..kkkkkkkkkkkk..", "..k..........k..", "..k.kk....kk.k..", "..k..........k..", "..kkkkkkkkkkkk..", "...k........k...", "..k..........k..", ".k............k.", "................", "................"],
   soir: [".......kk.......", ".....kkkkkk.....", "....kkkkkkkk....", "....kkkkkkkk....", "....kkkkkkkk....", "....kkkkkkkk....", "...kkkkkkkkkk...", "...kkkkkkkkkk...", "..kkkkkkkkkkkk..", "..kkkkkkkkkkkk..", "................", "......kkkk......", ".......kk.......", "................", "................", "................"],
 };
 function TabIco({ id }) { return <Grille rows={ICONS[id]} width={16} height={16} />; }

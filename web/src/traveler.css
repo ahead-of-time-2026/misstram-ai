@@ -225,3 +225,14 @@
 .telephone .journal small { display: block; font-size: 11px; color: var(--gris); }
 @media (prefers-reduced-motion: reduce) { .telephone .alerte-mt { animation: none; } }
 .telephone .veille .journal li { display: block; }
+.telephone .suivi-vide { display: grid; justify-items: center; gap: 14px; padding: 40px 8px; text-align: center; }
+.telephone .suivi-vide .voie-vide { width: 100%; }
+.telephone .suivi-vide p { display: grid; gap: 6px; font-size: 14px; color: var(--gris); line-height: 1.45; }
+.telephone .suivi-vide p b { font-size: 17px; color: var(--encre); }
+.telephone .suivi-vide button { height: 42px; padding: 0 18px; font-size: 14px; font-weight: 650; background: var(--encre); color: var(--blanc); }
+.telephone .vers-operateur { display: block; margin-top: 18px; font-size: 13px; font-weight: 650; color: var(--bleu); text-align: center; }
+.telephone .suivi-vide .voie-vide { display: flex; justify-content: center; padding-bottom: 3px; border-bottom: 1px solid var(--trait-fort); }
+.telephone .suivi-vide .voie-vide svg { display: block; }
+.telephone .suivi-vide .rame .porte, .telephone .suivi-vide .rame .voyant { animation: none; }
+.telephone .suivi-vide .rame .voyant { opacity: 0; }
+.telephone .suivi-vide .rame .tete-a-bord { animation: none; opacity: 1; }
