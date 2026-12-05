@@ -15,7 +15,7 @@ def _flag(name: str, default: bool) -> bool:
     return value.strip().lower() in {"1", "true", "yes", "on"}
 
 
-USE_STUBS = _flag("USE_STUBS", True)
+USE_STUBS = _flag("USE_STUBS", False)
 
 MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY", "")
 MISTRAL_LARGE_MODEL = os.getenv("MISTRAL_LARGE_MODEL", "mistral-large-4-0")
