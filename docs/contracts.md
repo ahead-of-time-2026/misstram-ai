@@ -19,12 +19,15 @@ Request: `{"from": {"lat": 48.84, "lon": 2.38}, "to": {"lat": 48.87, "lon": 2.30
 {"run_id": "uuid",
  "itineraries": [{
    "rank": 1, "summary": "Line 6 then RER A",
-   "arrival": {"q50": "23:21", "q90": "23:30"},
+   "arrival_scheduled": "23:21",
+   "crowd_score": {"q50": 1.3, "q90": 1.6},
    "legs": [{"mode": "metro", "line": "6", "from": "Bercy", "to": "Nation", "crowd_ratio_q90": 1.3}],
    "explanation": "Avoid line 14: concert exit at Bercy, crowding q90 2.3x normal."}],
  "uncertain": false,
  "question": null}
 ```
+`arrival_scheduled` comes from the journey planner (Navitia); every crowd number comes from Timestral quantiles
+(`crowd_ratio_q90`, `crowd_score` = worst leg ratio). Itineraries are ranked by scheduled arrival, then crowd q90.
 If `uncertain` is true, `question` holds what the agent asks the traveler (e.g. "Fastest or safest?").
 
 ### `GET /api/operator/proposals`
