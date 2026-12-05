@@ -1,4 +1,5 @@
 import { useT } from "./i18n.jsx";
+import { eventName } from "./data.js";
 /* The range drawn: q10 to q90 as a bar, the forecast as a square, the usual day as a tick. */
 export function Range({ q10, q50, q90, usual }) {
   const { t, lang } = useT();
@@ -149,7 +150,7 @@ export function Causes({ r, sc, venue }) {
   const base = r.base ?? r.q50 - r.extra; // Timestral's own forecast, before the scene
   const parts = [];
   let run = base;
-  if (r.boost && r.boost !== 1 && venue) { const add = run * (r.boost - 1); parts.push({ id: "evt", label: t(`${venue.id === "bercy" ? "Concert" : "Événement"} à ${venue.name}`, `${venue.id === "bercy" ? "Concert" : "Event"} at ${venue.name}`), add }); run += add; }
+  if (r.boost && r.boost !== 1 && venue) { const add = run * (r.boost - 1); parts.push({ id: "evt", label: t(`${eventName(venue, "fr")} à ${venue.name}`, `${eventName(venue, "en")} at ${venue.name}`), add }); run += add; }
   const weather = (r.q50 - r.extra) - run;
   if (Math.abs(weather) >= 1) { parts.push({ id: "meteo", label: [sc?.weather?.pluie && t("Pluie", "Rain"), sc?.weather?.ferie && t("Jour férié", "Bank holiday")].filter(Boolean).join(" · ") || t("Météo", "Weather"), add: weather }); run += weather; }
   if (r.extra) { parts.push({ id: "panne", label: t(`Report de la ${sc?.outage === "A" ? "RER A" : `ligne ${sc?.outage}`} coupée`, `Load from closed ${sc?.outage === "A" ? "RER A" : `line ${sc?.outage}`}`), add: r.extra }); run += r.extra; }

@@ -54,7 +54,13 @@ export function useCrowd(data, sc) {
   return useMemo(() => {
     if (!data) return null;
     const { stations, summary } = data, day = sc.day ?? 0, date = summary.forecast_dates[day];
-    const v = summary.venues.find((x) => x.id === sc.venue);
+    /* The event: one of the big venues, or any station the operator names ("st:<id>"), with its kind. */
+    let v = summary.venues.find((x) => x.id === sc.venue);
+    if (!v && String(sc.venue || "").startsWith("st:")) {
+      const at = stations.find((x) => String(x.id) === sc.venue.slice(3));
+      if (at) v = { id: sc.venue, name: pretty(at.name), lat: at.lat, lon: at.lon };
+    }
+    if (v) v = { ...v, kind: sc.kind || KIND_OF[v.id] || "evenement" };
     const rows = new Map(), byName = new Map();
     for (const s of stations) {
       const u = usual(s, summary.history_dates, date);
@@ -114,3 +120,9 @@ function pretty0(nom = "") {
     }).join("-");
   }).join(" ");
 }
+
+/* Kinds of event the operator can declare. The effect is the same estimate whatever the kind (each station's own
+   past peak days); the kind only names it. */
+const KIND_OF = { bercy: "concert", lda: "concert", pdp: "match", sdf: "match" };
+export const KINDS = [["concert", "Concert", "Concert"], ["match", "Match", "Match"], ["manif", "Manifestation", "Demonstration"], ["salon", "Salon", "Trade fair"], ["evenement", "Événement", "Event"]];
+export const eventName = (v, lang) => { const k = KINDS.find(([id]) => id === v?.kind) || KINDS[4]; return lang === "en" ? k[2] : k[1]; };

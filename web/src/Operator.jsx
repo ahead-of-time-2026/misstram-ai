@@ -3,7 +3,7 @@ import MapView from "./MapView.jsx";
 import MissTram from "./MissTram.jsx";
 import Tram from "./Tram.jsx";
 import { Badge, Causes, Chart, Range } from "./parts.jsx";
-import { api, dayName, n, pct, pretty, trusted, usual, useCrowd, useData, useScenario } from "./data.js";
+import { KINDS, api, dayName, eventName, n, pct, pretty, trusted, usual, useCrowd, useData, useScenario } from "./data.js";
 import { LangContext, LangSwitch, fromApi as said, useLangState, useT } from "./i18n.jsx";
 
 const VENUES = [["bercy", "Accor Arena", "concert"], ["pdp", "Parc des Princes", "match"], ["sdf", "Stade de France", "match"], ["lda", "La Défense Arena", "concert"]];
@@ -34,7 +34,8 @@ function Desk({ lang, setLang }) {
   const [demo, setDemo] = useState(-1);
   const [intro, setIntro] = useState(() => !sessionStorage.getItem("misstram-intro"));
   const seen = useRef(null);
-  const [focus, setFocus] = useState(null); // a station the operator prepares ahead of its peak
+  const [focus, setFocus] = useState(null);
+  const [addEvt, setAddEvt] = useState(false); // the "declare an event anywhere" panel // a station the operator prepares ahead of its peak
   const notify = (text, tone = "") => setInbox((x) => [{ id: Date.now() + Math.random(), text, tone, at: new Date(), read: false }, ...x].slice(0, 20));
 
   /* First visit: the team's demo scenario (concert at Accor Arena on the Saturday) so the map tells a story at once. */
@@ -202,8 +203,12 @@ function Desk({ lang, setLang }) {
 
       <div className="facteurs" role="group" aria-label={t("Ce qui change la journée", "What changes the day")}>
         {VENUES.map(([id, name, what]) => (
-          <Chip key={id} on={sc.venue === id} onClick={() => toggle({ venue: sc.venue === id ? null : id }, sc.venue === id ? t("Événement retiré", "Event removed") : t(`${what === "match" ? "Match" : "Concert"} annoncé : ${name}`, `${what === "match" ? "Match" : "Concert"} announced: ${name}`))}>{name}</Chip>
+          <Chip key={id} on={sc.venue === id} onClick={() => toggle({ venue: sc.venue === id ? null : id, kind: null }, sc.venue === id ? t("Événement retiré", "Event removed") : t(`${what === "match" ? "Match" : "Concert"} annoncé : ${name}`, `${what === "match" ? "Match" : "Concert"} announced: ${name}`))}>{name}</Chip>
         ))}
+        {String(sc.venue || "").startsWith("st:") && crowd.venue && (
+          <Chip on onClick={() => toggle({ venue: null, kind: null }, t("Événement retiré", "Event removed"))}>{eventName(crowd.venue, lang)} · {crowd.venue.name}</Chip>
+        )}
+        <button type="button" className="puce autre" aria-expanded={addEvt} onClick={() => setAddEvt(!addEvt)}>{t("+ Autre événement", "+ Other event")}</button>
         <span className="sep" />
         <Chip on={!!sc.weather?.pluie} onClick={() => toggle({ weather: { ...sc.weather, pluie: !sc.weather?.pluie } }, t(`Pluie : ${pct(summary.factors.pluie.network - 1)} sur le réseau, mesuré sur ${summary.factors.pluie.days} jours`, `Rain: ${pct(summary.factors.pluie.network - 1)} on the network, measured on ${summary.factors.pluie.days} days`))}>{t("Pluie", "Rain")}</Chip>
         <Chip on={!!sc.weather?.ferie} onClick={() => toggle({ weather: { ...sc.weather, ferie: !sc.weather?.ferie } }, t(`Jour férié : ${pct(summary.factors.ferie.network - 1)} sur le réseau, mesuré sur ${summary.factors.ferie.days} fériés`, `Bank holiday: ${pct(summary.factors.ferie.network - 1)} on the network, measured on ${summary.factors.ferie.days} holidays`))}>{t("Férié", "Holiday")}</Chip>
@@ -214,6 +219,11 @@ function Desk({ lang, setLang }) {
         ))}
       </div>
 
+      {addEvt && <NouvelEvenement stations={stations} onCancel={() => setAddEvt(false)} onPick={(st, kind) => {
+        setAddEvt(false); setFocus(null);
+        toggle({ venue: `st:${st.id}`, kind }, t(`Événement déclaré : ${eventName({ kind }, "fr").toLowerCase()} à ${pretty(st.name)}. Les gares à moins de 1,5 km sont recalculées`, `${eventName({ kind }, "en")} declared at ${pretty(st.name)}: stations within 1.5 km are recomputed`));
+        runAgents(`${eventName({ kind }, "en")} at ${st.name}`, crowd.date);
+      }} />}
       <main className="plan">
         <MapView stations={stations} lines={lines} venues={summary.venues} rows={rows} selected={selected} onSelect={setSelected}
           focus={null} venue={crowd.venue} near={1500} outage={sc.outage} />
@@ -461,6 +471,28 @@ function demoSteps(summary, t) {
   ];
 }
 
+/* Declare an event anywhere: its kind, then the station it is next to. The effect is each nearby station's own
+   past peak days (an estimate), whatever the kind. */
+function NouvelEvenement({ stations, onPick, onCancel }) {
+  const { t, lang } = useT();
+  const [kind, setKind] = useState("manif");
+  const [q, setQ] = useState("");
+  const norm = (x) => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const found = q.trim().length > 1 ? stations.filter((s) => norm(s.name).includes(norm(q.trim()))).sort((a, b) => b.normal - a.normal).slice(0, 6) : [];
+  return (
+    <div className="nouvel-evt" role="dialog" aria-label={t("Déclarer un événement", "Declare an event")}>
+      <p className="micro">{t("Déclarer un événement", "Declare an event")}</p>
+      <div className="segment-evt" role="group">
+        {KINDS.slice(0, 4).map(([id, fr, en]) => <button key={id} type="button" aria-pressed={kind === id} onClick={() => setKind(id)}>{lang === "en" ? en : fr}</button>)}
+      </div>
+      <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Près de quelle gare ? Par exemple République", "Near which station? For example République")} />
+      <ul>{found.map((s) => <li key={s.id}><button type="button" onClick={() => onPick(s, kind)}><b>{pretty(s.name)}</b><small>{s.district || s.town} · {n(s.normal)} {t("entrées par jour", "entries a day")}</small></button></li>)}</ul>
+      <p className="source">{t("L'effet est estimé gare par gare d'après leurs jours de forte affluence passés, dans un rayon de 1,5 km.", "The effect is estimated station by station from their past peak days, within 1.5 km.")}</p>
+      <button type="button" className="annuler" onClick={onCancel}>{t("Annuler", "Cancel")}</button>
+    </div>
+  );
+}
+
 function Cloche() {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true" focusable="false" fill="currentColor">
@@ -496,7 +528,7 @@ function localProposals(hot, crowd, sc, t) {
 /* The run as the contract shapes it, built from the scenario on screen while the orchestrator does not answer. */
 function localRun(sc, crowd, summary, t) {
   const v = crowd.venue;
-  const trigger = [v && t(`${v.id === "bercy" ? "Concert" : "Match"} à ${v.name}`, `${v.id === "bercy" ? "Concert" : "Match"} at ${v.name}`),
+  const trigger = [v && t(`${eventName(v, "fr")} à ${v.name}`, `${eventName(v, "en")} at ${v.name}`),
     sc.weather?.pluie && t("pluie", "rain"), sc.weather?.ferie && t("jour férié", "bank holiday"),
     sc.outage && t(`${lineName(sc.outage, t)} interrompue`, `${lineName(sc.outage, t)} down`)].filter(Boolean).join(" · ") || t("Journée ordinaire", "Ordinary day");
   const plan = [

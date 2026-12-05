@@ -130,3 +130,17 @@
 .bureau .h-dans { font-size: 11px; font-weight: 650; letter-spacing: .04em; color: var(--gris); font-variant-numeric: tabular-nums; }
 .bureau .h-n { font-size: 12px; color: var(--gris); font-variant-numeric: tabular-nums; }
 @media (max-width: 1300px) { .bureau .titre-facteurs.petit { display: none; } }
+.bureau .puce.autre { border-style: dashed; color: var(--encre); }
+.nouvel-evt { position: absolute; top: 116px; left: 14px; z-index: 40; width: 380px; display: grid; gap: 8px; padding: 14px; background: var(--blanc); border: 1px solid var(--encre); box-shadow: 0 14px 34px rgb(16 23 58 / .14); animation: arrivee .25s both; }
+.nouvel-evt .micro { font-size: 10.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); }
+.segment-evt { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--trait-fort); }
+.segment-evt button { height: 34px; font-size: 12.5px; font-weight: 600; color: var(--gris); white-space: nowrap; }
+.segment-evt button + button { border-left: 1px solid var(--trait-fort); }
+.segment-evt button[aria-pressed="true"] { background: var(--encre); color: var(--blanc); }
+.nouvel-evt input { height: 38px; padding: 0 10px; font: inherit; font-size: 14px; border: 1px solid var(--trait-fort); }
+.nouvel-evt ul { list-style: none; margin: 0; padding: 0; max-height: 240px; overflow: auto; }
+.nouvel-evt li button { width: 100%; display: grid; text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--trait); }
+.nouvel-evt li button:hover { background: var(--papier); }
+.nouvel-evt li b { font-size: 14px; }
+.nouvel-evt li small { font-size: 12px; color: var(--gris); }
+.nouvel-evt .annuler { justify-self: end; height: 32px; padding: 0 12px; font-size: 13px; font-weight: 650; color: var(--bleu); }

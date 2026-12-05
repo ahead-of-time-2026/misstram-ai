@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import MissTram from "./MissTram.jsx";
 import Tram, { Rame } from "./Tram.jsx";
 import { Badge, Carreaux, Causes, Walk } from "./parts.jsx";
-import { api, dayName, metres, pct, pretty, useCrowd, useData, useScenario } from "./data.js";
+import { api, dayName, eventName, metres, pct, pretty, useCrowd, useData, useScenario } from "./data.js";
 import { LangContext, LangSwitch, fromApi, useLangState, useT } from "./i18n.jsx";
 import routeMock from "../mocks/route.json";
 
@@ -161,7 +161,7 @@ function Phone({ lang, setLang }) {
   if (!data || !crowd) return <div className="telephone"><div className="ecran attente"><MissTram size={72} /></div></div>;
   const lineName = (id) => (id === "A" ? "RER A" : t(`Ligne ${id}`, `Line ${id}`));
   const venueNow = crowd.venue;
-  const drivers = [venueNow && t(`${venueNow.id === "bercy" ? "Concert" : "Match"} à ${venueNow.name}`, `${venueNow.id === "bercy" ? "Concert" : "Match"} at ${venueNow.name}`),
+  const drivers = [venueNow && t(`${eventName(venueNow, "fr")} à ${venueNow.name}`, `${eventName(venueNow, "en")} at ${venueNow.name}`),
     sc.outage && t(`${lineName(sc.outage)} interrompue`, `${lineName(sc.outage)} down`), sc.weather?.pluie && t("Pluie", "Rain"), sc.weather?.ferie && t("Jour férié", "Bank holiday")].filter(Boolean);
   const found = query.length > 1 ? data.stations.filter((s) => norm(s.name).includes(norm(query))).slice(0, 7) : [];
   const choose = (s) => {
