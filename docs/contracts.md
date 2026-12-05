@@ -36,6 +36,10 @@ If `uncertain` is true, `question` holds what the agent asks the traveler (e.g. 
   "title": "Advise line 6 for the concert exit at Bercy",
   "details": "Screens at Bercy, Gare de Lyon, Cour Saint-Émilion + app, 22:30–23:30",
   "forecast": {"station": "Bercy", "ratio_q50": 1.9, "ratio_q90": 2.3},
+  "options": [
+    {"cover": "q90", "action": "2 extra trains on line 9, 22:30-23:30", "expected_entries": 5100},
+    {"cover": "q50", "action": "1 extra train on line 9, 22:45-23:15", "expected_entries": 4200}],
+  "recommended": "q90",
   "max_redirected": 1500, "risk": "Line 6 saturates above ~1,500 redirected travelers",
   "status": "pending"}]
 ```
@@ -44,6 +48,19 @@ If `uncertain` is true, `question` holds what the agent asks the traveler (e.g. 
 ### `POST /api/operator/proposals/{proposal_id}/decision`
 Request: `{"decision": "approved" | "edited" | "rejected", "edited_details": "optional text"}`
 Response: `{"status": "approved", "sandbox_message_id": "uuid"}` — approved actions go to the sandbox only.
+
+Every operator proposal gives the action sized to cover the q90 **and** the action at the median, like the
+organizers' example ("order 420 units to cover the q90, or 310 at the median").
+
+### `GET /api/runs/{run_id}`
+```json
+{"run_id": "uuid", "trigger": "Line 9 disrupted (injected)",
+ "plan": [{"step": 1, "agent": "context", "goal": "Events, weather, calendar for tonight"}],
+ "steps": [{"agent": "forecast", "tool": "forecast_station_days", "args": {"stations": ["..."], "model": "Timestral-209M"},
+            "sql": "SELECT ... FROM covariates_daily ...", "timestral_call": "SELECT ... / forecaster.forecast(...)",
+            "duration_ms": 840}],
+ "cost_eur": 0.012, "latency_ms": 6400, "langfuse_trace_url": "https://..."}
+```
 
 ## Forecast module (`forecast/`) → used by agents
 ```python
