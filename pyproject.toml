@@ -21,3 +21,9 @@ dependencies = [
 [tool.uv]
 package = false
 
+[dependency-groups]
+dev = [
+    "chdb>=4.5.1",
+    "pytest>=9.2.0",
+]
+
