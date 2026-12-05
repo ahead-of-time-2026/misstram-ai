@@ -6,6 +6,8 @@ these shapes exactly, then switches to the API.
 ## API (FastAPI, `api/`)
 
 ### `GET /api/stations/crowd?at=2026-12-05T22:45`
+With `USE_STUBS=false`: hourly Timestral quantiles (`hourly_forecast`) of the forecast run of that day that covers the
+most stations; `[]` when no run exists for the day. `at` without a timezone is Paris time.
 ```json
 [{"station_id": "71135", "name": "Bercy", "lat": 48.8402, "lon": 2.3794,
   "ratio_to_normal": {"q10": 1.4, "q50": 1.9, "q90": 2.3},
@@ -44,6 +46,8 @@ If `uncertain` is true, `question` holds what the agent asks the traveler (e.g. 
   "status": "pending"}]
 ```
 `kind` ∈ `broadcast | extra_trains | staff`. `status` ∈ `pending | approved | edited | rejected`.
+An operator run never returns an empty list: when no station needs action it returns one `staff` proposal titled
+"No action needed: keep monitoring" (busiest forecast station, both options keep the usual service).
 
 ### `POST /api/operator/proposals/{proposal_id}/decision`
 Request: `{"decision": "approved" | "edited" | "rejected", "edited_details": "optional text"}`
@@ -63,8 +67,9 @@ organizers' example ("order 420 units to cover the q90, or 310 at the median").
 ```
 
 ### `POST /api/demo/incident`
-Injects a disruption (`source=injected`) into `disruptions`. Request (all optional, default line 9):
-`{"line": "9", "from_station": "Exelmans", "to_station": "Porte de Saint-Cloud"}`
+Injects a disruption (`source=injected`) into `disruptions` (`ts` stored in UTC). Request (all optional, default
+the demo segment of line 9): `{"line": "9", "from_station": "Michel-Ange - Molitor", "to_station": "Porte de Saint-Cloud"}`.
+The `Disruption` model also carries optional `end_ts` and `severity` (live PRIM messages fill them).
 Response: `{"line": "9", "from_station": "Exelmans", "to_station": "Porte de Saint-Cloud", "source": "injected", "start_ts": "2026-12-05T22:40:00"}`
 
 ### `POST /api/operator/trigger`
