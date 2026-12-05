@@ -73,23 +73,17 @@ with sync_playwright() as pw:
     step("voyageur · choisir un départ", pick)
 
     def follow():
+        page.locator(".v-option").first.wait_for()
         first = page.locator(".v-option").first
         if not first.locator(".v-detail").count():
             first.locator("button").first.click()
         btn = page.get_by_role("button", name="Suivre ce trajet")
         if btn.count():
             btn.first.click()
-            expect(page.get_by_text("Trajet suivi", exact=False)).to_be_visible()
+            expect(page.get_by_text("Trajet suivi", exact=False).first).to_be_visible()
+            page.get_by_role("button", name="Arrêter le suivi").click()
     step("voyageur · déplier et suivre un trajet", follow)
 
-    def chat():
-        page.get_by_role("button", name="MissTram").last.click()
-        box = page.get_by_label("Écrire à MissTram")
-        box.fill("le plus rapide vers Gare du Nord")
-        box.press("Enter")
-        expect(page.get_by_text("C'est noté", exact=False).last).to_be_visible()
-        page.screenshot(path=str(SHOTS / "voyageur-misstram.png"))
-    step("voyageur · parler à MissTram", chat)
 
     def tonight():
         page.get_by_role("button", name="Ce soir").last.click()

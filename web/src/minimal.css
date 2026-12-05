@@ -326,3 +326,29 @@ a { color: inherit; text-decoration: none; }
 [data-theme="nuit"] body { background: var(--papier); }
 [data-theme="nuit"] .ecran { border-color: #000; }
 [data-theme="nuit"] .lignes path { opacity: .5; }
+
+/* --- why this crowd: a stacked bar, one segment per cause, the q90 as a hatched tail, the usual as a mark ------- */
+.causes { display: grid; gap: 8px; margin: 10px 0 4px; }
+.causes figcaption { display: grid; gap: 2px; }
+.causes figcaption b { font-size: 10.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); }
+.causes figcaption span { font-size: 13.5px; font-weight: 600; color: var(--encre); }
+.causes-barre { position: relative; height: 14px; background: var(--papier); }
+.causes-barre i { position: absolute; top: 0; bottom: 0; display: block; transform-origin: left; animation: pousse .5s var(--ressort, cubic-bezier(.2,.8,.2,1)) both; }
+.causes-barre i:nth-child(2) { animation-delay: .08s; } .causes-barre i:nth-child(3) { animation-delay: .16s; } .causes-barre i:nth-child(4) { animation-delay: .24s; } .causes-barre i:nth-child(5) { animation-delay: .32s; }
+@keyframes pousse { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.causes .c-base { background: var(--trait-fort); }
+.causes .c-evt { background: var(--encre); }
+.causes .c-meteo { background: var(--calme); }
+.causes .c-meteo.moins { background: repeating-linear-gradient(135deg, var(--calme) 0 2px, transparent 2px 4px); }
+.causes .c-panne { background: repeating-linear-gradient(135deg, var(--encre) 0 2px, var(--blanc) 2px 4px); }
+.causes .c-q90 { background: repeating-linear-gradient(90deg, var(--gris) 0 1px, transparent 1px 3px); opacity: .6; }
+.causes-barre .c-hab { width: 2px !important; top: -3px; bottom: -3px; background: var(--encre); animation: none; }
+.causes-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.causes-liste li { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center; font-size: 12.5px; color: var(--gris); }
+.causes-liste li i { width: 10px; height: 10px; display: block; }
+.causes-liste li .c-hab { width: 2px; margin-left: 4px; background: var(--encre); }
+.causes-liste li b { font-weight: 650; color: var(--encre); font-variant-numeric: tabular-nums; }
+.causes-liste li.total { border-top: 1px solid var(--trait); padding-top: 3px; color: var(--encre); font-weight: 600; }
+.causes-liste .estime { margin-left: 4px; }
+@media (prefers-reduced-motion: reduce) { .causes-barre i { animation: none; } }
+.causes-note { font-size: 12.5px; color: var(--encre); padding: 6px 8px; background: var(--papier); border: 1px dashed var(--trait-fort); }
