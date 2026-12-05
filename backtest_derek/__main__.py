@@ -1,7 +1,7 @@
 """Backtest from the command line, on any window (judges may pick one live).
 
-    python -m backtest --start 2026-04-01 --end 2026-06-30
-    python -m backtest --venue "Accor Arena" --start 2026-01-01 --end 2026-06-30 --horizon 7
+    python -m backtest_derek --start 2026-04-01 --end 2026-06-30
+    python -m backtest_derek --venue "Accor Arena" --start 2026-01-01 --end 2026-06-30 --horizon 7
 
 Stores every Timestral forecast in ClickHouse `forecasts` (purpose = 'backtest'), every metric in
 `backtest_scores`, and attaches the headline metrics as scores to the run's Langfuse trace.
@@ -16,8 +16,8 @@ from datetime import date
 import pandas as pd
 from langfuse import get_client
 
-from forecast.config import DATA_DIR, TIMESTRAL_MODEL
-from forecast.stations import STATION_NAMES, VENUE_STATION_IDS, VENUE_STATIONS
+from forecast_derek.config import DATA_DIR, TIMESTRAL_MODEL
+from forecast_derek.stations import STATION_NAMES, VENUE_STATION_IDS, VENUE_STATIONS
 
 from .metrics import summary_table, worst_misses
 from .run import backtest

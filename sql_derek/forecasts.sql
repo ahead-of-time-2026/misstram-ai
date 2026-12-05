@@ -1,5 +1,5 @@
 -- Every Timestral forecast, live or backtest (rule 2: when it was made and which model size made it).
--- Owner: Derek (forecast/, backtest/). One row per run, station and target day.
+-- Owner: Derek (forecast_derek/, backtest_derek/). One row per run, station and target day.
 CREATE TABLE IF NOT EXISTS forecasts
 (
     run_id          String,

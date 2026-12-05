@@ -63,7 +63,7 @@ def has_table(name: str) -> bool:
 
 
 def run_sql_file(relative_path: str) -> None:
-    """Run every statement of a file in sql/ (statements end with ';', comments start with '--')."""
+    """Run every statement of a file in sql_derek/ (statements end with ';', comments start with '--')."""
     text = (ROOT / relative_path).read_text()
     for statement in text.split(";"):
         lines = [line.split("--")[0] for line in statement.splitlines()]

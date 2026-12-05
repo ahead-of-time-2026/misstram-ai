@@ -1,5 +1,5 @@
-# forecast/ and backtest/ — Python 3.11 to 3.13 (langfuse 5 needs 3.11+)
-# Install from the repository root: pip install -r forecast/requirements.txt
+# forecast_derek/ and backtest_derek/ — Python 3.11 to 3.13 (langfuse 5 needs 3.11+)
+# Install from the repository root: pip install -r forecast_derek/requirements.txt
 timestral @ https://github.com/mistralai/timestral/archive/refs/tags/v1.0.0.zip   # pulls torch, runs on CPU
 clickhouse-connect>=1.14
 langfuse>=5.3

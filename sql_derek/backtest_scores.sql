@@ -1,5 +1,5 @@
 -- Backtest metrics, one row per backtest run, variant, segment and metric (mirrored as Langfuse scores).
--- Owner: Derek (backtest/). The forecasts behind them are in `forecasts` with purpose = 'backtest'
+-- Owner: Derek (backtest_derek/). The forecasts behind them are in `forecasts` with purpose = 'backtest'
 -- and run_id = backtest_id.
 CREATE TABLE IF NOT EXISTS backtest_scores
 (

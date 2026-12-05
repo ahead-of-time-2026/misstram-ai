@@ -17,10 +17,10 @@ from datetime import date, datetime, timezone
 import pandas as pd
 from langfuse import get_client, observe
 
-from forecast import db
-from forecast.covariates import event_flags
-from forecast.data import load_daily
-from forecast.run import forecast_frame, store_forecasts
+from forecast_derek import db
+from forecast_derek.covariates import event_flags
+from forecast_derek.data import load_daily
+from forecast_derek.run import forecast_frame, store_forecasts
 
 from .metrics import long_scores, summary_table
 
@@ -77,7 +77,7 @@ def backtest(
     if store and db.configured():
         timestral_rows = result[result["variant"] != "seasonal_naive"]  # the baseline is not a Timestral forecast
         store_forecasts(timestral_rows, backtest_id, purpose="backtest", trace_id=trace_id)
-        db.run_sql_file("sql/backtest_scores.sql")
+        db.run_sql_file("sql_derek/backtest_scores.sql")
         db.insert_df("backtest_scores", scores.assign(
             backtest_id=backtest_id, trace_id=trace_id or "", created_at=datetime.now(timezone.utc),
             window_start=start, window_end=end, horizon_days=horizon, model=model,

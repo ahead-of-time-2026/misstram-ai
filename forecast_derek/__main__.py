@@ -1,7 +1,7 @@
 """Forecast daily entries from the command line (one Langfuse trace per run).
 
-    python -m forecast --venue "Accor Arena" --start 2026-12-05 --days 7
-    python -m forecast --all-venues --start 2026-12-05 --days 7 --store
+    python -m forecast_derek --venue "Accor Arena" --start 2026-12-05 --days 7
+    python -m forecast_derek --all-venues --start 2026-12-05 --days 7 --store
 """
 
 from __future__ import annotations

@@ -116,10 +116,10 @@ def normal_entries(series: pd.Series, target_days: pd.DatetimeIndex) -> np.ndarr
 
 
 def store_forecasts(frame: pd.DataFrame, run_id: str, purpose: str, trace_id: str | None) -> None:
-    """Append forecast rows to ClickHouse `forecasts` (created on first use from sql/forecasts.sql)."""
+    """Append forecast rows to ClickHouse `forecasts` (created on first use from sql_derek/forecasts.sql)."""
     if not db.configured():
         raise RuntimeError("ClickHouse is not configured: set CLICKHOUSE_HOST and friends in .env")
-    db.run_sql_file("sql/forecasts.sql")
+    db.run_sql_file("sql_derek/forecasts.sql")
     rows = frame.assign(run_id=run_id, purpose=purpose, trace_id=trace_id or "")[FORECAST_COLUMNS]
     rows = rows.astype({"horizon": "int64"})  # a concat with baseline rows can turn it into float
     db.insert_df("forecasts", rows)

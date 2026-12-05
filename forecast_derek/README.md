@@ -4,8 +4,11 @@ Timestral forecasts of how many people will enter each Paris metro and RER stati
 around every number. Forecasts are stored in ClickHouse and traced in Langfuse, and a backtest measures them on days
 the model never saw.
 
-**Owner:** Derek · **Folders:** `forecast/`, `backtest/`, `sql/forecasts.sql`, `sql/backtest_scores.sql` ·
+**Owner:** Derek · **Folders:** `forecast_derek/`, `backtest_derek/`, `sql_derek/forecasts.sql`, `sql_derek/backtest_scores.sql` ·
 **Deliverables:** D4 (forecasts stored) and D5 (backtest) in [`docs/team.md`](../docs/team.md)
+
+Every folder of this part ends in `_derek`, so the branch merges into the shared repository without touching anyone
+else's folders. Agents import `forecast_derek` (`docs/contracts.md` still calls the module `forecast/`).
 
 ## In one minute
 
@@ -15,7 +18,7 @@ the model never saw.
   `forecast_station_days()`. The API in `api/` reads the stored rows to show crowding with its range.
 - **Every number comes from Timestral.** It runs zero-shot on a CPU, with covariates known in advance (day of week,
   holidays, events). Each row records the model size and when it was made.
-- **The proof.** `python -m backtest --start … --end …` replays any past window and compares Timestral with a
+- **The proof.** `python -m backtest_derek --start … --end …` replays any past window and compares Timestral with a
   seasonal-naive baseline. The errors are stored in ClickHouse and attached as scores to the Langfuse trace.
 - **The result.** January–June 2026, 11 stations next to big venues, 1,983 station-days: Timestral's error is 10.4%
   against 13.7% for the baseline (24% lower), and 83% of real values fall inside its q10–q90 band (80% expected).
@@ -26,13 +29,13 @@ the model never saw.
 
 ```mermaid
 flowchart LR
-    subgraph pipe["forecast/ pipeline"]
+    subgraph pipe["forecast_derek/ pipeline"]
         direction LR
         data["1 · history<br/>data.py"] --> cov["2 · covariates<br/>covariates.py"] --> ts["3 · Timestral<br/>model.py"] --> out["4 · rows<br/>run.py"]
     end
 
     orch["agents/<br/>Mistral Large 4 orchestrator"] -->|"forecast_station_days()"| pipe
-    bt["backtest/<br/>python -m backtest"] -->|"replays past windows"| pipe
+    bt["backtest_derek/<br/>python -m backtest_derek"] -->|"replays past windows"| pipe
     src[("ClickHouse<br/>ridership_daily · calendar_daily · events")] --> data
     src --> cov
     idfm["IDFM open-data API<br/>fallback"] -.-> data
@@ -48,7 +51,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     participant A as Orchestrator (agents/)
-    participant F as forecast/
+    participant F as forecast_derek/
     participant C as ClickHouse
     participant T as Timestral (CPU)
     participant L as Langfuse
@@ -99,7 +102,7 @@ history the model sees ───────────────────
 | `timestral_calendar` | Adds day of week, bank holidays and school holidays |
 | `timestral_calendar_events` | Adds the event flag (runs automatically once an events table is loaded) |
 
-Metrics (`backtest/metrics.py`), computed overall, per station, and for event days against other days when events
+Metrics (`backtest_derek/metrics.py`), computed overall, per station, and for event days against other days when events
 are known:
 
 | Metric | Meaning |
@@ -114,28 +117,28 @@ are known:
 
 | File | Role | Main names |
 |---|---|---|
-| `forecast/run.py` | The forecast pipeline and the contract entry point | `forecast_station_days()`, `forecast_run()`, `forecast_frame()`, `store_forecasts()` |
-| `forecast/model.py` | Loads Timestral once, runs it, returns 21 quantiles | `load_forecaster()`, `predict()` |
-| `forecast/data.py` | Daily entries per station from ClickHouse or the IDFM API | `load_daily()` |
-| `forecast/covariates.py` | Covariates known in advance | `calendar_covariates()`, `bank_holidays()`, `event_flags()` |
-| `forecast/stations.py` | Venue → station ids (IDFM `id_zdc`, checked) | `VENUE_STATIONS`, `STATION_NAMES` |
-| `forecast/db.py` | ClickHouse client; queries and inserts traced as spans | `query_df()`, `insert_df()`, `has_table()`, `run_sql_file()` |
-| `forecast/config.py` | Reads `.env`; local cache folder | `env()`, `TIMESTRAL_MODEL`, `DATA_DIR` |
-| `forecast/__main__.py` | Command line: `python -m forecast` | |
-| `backtest/run.py` | Rolling-origin backtest, baseline, storage, Langfuse scores | `backtest()`, `run_backtest()`, `seasonal_naive()` |
-| `backtest/metrics.py` | WAPE, MAE, coverage, width, skill, worst misses | `score()`, `summary_table()`, `long_scores()`, `worst_misses()` |
-| `backtest/__main__.py` | Command line: `python -m backtest` | |
-| `sql/forecasts.sql` | The `forecasts` table | |
-| `sql/backtest_scores.sql` | The `backtest_scores` table | |
+| `forecast_derek/run.py` | The forecast pipeline and the contract entry point | `forecast_station_days()`, `forecast_run()`, `forecast_frame()`, `store_forecasts()` |
+| `forecast_derek/model.py` | Loads Timestral once, runs it, returns 21 quantiles | `load_forecaster()`, `predict()` |
+| `forecast_derek/data.py` | Daily entries per station from ClickHouse or the IDFM API | `load_daily()` |
+| `forecast_derek/covariates.py` | Covariates known in advance | `calendar_covariates()`, `bank_holidays()`, `event_flags()` |
+| `forecast_derek/stations.py` | Venue → station ids (IDFM `id_zdc`, checked) | `VENUE_STATIONS`, `STATION_NAMES` |
+| `forecast_derek/db.py` | ClickHouse client; queries and inserts traced as spans | `query_df()`, `insert_df()`, `has_table()`, `run_sql_file()` |
+| `forecast_derek/config.py` | Reads `.env`; local cache folder | `env()`, `TIMESTRAL_MODEL`, `DATA_DIR` |
+| `forecast_derek/__main__.py` | Command line: `python -m forecast_derek` | |
+| `backtest_derek/run.py` | Rolling-origin backtest, baseline, storage, Langfuse scores | `backtest()`, `run_backtest()`, `seasonal_naive()` |
+| `backtest_derek/metrics.py` | WAPE, MAE, coverage, width, skill, worst misses | `score()`, `summary_table()`, `long_scores()`, `worst_misses()` |
+| `backtest_derek/__main__.py` | Command line: `python -m backtest_derek` | |
+| `sql_derek/forecasts.sql` | The `forecasts` table | |
+| `sql_derek/backtest_scores.sql` | The `backtest_scores` table | |
 
 ## Services
 
 | Service | What it does here | Where in the code | Settings in `.env` |
 |---|---|---|---|
-| **Timestral** (Mistral, open weights) | Produces every forecast: zero-shot, on CPU, 21 quantiles, covariates known in advance | `forecast/model.py` | `TIMESTRAL_MODEL` (default `mistralai/Timestral-28M`; our runs use `mistralai/Timestral-209M`) |
-| **ClickHouse Cloud** | Reads ridership, calendar and events; stores forecasts and backtest scores | `forecast/db.py`, `sql/` | `CLICKHOUSE_HOST`, `CLICKHOUSE_PORT`, `CLICKHOUSE_USER`, `CLICKHOUSE_PASSWORD` (optional: `CLICKHOUSE_DATABASE`, `CLICKHOUSE_SECURE`) |
-| **Langfuse Cloud** | One trace per run; SQL, IDFM and Timestral calls as spans; backtest metrics as scores | `@observe` in `db.py`, `data.py`, `model.py`, `run.py`, `backtest/run.py` | `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL` (or `LANGFUSE_HOST`) |
-| **IDFM open data** | Fallback source of daily entries, no key needed, until `ridership_daily` is loaded | `forecast/data.py` | none |
+| **Timestral** (Mistral, open weights) | Produces every forecast: zero-shot, on CPU, 21 quantiles, covariates known in advance | `forecast_derek/model.py` | `TIMESTRAL_MODEL` (default `mistralai/Timestral-28M`; our runs use `mistralai/Timestral-209M`) |
+| **ClickHouse Cloud** | Reads ridership, calendar and events; stores forecasts and backtest scores | `forecast_derek/db.py`, `sql_derek/` | `CLICKHOUSE_HOST`, `CLICKHOUSE_PORT`, `CLICKHOUSE_USER`, `CLICKHOUSE_PASSWORD` (optional: `CLICKHOUSE_DATABASE`, `CLICKHOUSE_SECURE`) |
+| **Langfuse Cloud** | One trace per run; SQL, IDFM and Timestral calls as spans; backtest metrics as scores | `@observe` in `db.py`, `data.py`, `model.py`, `run.py`, `backtest_derek/run.py` | `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL` (or `LANGFUSE_HOST`) |
+| **IDFM open data** | Fallback source of daily entries, no key needed, until `ridership_daily` is loaded | `forecast_derek/data.py` | none |
 | **Mistral Large 4** | Not called in these folders: the orchestrator in `agents/` decides what to forecast and calls `forecast_station_days()` | `agents/` | `MISTRAL_API_KEY` |
 
 Without ClickHouse settings the forecast still runs on IDFM data and prints its result; `--store` needs ClickHouse.
@@ -226,7 +229,7 @@ variant, then two `clickhouse.insert` spans (`forecasts`, `backtest_scores`). It
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate   # Python 3.11 to 3.13
-pip install -r forecast/requirements.txt
+pip install -r forecast_derek/requirements.txt
 cp .env.example .env                                 # then fill in the ClickHouse and Langfuse keys
 ```
 
@@ -237,13 +240,13 @@ The first run downloads the Timestral weights from Hugging Face (Timestral-28M i
 
 ```bash
 # Accor Arena stations on the demo night, printed only
-python -m forecast --venue "Accor Arena" --start 2026-12-05 --days 1
+python -m forecast_derek --venue "Accor Arena" --start 2026-12-05 --days 1
 
 # Every venue station for a week, stored in ClickHouse
-python -m forecast --all-venues --start 2026-12-05 --days 7 --store --model mistralai/Timestral-209M
+python -m forecast_derek --all-venues --start 2026-12-05 --days 7 --store --model mistralai/Timestral-209M
 
 # Without covariates, to compare
-python -m forecast --stations 71607 --start 2026-12-05 --no-events --no-calendar
+python -m forecast_derek --stations 71607 --start 2026-12-05 --no-events --no-calendar
 ```
 
 It prints q10, q50 and q90 per station and day, the `run_id` when stored, and the link to the Langfuse trace.
@@ -252,25 +255,25 @@ It prints q10, q50 and q90 per station and day, the `run_id` when stored, and th
 
 ```bash
 # All venue stations, 7-day blocks
-python -m backtest --start 2026-01-01 --end 2026-06-30
+python -m backtest_derek --start 2026-01-01 --end 2026-06-30
 
 # One venue, 14-day blocks
-python -m backtest --venue "Stade de France" --start 2026-04-01 --end 2026-06-30 --horizon 14
+python -m backtest_derek --venue "Stade de France" --start 2026-04-01 --end 2026-06-30 --horizon 14
 
 # Print only, nothing written to ClickHouse
-python -m backtest --start 2026-04-01 --end 2026-06-30 --no-store
+python -m backtest_derek --start 2026-04-01 --end 2026-06-30 --no-store
 ```
 
 Any window the data covers works, so a holdout the judges pick can be run live. The output shows the metrics per
 variant, event days when known, the 10 worst misses and the Langfuse link; every row is also saved to
-`data/backtest/<backtest_id>.csv`. With the IDFM fallback the data starts on 1 July 2025, so start the window a few
+`data/backtest_derek/<backtest_id>.csv`. With the IDFM fallback the data starts on 1 July 2025, so start the window a few
 months later to leave history before it.
 
 ### From Python (agents)
 
 ```python
 from datetime import date
-from forecast import forecast_station_days
+from forecast_derek import forecast_station_days
 
 run_id = forecast_station_days(["71607", "71576"], start=date(2026, 12, 5), horizon_days=1)
 # The rows are in ClickHouse: SELECT * FROM forecasts WHERE run_id = '<run_id>'
@@ -344,7 +347,7 @@ The biggest misses across both runs, shown on purpose:
 
 ## Next
 
-- **D12, scored evals** in `evals/`: a rule check (the recommended route never uses a disrupted line, 0 or 1) and an
+- **D12, scored evals** in `evals_derek/`: a rule check (the recommended route never uses a disrupted line, 0 or 1) and an
   LLM-as-judge with Mistral (explanation clear, range shown, trade-off stated), as scores on the agent traces.
 - **Event covariate** in the backtest once `events_history` is loaded: `timestral_calendar_events` appears on its own,
   with metrics split between event days and other days.
@@ -354,5 +357,5 @@ The biggest misses across both runs, shown on purpose:
 
 ## Built during the event
 
-Everything in `forecast/`, `backtest/`, `sql/forecasts.sql` and `sql/backtest_scores.sql` was written on
+Everything in `forecast_derek/`, `backtest_derek/`, `sql_derek/forecasts.sql` and `sql_derek/backtest_scores.sql` was written on
 5 December 2026, during the hackathon.
