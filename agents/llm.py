@@ -139,7 +139,8 @@ def ask_json(recorder, agent: str, model: str, system: str, user: dict, schema: 
                                                + json.dumps(schema.model_json_schema())},
         {"role": "user", "content": json.dumps(user, default=str, ensure_ascii=False)},
     ]
-    with tracing.span(f"{agent}.llm", input=messages, as_type="generation") as obs:
+    with recorder.step(agent, f"mistral.{model}"), \
+            tracing.span(f"{agent}.llm", input=messages, as_type="generation") as obs:
         if offline():
             result = offline_answer()
             _record_generation(obs, recorder, model, result.model_dump(mode="json"), 0, 0)
@@ -158,7 +159,8 @@ def call_tool(recorder, agent: str, model: str, system: str, user: dict, tool: d
         {"role": "system", "content": system},
         {"role": "user", "content": json.dumps(user, default=str, ensure_ascii=False)},
     ]
-    with tracing.span(f"{agent}.llm", input={"messages": messages, "tools": [tool]}, as_type="generation") as obs:
+    with recorder.step(agent, f"mistral.{model}", {"tool": tool["function"]["name"]}), \
+            tracing.span(f"{agent}.llm", input={"messages": messages, "tools": [tool]}, as_type="generation") as obs:
         if offline():
             calls = [offline_args()]
             _record_generation(obs, recorder, model, {"tool_calls": calls}, 0, 0)

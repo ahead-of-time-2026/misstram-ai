@@ -1,0 +1,4167 @@
+{
+ "journeys": [
+  {
+   "arrival_date_time": "20261205T232729",
+   "departure_date_time": "20261205T225214",
+   "duration": 2115,
+   "nb_transfers": 1,
+   "sections": [
+    {
+     "type": "street_network",
+     "from": {
+      "id": "2.256287;48.838452",
+      "name": "14 Place de la Porte de Saint-Cloud (Paris)",
+      "embedded_type": "address",
+      "quality": 0,
+      "address": {
+       "id": "2.256287;48.838452",
+       "name": "14 Place de la Porte de Saint-Cloud",
+       "house_number": 14,
+       "label": "14 Place de la Porte de Saint-Cloud (Paris)",
+       "coord": {
+        "lat": "48.837943",
+        "lon": "2.256481"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:osm:relation:2191090",
+         "name": "Quartier d'Auteuil",
+         "label": "Quartier d'Auteuil (75016-75116)",
+         "coord": {
+          "lat": "48.850590",
+          "lon": "2.252226"
+         },
+         "insee": "",
+         "zip_code": "75016-75116",
+         "level": 10
+        },
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000-75116",
+         "level": 8
+        },
+        {
+         "id": "admin:osm:relation:71525",
+         "name": "Paris",
+         "label": "Paris",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75",
+         "zip_code": "",
+         "level": 6
+        },
+        {
+         "id": "admin:osm:relation:8649",
+         "name": "Île-de-France",
+         "label": "Île-de-France",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "11",
+         "zip_code": "",
+         "level": 4
+        },
+        {
+         "id": "admin:osm:relation:2202162",
+         "name": "France",
+         "label": "France",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "",
+         "zip_code": "",
+         "level": 2
+        },
+        {
+         "id": "admin:osm:relation:9517",
+         "name": "Paris 16e Arrondissement",
+         "label": "Paris 16e Arrondissement (75016-75116)",
+         "coord": {
+          "lat": "48.863634",
+          "lon": "2.276485"
+         },
+         "insee": "75116",
+         "zip_code": "75016-75116",
+         "level": 9
+        }
+       ]
+      }
+     },
+     "to": {
+      "id": "stop_point:IDFM:21914",
+      "name": "Porte de Saint-Cloud (Paris)",
+      "embedded_type": "stop_point",
+      "quality": 0,
+      "stop_point": {
+       "id": "stop_point:IDFM:21914",
+       "name": "Porte de Saint-Cloud",
+       "label": "Porte de Saint-Cloud (Paris)",
+       "coord": {
+        "lat": "48.837905",
+        "lon": "2.257115"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+         "level": 8
+        },
+        {
+         "id": "admin:fr:75116",
+         "name": "Paris 16e Arrondissement",
+         "label": "Paris 16e Arrondissement (75016-75116)",
+         "coord": {
+          "lat": "48.863634",
+          "lon": "2.276485"
+         },
+         "insee": "75116",
+         "zip_code": "75016;75116",
+         "level": 9
+        },
+        {
+         "id": "admin:osm:relation:2191090",
+         "name": "Quartier d'Auteuil",
+         "label": "Quartier d'Auteuil (75016-75116)",
+         "coord": {
+          "lat": "48.850590",
+          "lon": "2.252226"
+         },
+         "insee": "",
+         "zip_code": "75016;75116",
+         "level": 10
+        }
+       ],
+       "codes": [
+        {
+         "type": "netex_monomodal_stopplace",
+         "value": "monomodalStopPlace:44524"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21914"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463259"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "monomodalStopPlace:44524"
+        },
+        {
+         "type": "source",
+         "value": "FR::Quay:21914:FR1"
+        }
+       ],
+       "stop_area": {
+        "id": "stop_area:IDFM:71084",
+        "name": "Porte de Saint-Cloud",
+        "label": "Porte de Saint-Cloud (Paris)",
+        "timezone": "Europe/Paris",
+        "coord": {
+         "lat": "48.838117",
+         "lon": "2.257160"
+        },
+        "codes": [
+         {
+          "type": "source",
+          "value": "FR::multimodalStopPlace:71084:FR1"
+         }
+        ],
+        "links": [],
+        "comment": ""
+       },
+       "equipments": [
+        "has_visual_announcement",
+        "has_audible_announcement"
+       ],
+       "links": [],
+       "address": {
+        "id": "2.257115;48.837905",
+        "name": "Place de la Porte de Saint-Cloud",
+        "house_number": 0,
+        "label": "Place de la Porte de Saint-Cloud (Paris)",
+        "coord": {
+         "lat": "48.837905",
+         "lon": "2.257115"
+        },
+        "administrative_regions": [
+         {
+          "id": "admin:fr:75056",
+          "name": "Paris",
+          "label": "Paris (75000-75116)",
+          "coord": {
+           "lat": "48.853495",
+           "lon": "2.348391"
+          },
+          "insee": "75056",
+          "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+          "level": 8
+         },
+         {
+          "id": "admin:fr:75116",
+          "name": "Paris 16e Arrondissement",
+          "label": "Paris 16e Arrondissement (75016-75116)",
+          "coord": {
+           "lat": "48.863634",
+           "lon": "2.276485"
+          },
+          "insee": "75116",
+          "zip_code": "75016;75116",
+          "level": 9
+         },
+         {
+          "id": "admin:osm:relation:2191090",
+          "name": "Quartier d'Auteuil",
+          "label": "Quartier d'Auteuil (75016-75116)",
+          "coord": {
+           "lat": "48.850590",
+           "lon": "2.252226"
+          },
+          "insee": "",
+          "zip_code": "75016;75116",
+          "level": 10
+         }
+        ]
+       },
+       "fare_zone": {
+        "name": "1"
+       }
+      }
+     },
+     "departure_date_time": "20261205T225214",
+     "arrival_date_time": "20261205T225500"
+    },
+    {
+     "type": "public_transport",
+     "display_informations": {
+      "direction": "Mairie de Montreuil (Montreuil)",
+      "code": "9",
+      "network": "RATP",
+      "color": "D2D200",
+      "name": "9",
+      "label": "9",
+      "text_color": "000000",
+      "commercial_mode": "Métro",
+      "links": [
+       {
+        "id": "stop_area:IDFM:71785",
+        "rel": "terminus",
+        "type": "stop_area",
+        "templated": false,
+        "internal": true
+       }
+      ],
+      "description": "",
+      "physical_mode": "Métro",
+      "headsign": "Mairie de Montreuil",
+      "equipments": [
+       "has_air_conditioned"
+      ],
+      "trip_short_name": "RATP",
+      "company": "RATP"
+     },
+     "from": {
+      "id": "stop_point:IDFM:21914",
+      "name": "Porte de Saint-Cloud (Paris)",
+      "embedded_type": "stop_point",
+      "quality": 0,
+      "stop_point": {
+       "id": "stop_point:IDFM:21914",
+       "name": "Porte de Saint-Cloud",
+       "label": "Porte de Saint-Cloud (Paris)",
+       "coord": {
+        "lat": "48.837905",
+        "lon": "2.257115"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+         "level": 8
+        },
+        {
+         "id": "admin:fr:75116",
+         "name": "Paris 16e Arrondissement",
+         "label": "Paris 16e Arrondissement (75016-75116)",
+         "coord": {
+          "lat": "48.863634",
+          "lon": "2.276485"
+         },
+         "insee": "75116",
+         "zip_code": "75016;75116",
+         "level": 9
+        },
+        {
+         "id": "admin:osm:relation:2191090",
+         "name": "Quartier d'Auteuil",
+         "label": "Quartier d'Auteuil (75016-75116)",
+         "coord": {
+          "lat": "48.850590",
+          "lon": "2.252226"
+         },
+         "insee": "",
+         "zip_code": "75016;75116",
+         "level": 10
+        }
+       ],
+       "codes": [
+        {
+         "type": "netex_monomodal_stopplace",
+         "value": "monomodalStopPlace:44524"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21914"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463259"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "monomodalStopPlace:44524"
+        },
+        {
+         "type": "source",
+         "value": "FR::Quay:21914:FR1"
+        }
+       ],
+       "stop_area": {
+        "id": "stop_area:IDFM:71084",
+        "name": "Porte de Saint-Cloud",
+        "label": "Porte de Saint-Cloud (Paris)",
+        "timezone": "Europe/Paris",
+        "coord": {
+         "lat": "48.838117",
+         "lon": "2.257160"
+        },
+        "codes": [
+         {
+          "type": "source",
+          "value": "FR::multimodalStopPlace:71084:FR1"
+         }
+        ],
+        "links": [],
+        "comment": ""
+       },
+       "equipments": [
+        "has_visual_announcement",
+        "has_audible_announcement"
+       ],
+       "links": [],
+       "address": {
+        "id": "2.257115;48.837905",
+        "name": "Place de la Porte de Saint-Cloud",
+        "house_number": 0,
+        "label": "Place de la Porte de Saint-Cloud (Paris)",
+        "coord": {
+         "lat": "48.837905",
+         "lon": "2.257115"
+        },
+        "administrative_regions": [
+         {
+          "id": "admin:fr:75056",
+          "name": "Paris",
+          "label": "Paris (75000-75116)",
+          "coord": {
+           "lat": "48.853495",
+           "lon": "2.348391"
+          },
+          "insee": "75056",
+          "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+          "level": 8
+         },
+         {
+          "id": "admin:fr:75116",
+          "name": "Paris 16e Arrondissement",
+          "label": "Paris 16e Arrondissement (75016-75116)",
+          "coord": {
+           "lat": "48.863634",
+           "lon": "2.276485"
+          },
+          "insee": "75116",
+          "zip_code": "75016;75116",
+          "level": 9
+         },
+         {
+          "id": "admin:osm:relation:2191090",
+          "name": "Quartier d'Auteuil",
+          "label": "Quartier d'Auteuil (75016-75116)",
+          "coord": {
+           "lat": "48.850590",
+           "lon": "2.252226"
+          },
+          "insee": "",
+          "zip_code": "75016;75116",
+          "level": 10
+         }
+        ]
+       },
+       "fare_zone": {
+        "name": "1"
+       }
+      }
+     },
+     "to": {
+      "id": "stop_point:IDFM:21911",
+      "name": "Saint-Augustin (Paris)",
+      "embedded_type": "stop_point",
+      "quality": 0,
+      "stop_point": {
+       "id": "stop_point:IDFM:21911",
+       "name": "Saint-Augustin",
+       "label": "Saint-Augustin (Paris)",
+       "coord": {
+        "lat": "48.874547",
+        "lon": "2.321014"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+         "level": 8
+        },
+        {
+         "id": "admin:fr:75108",
+         "name": "Paris 8e Arrondissement",
+         "label": "Paris 8e Arrondissement (75008)",
+         "coord": {
+          "lat": "48.877480",
+          "lon": "2.317650"
+         },
+         "insee": "75108",
+         "zip_code": "75008",
+         "level": 9
+        },
+        {
+         "id": "admin:osm:relation:2188826",
+         "name": "Quartier de la Madeleine",
+         "label": "Quartier de la Madeleine (75008)",
+         "coord": {
+          "lat": "48.871266",
+          "lon": "2.320054"
+         },
+         "insee": "",
+         "zip_code": "75008",
+         "level": 10
+        }
+       ],
+       "codes": [
+        {
+         "type": "netex_monomodal_stopplace",
+         "value": "monomodalStopPlace:44857"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21911"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463300"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "monomodalStopPlace:44857"
+        },
+        {
+         "type": "source",
+         "value": "FR::Quay:21911:FR1"
+        }
+       ],
+       "stop_area": {
+        "id": "stop_area:IDFM:73690",
+        "name": "Saint-Augustin",
+        "label": "Saint-Augustin (Paris)",
+        "timezone": "Europe/Paris",
+        "coord": {
+         "lat": "48.874593",
+         "lon": "2.319650"
+        },
+        "codes": [
+         {
+          "type": "source",
+          "value": "FR::multimodalStopPlace:73690:FR1"
+         }
+        ],
+        "links": [],
+        "comment": ""
+       },
+       "equipments": [
+        "has_visual_announcement",
+        "has_audible_announcement"
+       ],
+       "links": [],
+       "address": {
+        "id": "2.321014;48.874547",
+        "name": "Boulevard Haussmann",
+        "house_number": 87,
+        "label": "87 Boulevard Haussmann (Paris)",
+        "coord": {
+         "lat": "48.874547",
+         "lon": "2.321014"
+        },
+        "administrative_regions": [
+         {
+          "id": "admin:fr:75056",
+          "name": "Paris",
+          "label": "Paris (75000-75116)",
+          "coord": {
+           "lat": "48.853495",
+           "lon": "2.348391"
+          },
+          "insee": "75056",
+          "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+          "level": 8
+         },
+         {
+          "id": "admin:fr:75108",
+          "name": "Paris 8e Arrondissement",
+          "label": "Paris 8e Arrondissement (75008)",
+          "coord": {
+           "lat": "48.877480",
+           "lon": "2.317650"
+          },
+          "insee": "75108",
+          "zip_code": "75008",
+          "level": 9
+         },
+         {
+          "id": "admin:osm:relation:2188826",
+          "name": "Quartier de la Madeleine",
+          "label": "Quartier de la Madeleine (75008)",
+          "coord": {
+           "lat": "48.871266",
+           "lon": "2.320054"
+          },
+          "insee": "",
+          "zip_code": "75008",
+          "level": 10
+         }
+        ]
+       },
+       "fare_zone": {
+        "name": "1"
+       }
+      }
+     },
+     "departure_date_time": "20261205T225500",
+     "arrival_date_time": "20261205T231402"
+    },
+    {
+     "type": "transfer",
+     "from": {
+      "id": "stop_point:IDFM:21911",
+      "name": "Saint-Augustin (Paris)",
+      "embedded_type": "stop_point",
+      "quality": 0,
+      "stop_point": {
+       "id": "stop_point:IDFM:21911",
+       "name": "Saint-Augustin",
+       "label": "Saint-Augustin (Paris)",
+       "coord": {
+        "lat": "48.874547",
+        "lon": "2.321014"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+         "level": 8
+        },
+        {
+         "id": "admin:fr:75108",
+         "name": "Paris 8e Arrondissement",
+         "label": "Paris 8e Arrondissement (75008)",
+         "coord": {
+          "lat": "48.877480",
+          "lon": "2.317650"
+         },
+         "insee": "75108",
+         "zip_code": "75008",
+         "level": 9
+        },
+        {
+         "id": "admin:osm:relation:2188826",
+         "name": "Quartier de la Madeleine",
+         "label": "Quartier de la Madeleine (75008)",
+         "coord": {
+          "lat": "48.871266",
+          "lon": "2.320054"
+         },
+         "insee": "",
+         "zip_code": "75008",
+         "level": 10
+        }
+       ],
+       "codes": [
+        {
+         "type": "netex_monomodal_stopplace",
+         "value": "monomodalStopPlace:44857"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21911"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463300"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "monomodalStopPlace:44857"
+        },
+        {
+         "type": "source",
+         "value": "FR::Quay:21911:FR1"
+        }
+       ],
+       "stop_area": {
+        "id": "stop_area:IDFM:73690",
+        "name": "Saint-Augustin",
+        "label": "Saint-Augustin (Paris)",
+        "timezone": "Europe/Paris",
+        "coord": {
+         "lat": "48.874593",
+         "lon": "2.319650"
+        },
+        "codes": [
+         {
+          "type": "source",
+          "value": "FR::multimodalStopPlace:73690:FR1"
+         }
+        ],
+        "links": [],
+        "comment": ""
+       },
+       "equipments": [
+        "has_visual_announcement",
+        "has_audible_announcement"
+       ],
+       "links": [],
+       "address": {
+        "id": "2.321014;48.874547",
+        "name": "Boulevard Haussmann",
+        "house_number": 87,
+        "label": "87 Boulevard Haussmann (Paris)",
+        "coord": {
+         "lat": "48.874547",
+         "lon": "2.321014"
+        },
+        "administrative_regions": [
+         {
+          "id": "admin:fr:75056",
+          "name": "Paris",
+          "label": "Paris (75000-75116)",
+          "coord": {
+           "lat": "48.853495",
+           "lon": "2.348391"
+          },
+          "insee": "75056",
+          "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+          "level": 8
+         },
+         {
+          "id": "admin:fr:75108",
+          "name": "Paris 8e Arrondissement",
+          "label": "Paris 8e Arrondissement (75008)",
+          "coord": {
+           "lat": "48.877480",
+           "lon": "2.317650"
+          },
+          "insee": "75108",
+          "zip_code": "75008",
+          "level": 9
+         },
+         {
+          "id": "admin:osm:relation:2188826",
+          "name": "Quartier de la Madeleine",
+          "label": "Quartier de la Madeleine (75008)",
+          "coord": {
+           "lat": "48.871266",
+           "lon": "2.320054"
+          },
+          "insee": "",
+          "zip_code": "75008",
+          "level": 10
+         }
+        ]
+       },
+       "fare_zone": {
+        "name": "1"
+       },
+       "access_points": [
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50210133",
+         "name": "bd Malesherbes",
+         "coord": {
+          "lat": "48.874458",
+          "lon": "2.321206"
+         },
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 20,
+         "traversal_time": 21,
+         "parent_station": {
+          "id": "stop_area:IDFM:73690",
+          "name": "Saint-Augustin",
+          "label": "Saint-Augustin (Paris)",
+          "timezone": "Europe/Paris",
+          "coord": {
+           "lat": "48.874593",
+           "lon": "2.319650"
+          },
+          "codes": [
+           {
+            "type": "source",
+            "value": "FR::multimodalStopPlace:73690:FR1"
+           }
+          ],
+          "links": [],
+          "comment": ""
+         },
+         "stop_code": "1",
+         "embedded_type": "pt_access_point"
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50210134",
+         "name": "bd Haussmann",
+         "coord": {
+          "lat": "48.874629",
+          "lon": "2.321326"
+         },
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 29,
+         "traversal_time": 31,
+         "parent_station": {
+          "id": "stop_area:IDFM:73690",
+          "name": "Saint-Augustin",
+          "label": "Saint-Augustin (Paris)",
+          "timezone": "Europe/Paris",
+          "coord": {
+           "lat": "48.874593",
+           "lon": "2.319650"
+          },
+          "codes": [
+           {
+            "type": "source",
+            "value": "FR::multimodalStopPlace:73690:FR1"
+           }
+          ],
+          "links": [],
+          "comment": ""
+         },
+         "stop_code": "2",
+         "embedded_type": "pt_access_point"
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50148290",
+         "name": "bd Haussmann",
+         "coord": {
+          "lat": "48.874576",
+          "lon": "2.321490"
+         },
+         "is_entrance": false,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 42,
+         "traversal_time": 44,
+         "parent_station": {
+          "id": "stop_area:IDFM:73690",
+          "name": "Saint-Augustin",
+          "label": "Saint-Augustin (Paris)",
+          "timezone": "Europe/Paris",
+          "coord": {
+           "lat": "48.874593",
+           "lon": "2.319650"
+          },
+          "codes": [
+           {
+            "type": "source",
+            "value": "FR::multimodalStopPlace:73690:FR1"
+           }
+          ],
+          "links": [],
+          "comment": ""
+         },
+         "stop_code": "2",
+         "embedded_type": "pt_access_point"
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50148289",
+         "name": "bd Malesherbes",
+         "coord": {
+          "lat": "48.874422",
+          "lon": "2.321329"
+         },
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 32,
+         "traversal_time": 34,
+         "parent_station": {
+          "id": "stop_area:IDFM:73690",
+          "name": "Saint-Augustin",
+          "label": "Saint-Augustin (Paris)",
+          "timezone": "Europe/Paris",
+          "coord": {
+           "lat": "48.874593",
+           "lon": "2.319650"
+          },
+          "codes": [
+           {
+            "type": "source",
+            "value": "FR::multimodalStopPlace:73690:FR1"
+           }
+          ],
+          "links": [],
+          "comment": ""
+         },
+         "stop_code": "1",
+         "embedded_type": "pt_access_point"
+        }
+       ]
+      }
+     },
+     "to": {
+      "id": "stop_point:IDFM:462972",
+      "name": "Saint-Lazare (Paris)",
+      "embedded_type": "stop_point",
+      "quality": 0,
+      "stop_point": {
+       "id": "stop_point:IDFM:462972",
+       "name": "Saint-Lazare",
+       "label": "Saint-Lazare (Paris)",
+       "coord": {
+        "lat": "48.875797",
+        "lon": "2.324242"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+         "level": 8
+        },
+        {
+         "id": "admin:fr:75108",
+         "name": "Paris 8e Arrondissement",
+         "label": "Paris 8e Arrondissement (75008)",
+         "coord": {
+          "lat": "48.877480",
+          "lon": "2.317650"
+         },
+         "insee": "75108",
+         "zip_code": "75008",
+         "level": 9
+        },
+        {
+         "id": "admin:osm:relation:2188825",
+         "name": "Quartier de l'Europe",
+         "label": "Quartier de l'Europe (75008)",
+         "coord": {
+          "lat": "48.878150",
+          "lon": "2.317181"
+         },
+         "insee": "",
+         "zip_code": "75008",
+         "level": 10
+        }
+       ],
+       "codes": [
+        {
+         "type": "netex_monomodal_stopplace",
+         "value": "monomodalStopPlace:462374"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21962"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21963"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21964"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22218"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "462969"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "462970"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "462971"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "462972"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "monomodalStopPlace:462374"
+        },
+        {
+         "type": "source",
+         "value": "FR::Quay:462972:FR1"
+        }
+       ],
+       "stop_area": {
+        "id": "stop_area:IDFM:71370",
+        "name": "Gare Saint-Lazare",
+        "label": "Gare Saint-Lazare (Paris)",
+        "timezone": "Europe/Paris",
+        "coord": {
+         "lat": "48.875943",
+         "lon": "2.325352"
+        },
+        "codes": [
+         {
+          "type": "TN_PA",
+          "value": "204"
+         },
+         {
+          "type": "source",
+          "value": "FR::multimodalStopPlace:71370:FR1"
+         }
+        ],
+        "links": [],
+        "comment": ""
+       },
+       "equipments": [
+        "has_wheelchair_boarding",
+        "has_visual_announcement",
+        "has_audible_announcement"
+       ],
+       "links": [],
+       "address": {
+        "id": "2.324242;48.875797",
+        "name": "Cour de Rome 8ème",
+        "house_number": 1,
+        "label": "1 Cour de Rome 8ème (Paris)",
+        "coord": {
+         "lat": "48.875797",
+         "lon": "2.324242"
+        },
+        "administrative_regions": [
+         {
+          "id": "admin:fr:75056",
+          "name": "Paris",
+          "label": "Paris (75000-75116)",
+          "coord": {
+           "lat": "48.853495",
+           "lon": "2.348391"
+          },
+          "insee": "75056",
+          "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+          "level": 8
+         },
+         {
+          "id": "admin:fr:75108",
+          "name": "Paris 8e Arrondissement",
+          "label": "Paris 8e Arrondissement (75008)",
+          "coord": {
+           "lat": "48.877480",
+           "lon": "2.317650"
+          },
+          "insee": "75108",
+          "zip_code": "75008",
+          "level": 9
+         },
+         {
+          "id": "admin:osm:relation:2188825",
+          "name": "Quartier de l'Europe",
+          "label": "Quartier de l'Europe (75008)",
+          "coord": {
+           "lat": "48.878150",
+           "lon": "2.317181"
+          },
+          "insee": "",
+          "zip_code": "75008",
+          "level": 10
+         }
+        ]
+       },
+       "fare_zone": {
+        "name": "1"
+       },
+       "access_points": [
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50148491",
+         "name": "r. d'Amsterdam",
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 217,
+         "traversal_time": 230,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50148491",
+          "name": "r. d'Amsterdam",
+          "access_point_code": "8",
+          "coord": {
+           "lat": "48.875919",
+           "lon": "2.326709"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50148492",
+         "name": "pl. du Havre",
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 196,
+         "traversal_time": 208,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50148492",
+          "name": "pl. du Havre",
+          "access_point_code": "2",
+          "coord": {
+           "lat": "48.875359",
+           "lon": "2.326375"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50148489",
+         "name": "rue Intérieure",
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 142,
+         "traversal_time": 151,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50148489",
+          "name": "rue Intérieure",
+          "access_point_code": "5",
+          "coord": {
+           "lat": "48.876138",
+           "lon": "2.325779"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147870",
+         "name": "Galerie des Marchands",
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 51,
+         "traversal_time": 54,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50147870",
+          "name": "Galerie des Marchands",
+          "access_point_code": "4",
+          "coord": {
+           "lat": "48.876060",
+           "lon": "2.324675"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50148494",
+         "name": "r. de Caumartin",
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 403,
+         "traversal_time": 428,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50148494",
+          "name": "r. de Caumartin",
+          "access_point_code": "10",
+          "coord": {
+           "lat": "48.875760",
+           "lon": "2.328838"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50148490",
+         "name": "cour du Havre",
+         "is_entrance": false,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 195,
+         "traversal_time": 208,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50148490",
+          "name": "cour du Havre",
+          "access_point_code": "9",
+          "coord": {
+           "lat": "48.876124",
+           "lon": "2.326420"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147868",
+         "name": "r. de l'Arcade",
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 150,
+         "traversal_time": 159,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50147868",
+          "name": "r. de l'Arcade",
+          "access_point_code": "7",
+          "coord": {
+           "lat": "48.874702",
+           "lon": "2.324638"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50148706",
+         "name": "r. Saint-Lazare",
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 362,
+         "traversal_time": 384,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50148706",
+          "name": "r. Saint-Lazare",
+          "access_point_code": "11",
+          "coord": {
+           "lat": "48.875829",
+           "lon": "2.328373"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50148663",
+         "name": "passage du Havre",
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 231,
+         "traversal_time": 245,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50148663",
+          "name": "passage du Havre",
+          "access_point_code": "3",
+          "coord": {
+           "lat": "48.875371",
+           "lon": "2.326797"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147867",
+         "name": "pl. Gabriel Péri",
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 112,
+         "traversal_time": 119,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50147867",
+          "name": "pl. Gabriel Péri",
+          "access_point_code": "6",
+          "coord": {
+           "lat": "48.875063",
+           "lon": "2.324865"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147869",
+         "name": "cour de Rome",
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 16,
+         "traversal_time": 17,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50147869",
+          "name": "cour de Rome",
+          "access_point_code": "1",
+          "coord": {
+           "lat": "48.875680",
+           "lon": "2.324189"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        }
+       ]
+      }
+     },
+     "departure_date_time": "20261205T231402",
+     "arrival_date_time": "20261205T231622"
+    },
+    {
+     "type": "waiting",
+     "departure_date_time": "20261205T231622",
+     "arrival_date_time": "20261205T231947"
+    },
+    {
+     "type": "public_transport",
+     "display_informations": {
+      "direction": "Aéroport d'Orly (Paray-Vieille-Poste)",
+      "code": "14",
+      "network": "RATP",
+      "color": "640082",
+      "name": "14",
+      "label": "14",
+      "text_color": "FFFFFF",
+      "commercial_mode": "Métro",
+      "links": [
+       {
+        "id": "stop_area:IDFM:63284",
+        "rel": "terminus",
+        "type": "stop_area",
+        "templated": false,
+        "internal": true
+       },
+       {
+        "id": "e0cec204-5e24-4d25-a199-94d1730dc479",
+        "rel": "disruptions",
+        "type": "disruption",
+        "templated": false,
+        "internal": true
+       }
+      ],
+      "description": "",
+      "physical_mode": "Métro",
+      "headsign": "Aéroport d'Orly",
+      "equipments": [
+       "has_wheelchair_accessibility",
+       "has_air_conditioned"
+      ],
+      "trip_short_name": "RATP",
+      "company": "RATP"
+     },
+     "from": {
+      "id": "stop_point:IDFM:462972",
+      "name": "Saint-Lazare (Paris)",
+      "embedded_type": "stop_point",
+      "quality": 0,
+      "stop_point": {
+       "id": "stop_point:IDFM:462972",
+       "name": "Saint-Lazare",
+       "label": "Saint-Lazare (Paris)",
+       "coord": {
+        "lat": "48.875797",
+        "lon": "2.324242"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+         "level": 8
+        },
+        {
+         "id": "admin:fr:75108",
+         "name": "Paris 8e Arrondissement",
+         "label": "Paris 8e Arrondissement (75008)",
+         "coord": {
+          "lat": "48.877480",
+          "lon": "2.317650"
+         },
+         "insee": "75108",
+         "zip_code": "75008",
+         "level": 9
+        },
+        {
+         "id": "admin:osm:relation:2188825",
+         "name": "Quartier de l'Europe",
+         "label": "Quartier de l'Europe (75008)",
+         "coord": {
+          "lat": "48.878150",
+          "lon": "2.317181"
+         },
+         "insee": "",
+         "zip_code": "75008",
+         "level": 10
+        }
+       ],
+       "codes": [
+        {
+         "type": "netex_monomodal_stopplace",
+         "value": "monomodalStopPlace:462374"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21962"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21963"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21964"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22218"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "462969"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "462970"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "462971"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "462972"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "monomodalStopPlace:462374"
+        },
+        {
+         "type": "source",
+         "value": "FR::Quay:462972:FR1"
+        }
+       ],
+       "stop_area": {
+        "id": "stop_area:IDFM:71370",
+        "name": "Gare Saint-Lazare",
+        "label": "Gare Saint-Lazare (Paris)",
+        "timezone": "Europe/Paris",
+        "coord": {
+         "lat": "48.875943",
+         "lon": "2.325352"
+        },
+        "codes": [
+         {
+          "type": "TN_PA",
+          "value": "204"
+         },
+         {
+          "type": "source",
+          "value": "FR::multimodalStopPlace:71370:FR1"
+         }
+        ],
+        "links": [],
+        "comment": ""
+       },
+       "equipments": [
+        "has_wheelchair_boarding",
+        "has_visual_announcement",
+        "has_audible_announcement"
+       ],
+       "links": [],
+       "address": {
+        "id": "2.324242;48.875797",
+        "name": "Cour de Rome 8ème",
+        "house_number": 1,
+        "label": "1 Cour de Rome 8ème (Paris)",
+        "coord": {
+         "lat": "48.875797",
+         "lon": "2.324242"
+        },
+        "administrative_regions": [
+         {
+          "id": "admin:fr:75056",
+          "name": "Paris",
+          "label": "Paris (75000-75116)",
+          "coord": {
+           "lat": "48.853495",
+           "lon": "2.348391"
+          },
+          "insee": "75056",
+          "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+          "level": 8
+         },
+         {
+          "id": "admin:fr:75108",
+          "name": "Paris 8e Arrondissement",
+          "label": "Paris 8e Arrondissement (75008)",
+          "coord": {
+           "lat": "48.877480",
+           "lon": "2.317650"
+          },
+          "insee": "75108",
+          "zip_code": "75008",
+          "level": 9
+         },
+         {
+          "id": "admin:osm:relation:2188825",
+          "name": "Quartier de l'Europe",
+          "label": "Quartier de l'Europe (75008)",
+          "coord": {
+           "lat": "48.878150",
+           "lon": "2.317181"
+          },
+          "insee": "",
+          "zip_code": "75008",
+          "level": 10
+         }
+        ]
+       },
+       "fare_zone": {
+        "name": "1"
+       }
+      }
+     },
+     "to": {
+      "id": "stop_point:IDFM:21959",
+      "name": "Châtelet (Paris)",
+      "embedded_type": "stop_point",
+      "quality": 0,
+      "stop_point": {
+       "id": "stop_point:IDFM:21959",
+       "name": "Châtelet",
+       "label": "Châtelet (Paris)",
+       "coord": {
+        "lat": "48.859866",
+        "lon": "2.346175"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+         "level": 8
+        },
+        {
+         "id": "admin:fr:75101",
+         "name": "Paris 1er Arrondissement",
+         "label": "Paris 1er Arrondissement (75001)",
+         "coord": {
+          "lat": "48.864614",
+          "lon": "2.334396"
+         },
+         "insee": "75101",
+         "zip_code": "75001",
+         "level": 9
+        },
+        {
+         "id": "admin:osm:relation:2172737",
+         "name": "Quartier Les Halles",
+         "label": "Quartier Les Halles (75001)",
+         "coord": {
+          "lat": "48.862285",
+          "lon": "2.344893"
+         },
+         "insee": "",
+         "zip_code": "75001",
+         "level": 10
+        }
+       ],
+       "codes": [
+        {
+         "type": "netex_monomodal_stopplace",
+         "value": "monomodalStopPlace:42587"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21959"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21966"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22087"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22092"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22364"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463060"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463079"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463158"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463159"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463160"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "monomodalStopPlace:42587"
+        },
+        {
+         "type": "source",
+         "value": "FR::Quay:21959:FR1"
+        }
+       ],
+       "stop_area": {
+        "id": "stop_area:IDFM:71264",
+        "name": "Châtelet",
+        "label": "Châtelet (Paris)",
+        "timezone": "Europe/Paris",
+        "coord": {
+         "lat": "48.858354",
+         "lon": "2.348491"
+        },
+        "codes": [
+         {
+          "type": "source",
+          "value": "FR::multimodalStopPlace:71264:FR1"
+         }
+        ],
+        "links": [],
+        "comment": ""
+       },
+       "equipments": [
+        "has_wheelchair_boarding",
+        "has_visual_announcement",
+        "has_audible_announcement"
+       ],
+       "links": [],
+       "address": {
+        "id": "2.346175;48.859866",
+        "name": "Rue des Déchargeurs",
+        "house_number": 9,
+        "label": "9 Rue des Déchargeurs (Paris)",
+        "coord": {
+         "lat": "48.859866",
+         "lon": "2.346175"
+        },
+        "administrative_regions": [
+         {
+          "id": "admin:fr:75056",
+          "name": "Paris",
+          "label": "Paris (75000-75116)",
+          "coord": {
+           "lat": "48.853495",
+           "lon": "2.348391"
+          },
+          "insee": "75056",
+          "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+          "level": 8
+         },
+         {
+          "id": "admin:fr:75101",
+          "name": "Paris 1er Arrondissement",
+          "label": "Paris 1er Arrondissement (75001)",
+          "coord": {
+           "lat": "48.864614",
+           "lon": "2.334396"
+          },
+          "insee": "75101",
+          "zip_code": "75001",
+          "level": 9
+         },
+         {
+          "id": "admin:osm:relation:2172737",
+          "name": "Quartier Les Halles",
+          "label": "Quartier Les Halles (75001)",
+          "coord": {
+           "lat": "48.862285",
+           "lon": "2.344893"
+          },
+          "insee": "",
+          "zip_code": "75001",
+          "level": 10
+         }
+        ]
+       },
+       "fare_zone": {
+        "name": "1"
+       }
+      }
+     },
+     "departure_date_time": "20261205T231947",
+     "arrival_date_time": "20261205T232420"
+    },
+    {
+     "type": "street_network",
+     "from": {
+      "id": "stop_point:IDFM:21959",
+      "name": "Châtelet (Paris)",
+      "embedded_type": "stop_point",
+      "quality": 0,
+      "stop_point": {
+       "id": "stop_point:IDFM:21959",
+       "name": "Châtelet",
+       "label": "Châtelet (Paris)",
+       "coord": {
+        "lat": "48.859866",
+        "lon": "2.346175"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+         "level": 8
+        },
+        {
+         "id": "admin:fr:75101",
+         "name": "Paris 1er Arrondissement",
+         "label": "Paris 1er Arrondissement (75001)",
+         "coord": {
+          "lat": "48.864614",
+          "lon": "2.334396"
+         },
+         "insee": "75101",
+         "zip_code": "75001",
+         "level": 9
+        },
+        {
+         "id": "admin:osm:relation:2172737",
+         "name": "Quartier Les Halles",
+         "label": "Quartier Les Halles (75001)",
+         "coord": {
+          "lat": "48.862285",
+          "lon": "2.344893"
+         },
+         "insee": "",
+         "zip_code": "75001",
+         "level": 10
+        }
+       ],
+       "codes": [
+        {
+         "type": "netex_monomodal_stopplace",
+         "value": "monomodalStopPlace:42587"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21959"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21966"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22087"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22092"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22364"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463060"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463079"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463158"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463159"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463160"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "monomodalStopPlace:42587"
+        },
+        {
+         "type": "source",
+         "value": "FR::Quay:21959:FR1"
+        }
+       ],
+       "stop_area": {
+        "id": "stop_area:IDFM:71264",
+        "name": "Châtelet",
+        "label": "Châtelet (Paris)",
+        "timezone": "Europe/Paris",
+        "coord": {
+         "lat": "48.858354",
+         "lon": "2.348491"
+        },
+        "codes": [
+         {
+          "type": "source",
+          "value": "FR::multimodalStopPlace:71264:FR1"
+         }
+        ],
+        "links": [],
+        "comment": ""
+       },
+       "equipments": [
+        "has_wheelchair_boarding",
+        "has_visual_announcement",
+        "has_audible_announcement"
+       ],
+       "links": [],
+       "address": {
+        "id": "2.346175;48.859866",
+        "name": "Rue des Déchargeurs",
+        "house_number": 9,
+        "label": "9 Rue des Déchargeurs (Paris)",
+        "coord": {
+         "lat": "48.859866",
+         "lon": "2.346175"
+        },
+        "administrative_regions": [
+         {
+          "id": "admin:fr:75056",
+          "name": "Paris",
+          "label": "Paris (75000-75116)",
+          "coord": {
+           "lat": "48.853495",
+           "lon": "2.348391"
+          },
+          "insee": "75056",
+          "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+          "level": 8
+         },
+         {
+          "id": "admin:fr:75101",
+          "name": "Paris 1er Arrondissement",
+          "label": "Paris 1er Arrondissement (75001)",
+          "coord": {
+           "lat": "48.864614",
+           "lon": "2.334396"
+          },
+          "insee": "75101",
+          "zip_code": "75001",
+          "level": 9
+         },
+         {
+          "id": "admin:osm:relation:2172737",
+          "name": "Quartier Les Halles",
+          "label": "Quartier Les Halles (75001)",
+          "coord": {
+           "lat": "48.862285",
+           "lon": "2.344893"
+          },
+          "insee": "",
+          "zip_code": "75001",
+          "level": 10
+         }
+        ]
+       },
+       "fare_zone": {
+        "name": "1"
+       }
+      }
+     },
+     "to": {
+      "id": "2.347140;48.858481",
+      "name": "3 Rue Saint-Denis (Paris)",
+      "embedded_type": "address",
+      "quality": 0,
+      "address": {
+       "id": "2.347140;48.858481",
+       "name": "3 Rue Saint-Denis",
+       "house_number": 3,
+       "label": "3 Rue Saint-Denis (Paris)",
+       "coord": {
+        "lat": "48.858570",
+        "lon": "2.347011"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:osm:relation:2172740",
+         "name": "Quartier Saint-Germain-l'Auxerrois",
+         "label": "Quartier Saint-Germain-l'Auxerrois (75001)",
+         "coord": {
+          "lat": "48.860676",
+          "lon": "2.334863"
+         },
+         "insee": "",
+         "zip_code": "75001",
+         "level": 10
+        },
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000-75116",
+         "level": 8
+        },
+        {
+         "id": "admin:osm:relation:71525",
+         "name": "Paris",
+         "label": "Paris",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75",
+         "zip_code": "",
+         "level": 6
+        },
+        {
+         "id": "admin:osm:relation:8649",
+         "name": "Île-de-France",
+         "label": "Île-de-France",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "11",
+         "zip_code": "",
+         "level": 4
+        },
+        {
+         "id": "admin:osm:relation:2202162",
+         "name": "France",
+         "label": "France",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "",
+         "zip_code": "",
+         "level": 2
+        },
+        {
+         "id": "admin:osm:relation:20727",
+         "name": "Paris 1er Arrondissement",
+         "label": "Paris 1er Arrondissement (75001)",
+         "coord": {
+          "lat": "48.864614",
+          "lon": "2.334396"
+         },
+         "insee": "75101",
+         "zip_code": "75001",
+         "level": 9
+        }
+       ]
+      }
+     },
+     "departure_date_time": "20261205T232420",
+     "arrival_date_time": "20261205T232729"
+    }
+   ]
+  },
+  {
+   "arrival_date_time": "20261205T233403",
+   "departure_date_time": "20261205T225214",
+   "duration": 2509,
+   "nb_transfers": 1,
+   "sections": [
+    {
+     "type": "street_network",
+     "from": {
+      "id": "2.256287;48.838452",
+      "name": "14 Place de la Porte de Saint-Cloud (Paris)",
+      "embedded_type": "address",
+      "quality": 0,
+      "address": {
+       "id": "2.256287;48.838452",
+       "name": "14 Place de la Porte de Saint-Cloud",
+       "house_number": 14,
+       "label": "14 Place de la Porte de Saint-Cloud (Paris)",
+       "coord": {
+        "lat": "48.837943",
+        "lon": "2.256481"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:osm:relation:2191090",
+         "name": "Quartier d'Auteuil",
+         "label": "Quartier d'Auteuil (75016-75116)",
+         "coord": {
+          "lat": "48.850590",
+          "lon": "2.252226"
+         },
+         "insee": "",
+         "zip_code": "75016-75116",
+         "level": 10
+        },
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000-75116",
+         "level": 8
+        },
+        {
+         "id": "admin:osm:relation:71525",
+         "name": "Paris",
+         "label": "Paris",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75",
+         "zip_code": "",
+         "level": 6
+        },
+        {
+         "id": "admin:osm:relation:8649",
+         "name": "Île-de-France",
+         "label": "Île-de-France",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "11",
+         "zip_code": "",
+         "level": 4
+        },
+        {
+         "id": "admin:osm:relation:2202162",
+         "name": "France",
+         "label": "France",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "",
+         "zip_code": "",
+         "level": 2
+        },
+        {
+         "id": "admin:osm:relation:9517",
+         "name": "Paris 16e Arrondissement",
+         "label": "Paris 16e Arrondissement (75016-75116)",
+         "coord": {
+          "lat": "48.863634",
+          "lon": "2.276485"
+         },
+         "insee": "75116",
+         "zip_code": "75016-75116",
+         "level": 9
+        }
+       ]
+      }
+     },
+     "to": {
+      "id": "stop_point:IDFM:21914",
+      "name": "Porte de Saint-Cloud (Paris)",
+      "embedded_type": "stop_point",
+      "quality": 0,
+      "stop_point": {
+       "id": "stop_point:IDFM:21914",
+       "name": "Porte de Saint-Cloud",
+       "label": "Porte de Saint-Cloud (Paris)",
+       "coord": {
+        "lat": "48.837905",
+        "lon": "2.257115"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+         "level": 8
+        },
+        {
+         "id": "admin:fr:75116",
+         "name": "Paris 16e Arrondissement",
+         "label": "Paris 16e Arrondissement (75016-75116)",
+         "coord": {
+          "lat": "48.863634",
+          "lon": "2.276485"
+         },
+         "insee": "75116",
+         "zip_code": "75016;75116",
+         "level": 9
+        },
+        {
+         "id": "admin:osm:relation:2191090",
+         "name": "Quartier d'Auteuil",
+         "label": "Quartier d'Auteuil (75016-75116)",
+         "coord": {
+          "lat": "48.850590",
+          "lon": "2.252226"
+         },
+         "insee": "",
+         "zip_code": "75016;75116",
+         "level": 10
+        }
+       ],
+       "codes": [
+        {
+         "type": "netex_monomodal_stopplace",
+         "value": "monomodalStopPlace:44524"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21914"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463259"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "monomodalStopPlace:44524"
+        },
+        {
+         "type": "source",
+         "value": "FR::Quay:21914:FR1"
+        }
+       ],
+       "stop_area": {
+        "id": "stop_area:IDFM:71084",
+        "name": "Porte de Saint-Cloud",
+        "label": "Porte de Saint-Cloud (Paris)",
+        "timezone": "Europe/Paris",
+        "coord": {
+         "lat": "48.838117",
+         "lon": "2.257160"
+        },
+        "codes": [
+         {
+          "type": "source",
+          "value": "FR::multimodalStopPlace:71084:FR1"
+         }
+        ],
+        "links": [],
+        "comment": ""
+       },
+       "equipments": [
+        "has_visual_announcement",
+        "has_audible_announcement"
+       ],
+       "links": [],
+       "address": {
+        "id": "2.257115;48.837905",
+        "name": "Place de la Porte de Saint-Cloud",
+        "house_number": 0,
+        "label": "Place de la Porte de Saint-Cloud (Paris)",
+        "coord": {
+         "lat": "48.837905",
+         "lon": "2.257115"
+        },
+        "administrative_regions": [
+         {
+          "id": "admin:fr:75056",
+          "name": "Paris",
+          "label": "Paris (75000-75116)",
+          "coord": {
+           "lat": "48.853495",
+           "lon": "2.348391"
+          },
+          "insee": "75056",
+          "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+          "level": 8
+         },
+         {
+          "id": "admin:fr:75116",
+          "name": "Paris 16e Arrondissement",
+          "label": "Paris 16e Arrondissement (75016-75116)",
+          "coord": {
+           "lat": "48.863634",
+           "lon": "2.276485"
+          },
+          "insee": "75116",
+          "zip_code": "75016;75116",
+          "level": 9
+         },
+         {
+          "id": "admin:osm:relation:2191090",
+          "name": "Quartier d'Auteuil",
+          "label": "Quartier d'Auteuil (75016-75116)",
+          "coord": {
+           "lat": "48.850590",
+           "lon": "2.252226"
+          },
+          "insee": "",
+          "zip_code": "75016;75116",
+          "level": 10
+         }
+        ]
+       },
+       "fare_zone": {
+        "name": "1"
+       }
+      }
+     },
+     "departure_date_time": "20261205T225214",
+     "arrival_date_time": "20261205T225500"
+    },
+    {
+     "type": "public_transport",
+     "display_informations": {
+      "direction": "Mairie de Montreuil (Montreuil)",
+      "code": "9",
+      "network": "RATP",
+      "color": "D2D200",
+      "name": "9",
+      "label": "9",
+      "text_color": "000000",
+      "commercial_mode": "Métro",
+      "links": [
+       {
+        "id": "stop_area:IDFM:71785",
+        "rel": "terminus",
+        "type": "stop_area",
+        "templated": false,
+        "internal": true
+       }
+      ],
+      "description": "",
+      "physical_mode": "Métro",
+      "headsign": "Mairie de Montreuil",
+      "equipments": [
+       "has_air_conditioned"
+      ],
+      "trip_short_name": "RATP",
+      "company": "RATP"
+     },
+     "from": {
+      "id": "stop_point:IDFM:21914",
+      "name": "Porte de Saint-Cloud (Paris)",
+      "embedded_type": "stop_point",
+      "quality": 0,
+      "stop_point": {
+       "id": "stop_point:IDFM:21914",
+       "name": "Porte de Saint-Cloud",
+       "label": "Porte de Saint-Cloud (Paris)",
+       "coord": {
+        "lat": "48.837905",
+        "lon": "2.257115"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+         "level": 8
+        },
+        {
+         "id": "admin:fr:75116",
+         "name": "Paris 16e Arrondissement",
+         "label": "Paris 16e Arrondissement (75016-75116)",
+         "coord": {
+          "lat": "48.863634",
+          "lon": "2.276485"
+         },
+         "insee": "75116",
+         "zip_code": "75016;75116",
+         "level": 9
+        },
+        {
+         "id": "admin:osm:relation:2191090",
+         "name": "Quartier d'Auteuil",
+         "label": "Quartier d'Auteuil (75016-75116)",
+         "coord": {
+          "lat": "48.850590",
+          "lon": "2.252226"
+         },
+         "insee": "",
+         "zip_code": "75016;75116",
+         "level": 10
+        }
+       ],
+       "codes": [
+        {
+         "type": "netex_monomodal_stopplace",
+         "value": "monomodalStopPlace:44524"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21914"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463259"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "monomodalStopPlace:44524"
+        },
+        {
+         "type": "source",
+         "value": "FR::Quay:21914:FR1"
+        }
+       ],
+       "stop_area": {
+        "id": "stop_area:IDFM:71084",
+        "name": "Porte de Saint-Cloud",
+        "label": "Porte de Saint-Cloud (Paris)",
+        "timezone": "Europe/Paris",
+        "coord": {
+         "lat": "48.838117",
+         "lon": "2.257160"
+        },
+        "codes": [
+         {
+          "type": "source",
+          "value": "FR::multimodalStopPlace:71084:FR1"
+         }
+        ],
+        "links": [],
+        "comment": ""
+       },
+       "equipments": [
+        "has_visual_announcement",
+        "has_audible_announcement"
+       ],
+       "links": [],
+       "address": {
+        "id": "2.257115;48.837905",
+        "name": "Place de la Porte de Saint-Cloud",
+        "house_number": 0,
+        "label": "Place de la Porte de Saint-Cloud (Paris)",
+        "coord": {
+         "lat": "48.837905",
+         "lon": "2.257115"
+        },
+        "administrative_regions": [
+         {
+          "id": "admin:fr:75056",
+          "name": "Paris",
+          "label": "Paris (75000-75116)",
+          "coord": {
+           "lat": "48.853495",
+           "lon": "2.348391"
+          },
+          "insee": "75056",
+          "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+          "level": 8
+         },
+         {
+          "id": "admin:fr:75116",
+          "name": "Paris 16e Arrondissement",
+          "label": "Paris 16e Arrondissement (75016-75116)",
+          "coord": {
+           "lat": "48.863634",
+           "lon": "2.276485"
+          },
+          "insee": "75116",
+          "zip_code": "75016;75116",
+          "level": 9
+         },
+         {
+          "id": "admin:osm:relation:2191090",
+          "name": "Quartier d'Auteuil",
+          "label": "Quartier d'Auteuil (75016-75116)",
+          "coord": {
+           "lat": "48.850590",
+           "lon": "2.252226"
+          },
+          "insee": "",
+          "zip_code": "75016;75116",
+          "level": 10
+         }
+        ]
+       },
+       "fare_zone": {
+        "name": "1"
+       }
+      }
+     },
+     "to": {
+      "id": "stop_point:IDFM:21920",
+      "name": "Strasbourg - Saint-Denis (Paris)",
+      "embedded_type": "stop_point",
+      "quality": 0,
+      "stop_point": {
+       "id": "stop_point:IDFM:21920",
+       "name": "Strasbourg - Saint-Denis",
+       "label": "Strasbourg - Saint-Denis (Paris)",
+       "coord": {
+        "lat": "48.869430",
+        "lon": "2.353540"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+         "level": 8
+        },
+        {
+         "id": "admin:fr:75102",
+         "name": "Paris 2e Arrondissement",
+         "label": "Paris 2e Arrondissement (75002)",
+         "coord": {
+          "lat": "48.868743",
+          "lon": "2.341688"
+         },
+         "insee": "75102",
+         "zip_code": "75002",
+         "level": 9
+        },
+        {
+         "id": "admin:osm:relation:2189386",
+         "name": "Quartier de Bonne-Nouvelle",
+         "label": "Quartier de Bonne-Nouvelle (75002)",
+         "coord": {
+          "lat": "48.867145",
+          "lon": "2.350076"
+         },
+         "insee": "",
+         "zip_code": "75002",
+         "level": 10
+        }
+       ],
+       "codes": [
+        {
+         "type": "netex_monomodal_stopplace",
+         "value": "monomodalStopPlace:44909"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21920"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22134"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22159"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463264"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463312"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463313"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "monomodalStopPlace:44909"
+        },
+        {
+         "type": "source",
+         "value": "FR::Quay:21920:FR1"
+        }
+       ],
+       "stop_area": {
+        "id": "stop_area:IDFM:73633",
+        "name": "Strasbourg - Saint-Denis",
+        "label": "Strasbourg - Saint-Denis (Paris)",
+        "timezone": "Europe/Paris",
+        "coord": {
+         "lat": "48.869242",
+         "lon": "2.353017"
+        },
+        "codes": [
+         {
+          "type": "source",
+          "value": "FR::multimodalStopPlace:73633:FR1"
+         }
+        ],
+        "links": [],
+        "comment": ""
+       },
+       "equipments": [
+        "has_visual_announcement",
+        "has_audible_announcement"
+       ],
+       "links": [],
+       "address": {
+        "id": "2.35354;48.86943",
+        "name": "Boulevard Saint-Denis",
+        "house_number": 15,
+        "label": "15 Boulevard Saint-Denis (Paris)",
+        "coord": {
+         "lat": "48.869430",
+         "lon": "2.353540"
+        },
+        "administrative_regions": [
+         {
+          "id": "admin:fr:75056",
+          "name": "Paris",
+          "label": "Paris (75000-75116)",
+          "coord": {
+           "lat": "48.853495",
+           "lon": "2.348391"
+          },
+          "insee": "75056",
+          "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+          "level": 8
+         },
+         {
+          "id": "admin:fr:75102",
+          "name": "Paris 2e Arrondissement",
+          "label": "Paris 2e Arrondissement (75002)",
+          "coord": {
+           "lat": "48.868743",
+           "lon": "2.341688"
+          },
+          "insee": "75102",
+          "zip_code": "75002",
+          "level": 9
+         },
+         {
+          "id": "admin:osm:relation:2189386",
+          "name": "Quartier de Bonne-Nouvelle",
+          "label": "Quartier de Bonne-Nouvelle (75002)",
+          "coord": {
+           "lat": "48.867145",
+           "lon": "2.350076"
+          },
+          "insee": "",
+          "zip_code": "75002",
+          "level": 10
+         }
+        ]
+       },
+       "fare_zone": {
+        "name": "1"
+       }
+      }
+     },
+     "departure_date_time": "20261205T225500",
+     "arrival_date_time": "20261205T232131"
+    },
+    {
+     "type": "transfer",
+     "from": {
+      "id": "stop_point:IDFM:21920",
+      "name": "Strasbourg - Saint-Denis (Paris)",
+      "embedded_type": "stop_point",
+      "quality": 0,
+      "stop_point": {
+       "id": "stop_point:IDFM:21920",
+       "name": "Strasbourg - Saint-Denis",
+       "label": "Strasbourg - Saint-Denis (Paris)",
+       "coord": {
+        "lat": "48.869430",
+        "lon": "2.353540"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+         "level": 8
+        },
+        {
+         "id": "admin:fr:75102",
+         "name": "Paris 2e Arrondissement",
+         "label": "Paris 2e Arrondissement (75002)",
+         "coord": {
+          "lat": "48.868743",
+          "lon": "2.341688"
+         },
+         "insee": "75102",
+         "zip_code": "75002",
+         "level": 9
+        },
+        {
+         "id": "admin:osm:relation:2189386",
+         "name": "Quartier de Bonne-Nouvelle",
+         "label": "Quartier de Bonne-Nouvelle (75002)",
+         "coord": {
+          "lat": "48.867145",
+          "lon": "2.350076"
+         },
+         "insee": "",
+         "zip_code": "75002",
+         "level": 10
+        }
+       ],
+       "codes": [
+        {
+         "type": "netex_monomodal_stopplace",
+         "value": "monomodalStopPlace:44909"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21920"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22134"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22159"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463264"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463312"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463313"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "monomodalStopPlace:44909"
+        },
+        {
+         "type": "source",
+         "value": "FR::Quay:21920:FR1"
+        }
+       ],
+       "stop_area": {
+        "id": "stop_area:IDFM:73633",
+        "name": "Strasbourg - Saint-Denis",
+        "label": "Strasbourg - Saint-Denis (Paris)",
+        "timezone": "Europe/Paris",
+        "coord": {
+         "lat": "48.869242",
+         "lon": "2.353017"
+        },
+        "codes": [
+         {
+          "type": "source",
+          "value": "FR::multimodalStopPlace:73633:FR1"
+         }
+        ],
+        "links": [],
+        "comment": ""
+       },
+       "equipments": [
+        "has_visual_announcement",
+        "has_audible_announcement"
+       ],
+       "links": [],
+       "address": {
+        "id": "2.35354;48.86943",
+        "name": "Boulevard Saint-Denis",
+        "house_number": 15,
+        "label": "15 Boulevard Saint-Denis (Paris)",
+        "coord": {
+         "lat": "48.869430",
+         "lon": "2.353540"
+        },
+        "administrative_regions": [
+         {
+          "id": "admin:fr:75056",
+          "name": "Paris",
+          "label": "Paris (75000-75116)",
+          "coord": {
+           "lat": "48.853495",
+           "lon": "2.348391"
+          },
+          "insee": "75056",
+          "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+          "level": 8
+         },
+         {
+          "id": "admin:fr:75102",
+          "name": "Paris 2e Arrondissement",
+          "label": "Paris 2e Arrondissement (75002)",
+          "coord": {
+           "lat": "48.868743",
+           "lon": "2.341688"
+          },
+          "insee": "75102",
+          "zip_code": "75002",
+          "level": 9
+         },
+         {
+          "id": "admin:osm:relation:2189386",
+          "name": "Quartier de Bonne-Nouvelle",
+          "label": "Quartier de Bonne-Nouvelle (75002)",
+          "coord": {
+           "lat": "48.867145",
+           "lon": "2.350076"
+          },
+          "insee": "",
+          "zip_code": "75002",
+          "level": 10
+         }
+        ]
+       },
+       "fare_zone": {
+        "name": "1"
+       },
+       "access_points": [
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147822",
+         "name": "r. Saint-Martin",
+         "coord": {
+          "lat": "48.869129",
+          "lon": "2.354457"
+         },
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 89,
+         "traversal_time": 95,
+         "parent_station": {
+          "id": "stop_area:IDFM:73633",
+          "name": "Strasbourg - Saint-Denis",
+          "label": "Strasbourg - Saint-Denis (Paris)",
+          "timezone": "Europe/Paris",
+          "coord": {
+           "lat": "48.869242",
+           "lon": "2.353017"
+          },
+          "codes": [
+           {
+            "type": "source",
+            "value": "FR::multimodalStopPlace:73633:FR1"
+           }
+          ],
+          "links": [],
+          "comment": ""
+         },
+         "stop_code": "2",
+         "embedded_type": "pt_access_point"
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147827",
+         "name": "bd de Bonne Nouvelle",
+         "coord": {
+          "lat": "48.869889",
+          "lon": "2.351994"
+         },
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 148,
+         "traversal_time": 158,
+         "parent_station": {
+          "id": "stop_area:IDFM:73633",
+          "name": "Strasbourg - Saint-Denis",
+          "label": "Strasbourg - Saint-Denis (Paris)",
+          "timezone": "Europe/Paris",
+          "coord": {
+           "lat": "48.869242",
+           "lon": "2.353017"
+          },
+          "codes": [
+           {
+            "type": "source",
+            "value": "FR::multimodalStopPlace:73633:FR1"
+           }
+          ],
+          "links": [],
+          "comment": ""
+         },
+         "stop_code": "4",
+         "embedded_type": "pt_access_point"
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50208192",
+         "name": "bd de Sébastopol",
+         "coord": {
+          "lat": "48.869297",
+          "lon": "2.353896"
+         },
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 35,
+         "traversal_time": 38,
+         "parent_station": {
+          "id": "stop_area:IDFM:73633",
+          "name": "Strasbourg - Saint-Denis",
+          "label": "Strasbourg - Saint-Denis (Paris)",
+          "timezone": "Europe/Paris",
+          "coord": {
+           "lat": "48.869242",
+           "lon": "2.353017"
+          },
+          "codes": [
+           {
+            "type": "source",
+            "value": "FR::multimodalStopPlace:73633:FR1"
+           }
+          ],
+          "links": [],
+          "comment": ""
+         },
+         "stop_code": "1",
+         "embedded_type": "pt_access_point"
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147824",
+         "name": "bd de Sébastopol",
+         "coord": {
+          "lat": "48.869331",
+          "lon": "2.353582"
+         },
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 13,
+         "traversal_time": 14,
+         "parent_station": {
+          "id": "stop_area:IDFM:73633",
+          "name": "Strasbourg - Saint-Denis",
+          "label": "Strasbourg - Saint-Denis (Paris)",
+          "timezone": "Europe/Paris",
+          "coord": {
+           "lat": "48.869242",
+           "lon": "2.353017"
+          },
+          "codes": [
+           {
+            "type": "source",
+            "value": "FR::multimodalStopPlace:73633:FR1"
+           }
+          ],
+          "links": [],
+          "comment": ""
+         },
+         "stop_code": "1",
+         "embedded_type": "pt_access_point"
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147821",
+         "name": "Porte Saint-Martin",
+         "coord": {
+          "lat": "48.869327",
+          "lon": "2.354536"
+         },
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 88,
+         "traversal_time": 93,
+         "parent_station": {
+          "id": "stop_area:IDFM:73633",
+          "name": "Strasbourg - Saint-Denis",
+          "label": "Strasbourg - Saint-Denis (Paris)",
+          "timezone": "Europe/Paris",
+          "coord": {
+           "lat": "48.869242",
+           "lon": "2.353017"
+          },
+          "codes": [
+           {
+            "type": "source",
+            "value": "FR::multimodalStopPlace:73633:FR1"
+           }
+          ],
+          "links": [],
+          "comment": ""
+         },
+         "stop_code": "3",
+         "embedded_type": "pt_access_point"
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147823",
+         "name": "bd de Strasbourg",
+         "coord": {
+          "lat": "48.869476",
+          "lon": "2.353880"
+         },
+         "is_entrance": false,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 30,
+         "traversal_time": 32,
+         "parent_station": {
+          "id": "stop_area:IDFM:73633",
+          "name": "Strasbourg - Saint-Denis",
+          "label": "Strasbourg - Saint-Denis (Paris)",
+          "timezone": "Europe/Paris",
+          "coord": {
+           "lat": "48.869242",
+           "lon": "2.353017"
+          },
+          "codes": [
+           {
+            "type": "source",
+            "value": "FR::multimodalStopPlace:73633:FR1"
+           }
+          ],
+          "links": [],
+          "comment": ""
+         },
+         "stop_code": "6",
+         "embedded_type": "pt_access_point"
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147826",
+         "name": "r. Saint-Denis",
+         "coord": {
+          "lat": "48.869524",
+          "lon": "2.352775"
+         },
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 68,
+         "traversal_time": 72,
+         "parent_station": {
+          "id": "stop_area:IDFM:73633",
+          "name": "Strasbourg - Saint-Denis",
+          "label": "Strasbourg - Saint-Denis (Paris)",
+          "timezone": "Europe/Paris",
+          "coord": {
+           "lat": "48.869242",
+           "lon": "2.353017"
+          },
+          "codes": [
+           {
+            "type": "source",
+            "value": "FR::multimodalStopPlace:73633:FR1"
+           }
+          ],
+          "links": [],
+          "comment": ""
+         },
+         "stop_code": "5",
+         "embedded_type": "pt_access_point"
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147825",
+         "name": "pass. du Prado",
+         "coord": {
+          "lat": "48.869529",
+          "lon": "2.353661"
+         },
+         "is_entrance": false,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 17,
+         "traversal_time": 18,
+         "parent_station": {
+          "id": "stop_area:IDFM:73633",
+          "name": "Strasbourg - Saint-Denis",
+          "label": "Strasbourg - Saint-Denis (Paris)",
+          "timezone": "Europe/Paris",
+          "coord": {
+           "lat": "48.869242",
+           "lon": "2.353017"
+          },
+          "codes": [
+           {
+            "type": "source",
+            "value": "FR::multimodalStopPlace:73633:FR1"
+           }
+          ],
+          "links": [],
+          "comment": ""
+         },
+         "stop_code": "7",
+         "embedded_type": "pt_access_point"
+        }
+       ]
+      }
+     },
+     "to": {
+      "id": "stop_point:IDFM:463313",
+      "name": "Strasbourg - Saint-Denis (Paris)",
+      "embedded_type": "stop_point",
+      "quality": 0,
+      "stop_point": {
+       "id": "stop_point:IDFM:463313",
+       "name": "Strasbourg - Saint-Denis",
+       "label": "Strasbourg - Saint-Denis (Paris)",
+       "coord": {
+        "lat": "48.869641",
+        "lon": "2.354464"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+         "level": 8
+        },
+        {
+         "id": "admin:fr:75110",
+         "name": "Paris 10e Arrondissement",
+         "label": "Paris 10e Arrondissement (75010)",
+         "coord": {
+          "lat": "48.876225",
+          "lon": "2.359521"
+         },
+         "insee": "75110",
+         "zip_code": "75010",
+         "level": 9
+        },
+        {
+         "id": "admin:osm:relation:2189687",
+         "name": "Quartier de la Porte-Saint-Martin",
+         "label": "Quartier de la Porte-Saint-Martin (75010)",
+         "coord": {
+          "lat": "48.871244",
+          "lon": "2.361498"
+         },
+         "insee": "",
+         "zip_code": "75010",
+         "level": 10
+        }
+       ],
+       "codes": [
+        {
+         "type": "netex_monomodal_stopplace",
+         "value": "monomodalStopPlace:44909"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21920"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22134"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22159"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463264"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463312"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463313"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "monomodalStopPlace:44909"
+        },
+        {
+         "type": "source",
+         "value": "FR::Quay:463313:FR1"
+        }
+       ],
+       "stop_area": {
+        "id": "stop_area:IDFM:73633",
+        "name": "Strasbourg - Saint-Denis",
+        "label": "Strasbourg - Saint-Denis (Paris)",
+        "timezone": "Europe/Paris",
+        "coord": {
+         "lat": "48.869242",
+         "lon": "2.353017"
+        },
+        "codes": [
+         {
+          "type": "source",
+          "value": "FR::multimodalStopPlace:73633:FR1"
+         }
+        ],
+        "links": [],
+        "comment": ""
+       },
+       "equipments": [
+        "has_visual_announcement",
+        "has_audible_announcement"
+       ],
+       "links": [],
+       "address": {
+        "id": "2.354464;48.869641",
+        "name": "Boulevard de Strasbourg",
+        "house_number": 2,
+        "label": "2 Boulevard de Strasbourg (Paris)",
+        "coord": {
+         "lat": "48.869641",
+         "lon": "2.354464"
+        },
+        "administrative_regions": [
+         {
+          "id": "admin:fr:75056",
+          "name": "Paris",
+          "label": "Paris (75000-75116)",
+          "coord": {
+           "lat": "48.853495",
+           "lon": "2.348391"
+          },
+          "insee": "75056",
+          "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+          "level": 8
+         },
+         {
+          "id": "admin:fr:75110",
+          "name": "Paris 10e Arrondissement",
+          "label": "Paris 10e Arrondissement (75010)",
+          "coord": {
+           "lat": "48.876225",
+           "lon": "2.359521"
+          },
+          "insee": "75110",
+          "zip_code": "75010",
+          "level": 9
+         },
+         {
+          "id": "admin:osm:relation:2189687",
+          "name": "Quartier de la Porte-Saint-Martin",
+          "label": "Quartier de la Porte-Saint-Martin (75010)",
+          "coord": {
+           "lat": "48.871244",
+           "lon": "2.361498"
+          },
+          "insee": "",
+          "zip_code": "75010",
+          "level": 10
+         }
+        ]
+       },
+       "fare_zone": {
+        "name": "1"
+       },
+       "access_points": [
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147825",
+         "name": "pass. du Prado",
+         "is_entrance": false,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 72,
+         "traversal_time": 76,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50147825",
+          "name": "pass. du Prado",
+          "access_point_code": "7",
+          "coord": {
+           "lat": "48.869529",
+           "lon": "2.353661"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147827",
+         "name": "bd de Bonne Nouvelle",
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 219,
+         "traversal_time": 232,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50147827",
+          "name": "bd de Bonne Nouvelle",
+          "access_point_code": "4",
+          "coord": {
+           "lat": "48.869889",
+           "lon": "2.351994"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147824",
+         "name": "bd de Sébastopol",
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 87,
+         "traversal_time": 93,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50147824",
+          "name": "bd de Sébastopol",
+          "access_point_code": "1",
+          "coord": {
+           "lat": "48.869331",
+           "lon": "2.353582"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147823",
+         "name": "bd de Strasbourg",
+         "is_entrance": false,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 55,
+         "traversal_time": 59,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50147823",
+          "name": "bd de Strasbourg",
+          "access_point_code": "6",
+          "coord": {
+           "lat": "48.869476",
+           "lon": "2.353880"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147822",
+         "name": "r. Saint-Martin",
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 68,
+         "traversal_time": 72,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50147822",
+          "name": "r. Saint-Martin",
+          "access_point_code": "2",
+          "coord": {
+           "lat": "48.869129",
+           "lon": "2.354457"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147821",
+         "name": "Porte Saint-Martin",
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 42,
+         "traversal_time": 45,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50147821",
+          "name": "Porte Saint-Martin",
+          "access_point_code": "3",
+          "coord": {
+           "lat": "48.869327",
+           "lon": "2.354536"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50208192",
+         "name": "bd de Sébastopol",
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 67,
+         "traversal_time": 72,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50208192",
+          "name": "bd de Sébastopol",
+          "access_point_code": "1",
+          "coord": {
+           "lat": "48.869297",
+           "lon": "2.353896"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        },
+        {
+         "id": "access_point:IDFM:StopPlaceEntrance:50147826",
+         "name": "r. Saint-Denis",
+         "is_entrance": true,
+         "is_exit": true,
+         "pathway_mode": 1,
+         "length": 149,
+         "traversal_time": 158,
+         "embedded_type": "",
+         "access_point": {
+          "id": "access_point:IDFM:StopPlaceEntrance:50147826",
+          "name": "r. Saint-Denis",
+          "access_point_code": "5",
+          "coord": {
+           "lat": "48.869524",
+           "lon": "2.352775"
+          },
+          "embedded_type": "pt_access_point"
+         }
+        }
+       ]
+      }
+     },
+     "departure_date_time": "20261205T232131",
+     "arrival_date_time": "20261205T232355"
+    },
+    {
+     "type": "waiting",
+     "departure_date_time": "20261205T232355",
+     "arrival_date_time": "20261205T232650"
+    },
+    {
+     "type": "public_transport",
+     "display_informations": {
+      "direction": "Bagneux - Lucie Aubrac (Bagneux)",
+      "code": "4",
+      "network": "RATP",
+      "color": "A0006E",
+      "name": "4",
+      "label": "4",
+      "text_color": "FFFFFF",
+      "commercial_mode": "Métro",
+      "links": [
+       {
+        "id": "stop_area:IDFM:483315",
+        "rel": "terminus",
+        "type": "stop_area",
+        "templated": false,
+        "internal": true
+       }
+      ],
+      "description": "",
+      "physical_mode": "Métro",
+      "headsign": "Bagneux - Lucie Aubrac",
+      "equipments": [],
+      "trip_short_name": "RATP",
+      "company": "RATP"
+     },
+     "from": {
+      "id": "stop_point:IDFM:463313",
+      "name": "Strasbourg - Saint-Denis (Paris)",
+      "embedded_type": "stop_point",
+      "quality": 0,
+      "stop_point": {
+       "id": "stop_point:IDFM:463313",
+       "name": "Strasbourg - Saint-Denis",
+       "label": "Strasbourg - Saint-Denis (Paris)",
+       "coord": {
+        "lat": "48.869641",
+        "lon": "2.354464"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+         "level": 8
+        },
+        {
+         "id": "admin:fr:75110",
+         "name": "Paris 10e Arrondissement",
+         "label": "Paris 10e Arrondissement (75010)",
+         "coord": {
+          "lat": "48.876225",
+          "lon": "2.359521"
+         },
+         "insee": "75110",
+         "zip_code": "75010",
+         "level": 9
+        },
+        {
+         "id": "admin:osm:relation:2189687",
+         "name": "Quartier de la Porte-Saint-Martin",
+         "label": "Quartier de la Porte-Saint-Martin (75010)",
+         "coord": {
+          "lat": "48.871244",
+          "lon": "2.361498"
+         },
+         "insee": "",
+         "zip_code": "75010",
+         "level": 10
+        }
+       ],
+       "codes": [
+        {
+         "type": "netex_monomodal_stopplace",
+         "value": "monomodalStopPlace:44909"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21920"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22134"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22159"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463264"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463312"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463313"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "monomodalStopPlace:44909"
+        },
+        {
+         "type": "source",
+         "value": "FR::Quay:463313:FR1"
+        }
+       ],
+       "stop_area": {
+        "id": "stop_area:IDFM:73633",
+        "name": "Strasbourg - Saint-Denis",
+        "label": "Strasbourg - Saint-Denis (Paris)",
+        "timezone": "Europe/Paris",
+        "coord": {
+         "lat": "48.869242",
+         "lon": "2.353017"
+        },
+        "codes": [
+         {
+          "type": "source",
+          "value": "FR::multimodalStopPlace:73633:FR1"
+         }
+        ],
+        "links": [],
+        "comment": ""
+       },
+       "equipments": [
+        "has_visual_announcement",
+        "has_audible_announcement"
+       ],
+       "links": [],
+       "address": {
+        "id": "2.354464;48.869641",
+        "name": "Boulevard de Strasbourg",
+        "house_number": 2,
+        "label": "2 Boulevard de Strasbourg (Paris)",
+        "coord": {
+         "lat": "48.869641",
+         "lon": "2.354464"
+        },
+        "administrative_regions": [
+         {
+          "id": "admin:fr:75056",
+          "name": "Paris",
+          "label": "Paris (75000-75116)",
+          "coord": {
+           "lat": "48.853495",
+           "lon": "2.348391"
+          },
+          "insee": "75056",
+          "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+          "level": 8
+         },
+         {
+          "id": "admin:fr:75110",
+          "name": "Paris 10e Arrondissement",
+          "label": "Paris 10e Arrondissement (75010)",
+          "coord": {
+           "lat": "48.876225",
+           "lon": "2.359521"
+          },
+          "insee": "75110",
+          "zip_code": "75010",
+          "level": 9
+         },
+         {
+          "id": "admin:osm:relation:2189687",
+          "name": "Quartier de la Porte-Saint-Martin",
+          "label": "Quartier de la Porte-Saint-Martin (75010)",
+          "coord": {
+           "lat": "48.871244",
+           "lon": "2.361498"
+          },
+          "insee": "",
+          "zip_code": "75010",
+          "level": 10
+         }
+        ]
+       },
+       "fare_zone": {
+        "name": "1"
+       }
+      }
+     },
+     "to": {
+      "id": "stop_point:IDFM:22092",
+      "name": "Châtelet (Paris)",
+      "embedded_type": "stop_point",
+      "quality": 0,
+      "stop_point": {
+       "id": "stop_point:IDFM:22092",
+       "name": "Châtelet",
+       "label": "Châtelet (Paris)",
+       "coord": {
+        "lat": "48.859760",
+        "lon": "2.346667"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+         "level": 8
+        },
+        {
+         "id": "admin:fr:75101",
+         "name": "Paris 1er Arrondissement",
+         "label": "Paris 1er Arrondissement (75001)",
+         "coord": {
+          "lat": "48.864614",
+          "lon": "2.334396"
+         },
+         "insee": "75101",
+         "zip_code": "75001",
+         "level": 9
+        },
+        {
+         "id": "admin:osm:relation:2172737",
+         "name": "Quartier Les Halles",
+         "label": "Quartier Les Halles (75001)",
+         "coord": {
+          "lat": "48.862285",
+          "lon": "2.344893"
+         },
+         "insee": "",
+         "zip_code": "75001",
+         "level": 10
+        }
+       ],
+       "codes": [
+        {
+         "type": "netex_monomodal_stopplace",
+         "value": "monomodalStopPlace:42587"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21959"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21966"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22087"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22092"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22364"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463060"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463079"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463158"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463159"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463160"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "monomodalStopPlace:42587"
+        },
+        {
+         "type": "source",
+         "value": "FR::Quay:22092:FR1"
+        }
+       ],
+       "stop_area": {
+        "id": "stop_area:IDFM:71264",
+        "name": "Châtelet",
+        "label": "Châtelet (Paris)",
+        "timezone": "Europe/Paris",
+        "coord": {
+         "lat": "48.858354",
+         "lon": "2.348491"
+        },
+        "codes": [
+         {
+          "type": "source",
+          "value": "FR::multimodalStopPlace:71264:FR1"
+         }
+        ],
+        "links": [],
+        "comment": ""
+       },
+       "equipments": [
+        "has_visual_announcement",
+        "has_audible_announcement"
+       ],
+       "links": [],
+       "address": {
+        "id": "2.346667;48.85976",
+        "name": "Rue des Halles",
+        "house_number": 11,
+        "label": "11 Rue des Halles (Paris)",
+        "coord": {
+         "lat": "48.859760",
+         "lon": "2.346667"
+        },
+        "administrative_regions": [
+         {
+          "id": "admin:fr:75056",
+          "name": "Paris",
+          "label": "Paris (75000-75116)",
+          "coord": {
+           "lat": "48.853495",
+           "lon": "2.348391"
+          },
+          "insee": "75056",
+          "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+          "level": 8
+         },
+         {
+          "id": "admin:fr:75101",
+          "name": "Paris 1er Arrondissement",
+          "label": "Paris 1er Arrondissement (75001)",
+          "coord": {
+           "lat": "48.864614",
+           "lon": "2.334396"
+          },
+          "insee": "75101",
+          "zip_code": "75001",
+          "level": 9
+         },
+         {
+          "id": "admin:osm:relation:2172737",
+          "name": "Quartier Les Halles",
+          "label": "Quartier Les Halles (75001)",
+          "coord": {
+           "lat": "48.862285",
+           "lon": "2.344893"
+          },
+          "insee": "",
+          "zip_code": "75001",
+          "level": 10
+         }
+        ]
+       },
+       "fare_zone": {
+        "name": "1"
+       }
+      }
+     },
+     "departure_date_time": "20261205T232650",
+     "arrival_date_time": "20261205T233115"
+    },
+    {
+     "type": "street_network",
+     "from": {
+      "id": "stop_point:IDFM:22092",
+      "name": "Châtelet (Paris)",
+      "embedded_type": "stop_point",
+      "quality": 0,
+      "stop_point": {
+       "id": "stop_point:IDFM:22092",
+       "name": "Châtelet",
+       "label": "Châtelet (Paris)",
+       "coord": {
+        "lat": "48.859760",
+        "lon": "2.346667"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+         "level": 8
+        },
+        {
+         "id": "admin:fr:75101",
+         "name": "Paris 1er Arrondissement",
+         "label": "Paris 1er Arrondissement (75001)",
+         "coord": {
+          "lat": "48.864614",
+          "lon": "2.334396"
+         },
+         "insee": "75101",
+         "zip_code": "75001",
+         "level": 9
+        },
+        {
+         "id": "admin:osm:relation:2172737",
+         "name": "Quartier Les Halles",
+         "label": "Quartier Les Halles (75001)",
+         "coord": {
+          "lat": "48.862285",
+          "lon": "2.344893"
+         },
+         "insee": "",
+         "zip_code": "75001",
+         "level": 10
+        }
+       ],
+       "codes": [
+        {
+         "type": "netex_monomodal_stopplace",
+         "value": "monomodalStopPlace:42587"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21959"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "21966"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22087"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22092"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "22364"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463060"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463079"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463158"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463159"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "463160"
+        },
+        {
+         "type": "netex_zder_quay",
+         "value": "monomodalStopPlace:42587"
+        },
+        {
+         "type": "source",
+         "value": "FR::Quay:22092:FR1"
+        }
+       ],
+       "stop_area": {
+        "id": "stop_area:IDFM:71264",
+        "name": "Châtelet",
+        "label": "Châtelet (Paris)",
+        "timezone": "Europe/Paris",
+        "coord": {
+         "lat": "48.858354",
+         "lon": "2.348491"
+        },
+        "codes": [
+         {
+          "type": "source",
+          "value": "FR::multimodalStopPlace:71264:FR1"
+         }
+        ],
+        "links": [],
+        "comment": ""
+       },
+       "equipments": [
+        "has_visual_announcement",
+        "has_audible_announcement"
+       ],
+       "links": [],
+       "address": {
+        "id": "2.346667;48.85976",
+        "name": "Rue des Halles",
+        "house_number": 11,
+        "label": "11 Rue des Halles (Paris)",
+        "coord": {
+         "lat": "48.859760",
+         "lon": "2.346667"
+        },
+        "administrative_regions": [
+         {
+          "id": "admin:fr:75056",
+          "name": "Paris",
+          "label": "Paris (75000-75116)",
+          "coord": {
+           "lat": "48.853495",
+           "lon": "2.348391"
+          },
+          "insee": "75056",
+          "zip_code": "75000;75001;75002;75003;75004;75005;75006;75007;75008;75009;75010;75011;75012;75013;75014;75015;75016;75017;75018;75019;75020;75116",
+          "level": 8
+         },
+         {
+          "id": "admin:fr:75101",
+          "name": "Paris 1er Arrondissement",
+          "label": "Paris 1er Arrondissement (75001)",
+          "coord": {
+           "lat": "48.864614",
+           "lon": "2.334396"
+          },
+          "insee": "75101",
+          "zip_code": "75001",
+          "level": 9
+         },
+         {
+          "id": "admin:osm:relation:2172737",
+          "name": "Quartier Les Halles",
+          "label": "Quartier Les Halles (75001)",
+          "coord": {
+           "lat": "48.862285",
+           "lon": "2.344893"
+          },
+          "insee": "",
+          "zip_code": "75001",
+          "level": 10
+         }
+        ]
+       },
+       "fare_zone": {
+        "name": "1"
+       }
+      }
+     },
+     "to": {
+      "id": "2.347140;48.858481",
+      "name": "3 Rue Saint-Denis (Paris)",
+      "embedded_type": "address",
+      "quality": 0,
+      "address": {
+       "id": "2.347140;48.858481",
+       "name": "3 Rue Saint-Denis",
+       "house_number": 3,
+       "label": "3 Rue Saint-Denis (Paris)",
+       "coord": {
+        "lat": "48.858570",
+        "lon": "2.347011"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:osm:relation:2172740",
+         "name": "Quartier Saint-Germain-l'Auxerrois",
+         "label": "Quartier Saint-Germain-l'Auxerrois (75001)",
+         "coord": {
+          "lat": "48.860676",
+          "lon": "2.334863"
+         },
+         "insee": "",
+         "zip_code": "75001",
+         "level": 10
+        },
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000-75116",
+         "level": 8
+        },
+        {
+         "id": "admin:osm:relation:71525",
+         "name": "Paris",
+         "label": "Paris",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75",
+         "zip_code": "",
+         "level": 6
+        },
+        {
+         "id": "admin:osm:relation:8649",
+         "name": "Île-de-France",
+         "label": "Île-de-France",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "11",
+         "zip_code": "",
+         "level": 4
+        },
+        {
+         "id": "admin:osm:relation:2202162",
+         "name": "France",
+         "label": "France",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "",
+         "zip_code": "",
+         "level": 2
+        },
+        {
+         "id": "admin:osm:relation:20727",
+         "name": "Paris 1er Arrondissement",
+         "label": "Paris 1er Arrondissement (75001)",
+         "coord": {
+          "lat": "48.864614",
+          "lon": "2.334396"
+         },
+         "insee": "75101",
+         "zip_code": "75001",
+         "level": 9
+        }
+       ]
+      }
+     },
+     "departure_date_time": "20261205T233115",
+     "arrival_date_time": "20261205T233403"
+    }
+   ]
+  },
+  {
+   "arrival_date_time": "20261206T005356",
+   "departure_date_time": "20261205T225000",
+   "duration": 7436,
+   "nb_transfers": 0,
+   "sections": [
+    {
+     "type": "street_network",
+     "from": {
+      "id": "2.256287;48.838452",
+      "name": "14 Place de la Porte de Saint-Cloud (Paris)",
+      "embedded_type": "address",
+      "quality": 0,
+      "address": {
+       "id": "2.256287;48.838452",
+       "name": "14 Place de la Porte de Saint-Cloud",
+       "house_number": 14,
+       "label": "14 Place de la Porte de Saint-Cloud (Paris)",
+       "coord": {
+        "lat": "48.837943",
+        "lon": "2.256481"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:osm:relation:2191090",
+         "name": "Quartier d'Auteuil",
+         "label": "Quartier d'Auteuil (75016-75116)",
+         "coord": {
+          "lat": "48.850590",
+          "lon": "2.252226"
+         },
+         "insee": "",
+         "zip_code": "75016-75116",
+         "level": 10
+        },
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000-75116",
+         "level": 8
+        },
+        {
+         "id": "admin:osm:relation:71525",
+         "name": "Paris",
+         "label": "Paris",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75",
+         "zip_code": "",
+         "level": 6
+        },
+        {
+         "id": "admin:osm:relation:8649",
+         "name": "Île-de-France",
+         "label": "Île-de-France",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "11",
+         "zip_code": "",
+         "level": 4
+        },
+        {
+         "id": "admin:osm:relation:2202162",
+         "name": "France",
+         "label": "France",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "",
+         "zip_code": "",
+         "level": 2
+        },
+        {
+         "id": "admin:osm:relation:9517",
+         "name": "Paris 16e Arrondissement",
+         "label": "Paris 16e Arrondissement (75016-75116)",
+         "coord": {
+          "lat": "48.863634",
+          "lon": "2.276485"
+         },
+         "insee": "75116",
+         "zip_code": "75016-75116",
+         "level": 9
+        }
+       ]
+      }
+     },
+     "to": {
+      "id": "2.347140;48.858481",
+      "name": "3 Rue Saint-Denis (Paris)",
+      "embedded_type": "address",
+      "quality": 0,
+      "address": {
+       "id": "2.347140;48.858481",
+       "name": "3 Rue Saint-Denis",
+       "house_number": 3,
+       "label": "3 Rue Saint-Denis (Paris)",
+       "coord": {
+        "lat": "48.858570",
+        "lon": "2.347011"
+       },
+       "administrative_regions": [
+        {
+         "id": "admin:osm:relation:2172740",
+         "name": "Quartier Saint-Germain-l'Auxerrois",
+         "label": "Quartier Saint-Germain-l'Auxerrois (75001)",
+         "coord": {
+          "lat": "48.860676",
+          "lon": "2.334863"
+         },
+         "insee": "",
+         "zip_code": "75001",
+         "level": 10
+        },
+        {
+         "id": "admin:fr:75056",
+         "name": "Paris",
+         "label": "Paris (75000-75116)",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75056",
+         "zip_code": "75000-75116",
+         "level": 8
+        },
+        {
+         "id": "admin:osm:relation:71525",
+         "name": "Paris",
+         "label": "Paris",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "75",
+         "zip_code": "",
+         "level": 6
+        },
+        {
+         "id": "admin:osm:relation:8649",
+         "name": "Île-de-France",
+         "label": "Île-de-France",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "11",
+         "zip_code": "",
+         "level": 4
+        },
+        {
+         "id": "admin:osm:relation:2202162",
+         "name": "France",
+         "label": "France",
+         "coord": {
+          "lat": "48.853495",
+          "lon": "2.348391"
+         },
+         "insee": "",
+         "zip_code": "",
+         "level": 2
+        },
+        {
+         "id": "admin:osm:relation:20727",
+         "name": "Paris 1er Arrondissement",
+         "label": "Paris 1er Arrondissement (75001)",
+         "coord": {
+          "lat": "48.864614",
+          "lon": "2.334396"
+         },
+         "insee": "75101",
+         "zip_code": "75001",
+         "level": 9
+        }
+       ]
+      }
+     },
+     "departure_date_time": "20261205T225000",
+     "arrival_date_time": "20261206T005356"
+    }
+   ]
+  }
+ ]
+}

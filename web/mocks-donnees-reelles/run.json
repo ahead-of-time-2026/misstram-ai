@@ -43,7 +43,7 @@
    "duration_ms": null
   }
  ],
- "cost_eur": null,
+ "cost_usd": null,
  "latency_ms": null,
  "langfuse_trace_url": null
 }

@@ -1,11 +1,114 @@
-[{"proposal_id": "c3a7e8d2-1f40-4b9a-8c55-6a2e9d7b0f31", "run_id": "5b1f0c3e-7a64-4f7e-9a0e-2d6d1c8e4a10",
+[
+ {
+  "proposal_id": "62a58358-9d6f-421b-a003-9156d372d803",
+  "run_id": "481c74f1-6d8d-4163-aa6b-dc1b6edb091c",
   "kind": "broadcast",
-  "title": "Advise line 10 for the match exit at Parc des Princes",
-  "details": "Screens at Porte de Saint-Cloud, Exelmans, Porte d'Auteuil + app, 22:30-23:30",
-  "forecast": {"station": "Porte de Saint-Cloud", "ratio_q50": 2.1, "ratio_q90": 2.6},
+  "title": "High passenger flow alert",
+  "details": "Chardon Lagache, 22:50-23:50",
+  "forecast": {
+   "station": "Chardon Lagache",
+   "ratio_q50": 9.76,
+   "ratio_q90": 13.64
+  },
   "options": [
-    {"cover": "q90", "action": "2 extra trains on line 10, 22:30-23:30", "expected_entries": 5800},
-    {"cover": "q50", "action": "1 extra train on line 10, 22:45-23:15", "expected_entries": 4700}],
+   {
+    "cover": "q90",
+    "action": "Broadcast a message on screens and app: 'Very high passenger flow at Chardon Lagache until 23:50. Allow extra time for boarding and expect delays.'",
+    "expected_entries": 732
+   },
+   {
+    "cover": "q50",
+    "action": "Broadcast a message on screens and app: 'High passenger flow expected at Chardon Lagache until 23:50. Allow extra time for boarding.'",
+    "expected_entries": 524
+   }
+  ],
   "recommended": "q90",
-  "max_redirected": 1500, "risk": "Line 10 saturates above ~1,500 redirected travelers",
-  "status": "pending"}]
+  "max_redirected": 649,
+  "risk": "Overcrowding risk is very high with a ratio of 13.64 during the peak window.",
+  "status": "pending"
+ },
+ {
+  "proposal_id": "be2ec602-e6ad-4c21-9891-96a543a1dbd3",
+  "run_id": "481c74f1-6d8d-4163-aa6b-dc1b6edb091c",
+  "kind": "broadcast",
+  "title": "High passenger flow alert",
+  "details": "Porte de Saint-Cloud, 22:50-23:50",
+  "forecast": {
+   "station": "Porte de Saint-Cloud",
+   "ratio_q50": 4.48,
+   "ratio_q90": 8.08
+  },
+  "options": [
+   {
+    "cover": "q90",
+    "action": "Broadcast a message on screens and app: 'High passenger flow expected at Porte de Saint-Cloud until 23:50. Allow extra time for boarding.'",
+    "expected_entries": 5632
+   },
+   {
+    "cover": "q50",
+    "action": "No action required; passenger flow is within acceptable limits.",
+    "expected_entries": 3122
+   }
+  ],
+  "recommended": "q90",
+  "max_redirected": 0,
+  "risk": "Overcrowding risk is elevated with a ratio of 8.08 during the peak window.",
+  "status": "pending"
+ },
+ {
+  "proposal_id": "bde7e636-a87b-43d2-bf61-d63d89951243",
+  "run_id": "481c74f1-6d8d-4163-aa6b-dc1b6edb091c",
+  "kind": "broadcast",
+  "title": "High passenger flow alert",
+  "details": "Porte d'Auteuil, 22:50-23:50",
+  "forecast": {
+   "station": "Porte d'Auteuil",
+   "ratio_q50": 3.08,
+   "ratio_q90": 6.67
+  },
+  "options": [
+   {
+    "cover": "q90",
+    "action": "Broadcast a message on screens and app: 'High passenger flow expected at Porte d'Auteuil until 23:50. Allow extra time for boarding.'",
+    "expected_entries": 458
+   },
+   {
+    "cover": "q50",
+    "action": "No action required; passenger flow is within acceptable limits.",
+    "expected_entries": 212
+   }
+  ],
+  "recommended": "q90",
+  "max_redirected": 0,
+  "risk": "Overcrowding risk is elevated with a ratio of 6.67 during the peak window.",
+  "status": "pending"
+ },
+ {
+  "proposal_id": "0176f495-7ccf-4fc0-9060-7b96ef8ff5a5",
+  "run_id": "481c74f1-6d8d-4163-aa6b-dc1b6edb091c",
+  "kind": "broadcast",
+  "title": "High passenger flow alert",
+  "details": "Église d'Auteuil, 22:50-23:50",
+  "forecast": {
+   "station": "Église d'Auteuil",
+   "ratio_q50": 1.0,
+   "ratio_q90": 1.48
+  },
+  "options": [
+   {
+    "cover": "q90",
+    "action": "Broadcast a message on screens and app: 'High passenger flow expected at Église d'Auteuil until 23:50. Allow extra time for boarding.'",
+    "expected_entries": 18
+   },
+   {
+    "cover": "q50",
+    "action": "No action required; passenger flow is within acceptable limits.",
+    "expected_entries": 12
+   }
+  ],
+  "recommended": "q90",
+  "max_redirected": 0,
+  "risk": "Overcrowding risk is elevated with a ratio of 1.48 during the peak window.",
+  "status": "pending"
+ }
+]

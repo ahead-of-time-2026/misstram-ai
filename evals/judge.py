@@ -28,7 +28,7 @@ class Verdict(BaseModel):
 
 
 def judge(side: str, situation: str, answer) -> tuple[Verdict, float]:
-    """Return the verdict and its cost in EUR."""
+    """Return the verdict and its cost in USD."""
     model = config.MISTRAL_SMALL_MODEL
     if isinstance(answer, list):
         payload = [item.model_dump(mode="json", by_alias=True) for item in answer]

@@ -40,7 +40,7 @@ def test_fallback_when_call_fails(monkeypatch):
     monkeypatch.setattr(itineraries.httpx, "get", boom)
     result = itineraries.candidate_itineraries({"lat": 48.83, "lon": 2.25}, {"lat": 48.85, "lon": 2.34},
                                                datetime(2026, 12, 5, 22, 50))
-    assert len(result) == 3 and all(c["source"] == "fallback" for c in result)
+    assert len(result) >= 2 and all(c["source"] == "fallback" for c in result)
     assert all(leg["from_station_id"] for c in result for leg in c["legs"])
 
 

@@ -55,7 +55,7 @@ def score_scenario(scenario: Scenario) -> dict:
     return {"scenario": scenario.name, "side": scenario.side, "run_id": run_id or "", "trace_id": trace_id,
             "trace_url": summary.langfuse_trace_url if summary else "", "rules": rules, "judge": verdict.score,
             "reason": verdict.reason, "latency_ms": summary.latency_ms if summary else 0,
-            "cost_eur": summary.cost_eur if summary else 0.0, "judge_cost_eur": judge_cost}
+            "cost_usd": summary.cost_usd if summary else 0.0, "judge_cost_usd": judge_cost}
 
 
 def score_with_retry(scenario: Scenario, attempts: int = 3) -> dict | None:
@@ -77,11 +77,11 @@ def store(results: list[dict]) -> None:
     batch_id = str(uuid.uuid4())
     rows = [[batch_id, r["scenario"], r["side"], r["run_id"], r["trace_id"],
              {**{k: float(v) for k, v in r["rules"].items()}, "judge": float(r["judge"])}, float(r["judge"]),
-             r["reason"], r["latency_ms"], r["cost_eur"], r["judge_cost_eur"], int(config.USE_STUBS)]
+             r["reason"], r["latency_ms"], r["cost_usd"], r["judge_cost_usd"], int(config.USE_STUBS)]
             for r in results]
     client.insert("eval_results", rows, column_names=[
         "eval_id", "scenario", "side", "run_id", "trace_id", "scores", "judge_score", "judge_reason", "latency_ms",
-        "cost_eur", "judge_cost_eur", "use_stubs"])
+        "cost_usd", "judge_cost_usd", "use_stubs"])
 
 
 def write_markdown(results: list[dict]) -> None:
@@ -89,15 +89,15 @@ def write_markdown(results: list[dict]) -> None:
     lines = [f"# Scenario results\n\nMode: {mode}. Rule checks are 0/1; the judge scores 1-5 "
              "(small Mistral model). Run cost covers the agents only; judge cost is separate.\n",
              "| Scenario | Side | Disrupted leg avoided | All pending | Range shown | Judge (1-5) "
-             "| Latency (s) | Run cost (EUR) | Judge cost (EUR) |", "|---|---|---|---|---|---|---|---|---|"]
+             "| Latency (s) | Run cost (USD) | Judge cost (USD) |", "|---|---|---|---|---|---|---|---|---|"]
     for r in results:
         rules = r["rules"]
         lines.append(f"| {r['scenario']} | {r['side']} | {rules.get('rule_no_disrupted_leg', '-')} "
                      f"| {rules.get('rule_all_pending', '-')} | {rules.get('rule_range_shown', '-')} | {r['judge']} "
-                     f"| {r['latency_ms'] / 1000:.1f} | {r['cost_eur']:.4f} | {r['judge_cost_eur']:.5f} |")
+                     f"| {r['latency_ms'] / 1000:.1f} | {r['cost_usd']:.4f} | {r['judge_cost_usd']:.5f} |")
     count = len(results)
     lines.append(f"\nAverage judge score: {sum(r['judge'] for r in results) / count:.2f}. "
-                 f"Total run cost: {sum(r['cost_eur'] for r in results):.4f} EUR.\n")
+                 f"Total run cost: {sum(r['cost_usd'] for r in results):.4f} USD.\n")
     lines.append("## Judge comments\n")
     lines += [f"- {r['scenario']}: {r['reason']} ([trace]({r['trace_url']}))" for r in results]
     RESULTS_FILE.write_text("\n".join(lines) + "\n")

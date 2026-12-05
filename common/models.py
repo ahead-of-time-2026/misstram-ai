@@ -121,7 +121,7 @@ class RunSummary(BaseModel):
     trigger: str
     plan: list[PlanStep]
     steps: list[RunStep]
-    cost_eur: float
+    cost_usd: float
     latency_ms: int
     langfuse_trace_url: str
 
@@ -132,6 +132,8 @@ class Disruption(BaseModel):
     to_station: str
     source: Literal["prim", "injected"]
     start_ts: datetime | None = None
+    end_ts: datetime | None = None
+    severity: str | None = None
 
 
 class ContextCovariates(BaseModel):

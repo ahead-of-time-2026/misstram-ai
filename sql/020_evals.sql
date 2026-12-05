@@ -11,8 +11,8 @@ CREATE TABLE IF NOT EXISTS eval_results
     judge_score    Float64,
     judge_reason   String,
     latency_ms     UInt32,
-    cost_eur       Float64,
-    judge_cost_eur Float64,
+    cost_usd       Float64,
+    judge_cost_usd Float64,
     use_stubs      UInt8,
     created_at     DateTime64(3) DEFAULT now64(3)
 )

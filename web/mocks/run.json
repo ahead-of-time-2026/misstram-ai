@@ -1,15 +1,257 @@
-{"run_id": "5b1f0c3e-7a64-4f7e-9a0e-2d6d1c8e4a10",
- "trigger": "Line 9 disrupted (injected)",
+{
+ "run_id": "bf1d5da0-8126-4847-87ac-bb7ba307a4af",
+ "trigger": "Route request at 2026-12-05 22:50",
  "plan": [
-   {"step": 1, "agent": "context", "goal": "Events, weather, calendar for tonight"},
-   {"step": 2, "agent": "forecast", "goal": "Crowd quantiles at the stations around Parc des Princes"},
-   {"step": 3, "agent": "disruption", "goal": "Move line 9 load onto nearby lines"},
-   {"step": 4, "agent": "drafter", "goal": "Traveler routes and operator proposal"}],
+  {
+   "step": 1,
+   "agent": "context",
+   "goal": "Gather events, weather, and calendar data for the target departure time."
+  },
+  {
+   "step": 2,
+   "agent": "disruption",
+   "goal": "Identify live or injected incidents and determine which metro or RER lines are closed."
+  },
+  {
+   "step": 3,
+   "agent": "itinerary",
+   "goal": "Generate candidate journey options between the origin and destination."
+  },
+  {
+   "step": 4,
+   "agent": "forecast",
+   "goal": "Request the Timestral crowd forecast for the relevant lines and stations."
+  },
+  {
+   "step": 5,
+   "agent": "critic",
+   "goal": "Validate forecast ranges, verify disrupted lines, and ensure the redirection cap is respected."
+  },
+  {
+   "step": 6,
+   "agent": "drafter",
+   "goal": "Compose the final travel answer with recommended routes and crowd levels."
+  }
+ ],
  "steps": [
-   {"agent": "forecast", "tool": "forecast_station_days",
-    "args": {"stations": ["71200", "71201", "71202"], "model": "Timestral-209M"},
-    "sql": "SELECT station_id, day, entries FROM ridership_daily WHERE station_id IN ('71200','71201','71202')",
-    "timestral_call": "forecaster.forecast(context, prediction_length=1, known_covariates=known)",
-    "duration_ms": 840}],
- "cost_eur": 0.012, "latency_ms": 6400,
- "langfuse_trace_url": "https://cloud.langfuse.com/project/example/traces/5b1f0c3e"}
+  {
+   "agent": "orchestrator",
+   "tool": "mistral.mistral-large-4-0",
+   "args": {},
+   "sql": null,
+   "timestral_call": null,
+   "duration_ms": 4545
+  },
+  {
+   "agent": "itinerary",
+   "tool": "sources.candidate_itineraries",
+   "args": {
+    "from": "lat=48.83796121353705 lon=2.257122229845437",
+    "to": "lat=48.85806186227698 lon=2.347625155718968",
+    "depart_at": "2026-12-05 22:50:00"
+   },
+   "sql": null,
+   "timestral_call": null,
+   "duration_ms": 530
+  },
+  {
+   "agent": "context",
+   "tool": "sources.context",
+   "args": {
+    "day": "2026-12-05",
+    "events_found": 1
+   },
+   "sql": "SELECT e.venue AS venue, e.title AS title, e.start_ts AS start_ts, e.end_ts AS end_ts, e.size AS size,\n       e.source AS source, groupArray(vs.station_id) AS station_ids\nFROM events_upcoming AS e\nLEFT JOIN venue_stations AS vs ON vs.venue = e.venue\nWHERE toDate(e.start_ts) = {day:Date}\nGROUP BY venue, title, start_ts, end_ts, size, source",
+   "timestral_call": null,
+   "duration_ms": 265
+  },
+  {
+   "agent": "context",
+   "tool": "mistral.mistral-small-latest",
+   "args": {},
+   "sql": null,
+   "timestral_call": null,
+   "duration_ms": 779
+  },
+  {
+   "agent": "disruption",
+   "tool": "sources.active_disruptions",
+   "args": {
+    "at": "2026-12-05 22:50:00"
+   },
+   "sql": null,
+   "timestral_call": null,
+   "duration_ms": 691
+  },
+  {
+   "agent": "disruption",
+   "tool": "mistral.mistral-small-latest",
+   "args": {},
+   "sql": null,
+   "timestral_call": null,
+   "duration_ms": 947
+  },
+  {
+   "agent": "disruption",
+   "tool": "disruption_area",
+   "args": {
+    "disruptions": [
+     {
+      "line": "9",
+      "from_station": "Michel-Ange - Molitor",
+      "to_station": "Porte de Saint-Cloud",
+      "source": "injected",
+      "start_ts": "2026-12-05T13:59:13.805000",
+      "end_ts": null,
+      "severity": null
+     }
+    ],
+    "stations": 7,
+    "closed": [
+     "71084",
+     "71124",
+     "73658"
+    ]
+   },
+   "sql": "SELECT lat, lon FROM stations WHERE station_id IN {ids:Array(UInt32)};\nSELECT toString(n.station_id) AS station_id\nFROM stations AS n\nCROSS JOIN (\n    SELECT lat, lon FROM stations\n    WHERE has(lines, {line_label:String})\n      AND lat BETWEEN {lat_lo:Float64} - 0.002 AND {lat_hi:Float64} + 0.002\n      AND lon BETWEEN {lon_lo:Float64} - 0.002 AND {lon_hi:Float64} + 0.002\n) AS c\nWHERE geoDistance(n.lon, n.lat, c.lon, c.lat) <= {radius_m:Float64}\nGROUP BY n.station_id;\nSELECT toString(station_id) AS station_id FROM stations\nWHERE has(lines, {line_label:String})\n  AND lat BETWEEN {lat_lo:Float64} - 0.002 AND {lat_hi:Float64} + 0.002\n  AND lon BETWEEN {lon_lo:Float64} - 0.002 AND {lon_hi:Float64} + 0.002",
+   "timestral_call": null,
+   "duration_ms": 487
+  },
+  {
+   "agent": "itinerary",
+   "tool": "navitia.journeys_avoiding_closed_stations",
+   "args": {
+    "from": "2.257122229845437;48.83796121353705",
+    "to": "2.347625155718968;48.85806186227698",
+    "datetime": "20261205T225000",
+    "count": 3,
+    "forbidden_uris[]": [
+     "stop_area:IDFM:71084",
+     "stop_area:IDFM:71124",
+     "stop_area:IDFM:73658"
+    ],
+    "found": 2
+   },
+   "sql": null,
+   "timestral_call": null,
+   "duration_ms": 666
+  },
+  {
+   "agent": "orchestrator",
+   "tool": "mistral.mistral-large-4-0",
+   "args": {
+    "tool": "forecast_station_days"
+   },
+   "sql": null,
+   "timestral_call": null,
+   "duration_ms": 4228
+  },
+  {
+   "agent": "forecast",
+   "tool": "forecast_station_days",
+   "args": {
+    "station_ids": [
+     "71084",
+     "73690",
+     "71370",
+     "71264",
+     "73689",
+     "71141",
+     "73618",
+     "71148",
+     "71124",
+     "71169",
+     "71206",
+     "71166",
+     "73658"
+    ],
+    "start": "2026-12-05",
+    "horizon_days": 1,
+    "with_events": true,
+    "model": "mistralai/Timestral-28M",
+    "reason": "Forecasting 13 stations covering itinerary candidates, PSG match venue (Parc des Princes), and Line 9 disruption area for the 2026-12-05 evening, using 28M model due to station count exceeding 10.",
+    "forecast_run_id": "fc7bfacf-edc1-4db2-9d32-9b35d6fb698d"
+   },
+   "sql": null,
+   "timestral_call": "forecast_station_days(station_ids=['71084', '73690', '71370', '71264', '73689', '71141', '73618', '71148', '71124', '71169', '71206', '71166', '73658'], start=2026-12-05, horizon_days=1, with_events=True, model='mistralai/Timestral-28M')",
+   "duration_ms": 2601
+  },
+  {
+   "agent": "forecast",
+   "tool": "forecast.hourly.materialize_hourly",
+   "args": {
+    "forecast_run_id": "fc7bfacf-edc1-4db2-9d32-9b35d6fb698d",
+    "hourly_rows": 312
+   },
+   "sql": "INSERT INTO forecasts ... SELECT ... FROM hourly_forecast WHERE run_id = {run_id:String}",
+   "timestral_call": null,
+   "duration_ms": 352
+  },
+  {
+   "agent": "disruption",
+   "tool": "forecast.disruption.apply_disruption",
+   "args": {
+    "disruption": {
+     "line": "9",
+     "from_station": "Michel-Ange - Molitor",
+     "to_station": "Porte de Saint-Cloud",
+     "source": "injected",
+     "start_ts": "2026-12-05T13:59:13.805000",
+     "end_ts": null,
+     "severity": null
+    },
+    "at": "2026-12-05 22:50:00",
+    "adjusted_rows": 48,
+    "receiving_stations": 1
+   },
+   "sql": "SELECT * FROM redistribution_adjusted(...); SELECT * FROM redistribution_flows(...)",
+   "timestral_call": null,
+   "duration_ms": 1015
+  },
+  {
+   "agent": "forecast",
+   "tool": "crowd_numbers",
+   "args": {
+    "run_id": "fc7bfacf-edc1-4db2-9d32-9b35d6fb698d",
+    "day": "2026-12-05",
+    "hour": 22,
+    "stations_with_numbers": 13
+   },
+   "sql": "SELECT toString(h.station_id) AS station_id,\n       any(s.name) AS name,\n       any(s.lines) AS lines,\n       any(h.normal_q50) AS normal,\n       any(if(d.has_scenario = 1, d.q10, h.q10)) AS q10,\n       any(if(d.has_scenario = 1, d.q50, h.q50)) AS q50,\n       any(if(d.has_scenario = 1, d.q90, h.q90)) AS q90,\n       any(d.has_scenario) AS has_scenario\nFROM hourly_forecast AS h\nLEFT JOIN stations AS s ON s.station_id = h.station_id\nLEFT JOIN (\n    SELECT station_id, argMax(q10, created_at) AS q10, argMax(q50, created_at) AS q50,\n           argMax(q90, created_at) AS q90, 1 AS has_scenario\n    FROM forecasts\n    WHERE run_id = {run_id:String} AND source = 'disruption' AND target_day = {day:Date}\n      AND target_hour = {hour:UInt8}\n    GROUP BY station_id\n) AS d ON d.station_id = h.station_id\nWHERE h.run_id = {run_id:String} AND h.target_day = {day:Date} AND h.hour = {hour:UInt8}\nGROUP BY h.station_id",
+   "timestral_call": null,
+   "duration_ms": 194
+  },
+  {
+   "agent": "critic",
+   "tool": "mistral.mistral-large-4-0",
+   "args": {},
+   "sql": null,
+   "timestral_call": null,
+   "duration_ms": 12012
+  },
+  {
+   "agent": "drafter",
+   "tool": "mistral.mistral-small-latest",
+   "args": {},
+   "sql": null,
+   "timestral_call": null,
+   "duration_ms": 1674
+  },
+  {
+   "agent": "orchestrator",
+   "tool": "final_call",
+   "args": {
+    "rejected": [
+     0,
+     1
+    ]
+   },
+   "sql": null,
+   "timestral_call": null,
+   "duration_ms": 0
+  }
+ ],
+ "cost_usd": 0.006228,
+ "latency_ms": 31027,
+ "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb/traces/8bbe1083455c2c4d07c523087f545036"
+}

@@ -7,11 +7,13 @@ import hashlib
 import logging
 from datetime import date, datetime
 
+import httpx
 import pandas as pd
 
-from common import config
+from common import clickhouse, config
 from common.models import ContextCovariates, Disruption
 from forecast import disruption as disruption_module
+from forecast import hourly as hourly_module
 from forecast import service as forecast_service
 from sources import calendar as calendar_source
 from sources import disruptions as disruptions_source
@@ -48,10 +50,63 @@ FORECAST_TOOL = {
 }
 
 
+STORED_EVENTS_SQL = """
+SELECT e.venue AS venue, e.title AS title, e.start_ts AS start_ts, e.end_ts AS end_ts, e.size AS size,
+       e.source AS source, groupArray(vs.station_id) AS station_ids
+FROM events_upcoming AS e
+LEFT JOIN venue_stations AS vs ON vs.venue = e.venue
+WHERE toDate(e.start_ts) = {day:Date}
+GROUP BY venue, title, start_ts, end_ts, size, source
+""".strip()
+
+
+def _paris(value) -> str:
+    """`events_upcoming` stores UTC (see sources/events.load_upcoming); show Paris time like the live source."""
+    stamp = pd.Timestamp(value)
+    stamp = stamp.tz_localize("UTC") if stamp.tzinfo is None else stamp
+    return stamp.tz_convert("Europe/Paris").isoformat(timespec="minutes")
+
+
+def _stored_events(recorder: RunRecorder, record, day: date) -> list[dict]:
+    """Events of the day already stored in `events_upcoming` (same rows the Timestral covariates use)."""
+    try:
+        df = recorder.run_sql(record, STORED_EVENTS_SQL, {"day": day})
+    except Exception as error:
+        log.warning("events_upcoming not readable: %s", str(error)[:200])
+        return []
+    return [{"venue": r.venue, "title": r.title, "start_ts": _paris(r.start_ts), "end_ts": _paris(r.end_ts),
+             "size": int(r.size), "source": r.source,
+             "station_ids": [int(i) for i in r.station_ids if i]} for r in df.itertuples()]
+
+
+def _weather(recorder: RunRecorder, record, day: date) -> dict:
+    """Weather of the day from `weather_daily` (the Timestral covariate), else the live source."""
+    try:
+        df = recorder.run_sql(record, "SELECT rain_mm, temp_max FROM weather_daily FINAL WHERE day = {day:Date}",
+                              {"day": day})
+        if not df.empty:
+            return {"rain_mm": float(df.rain_mm.iloc[0]), "temp_max": float(df.temp_max.iloc[0])}
+    except Exception as error:
+        log.warning("weather_daily not readable: %s", str(error)[:200])
+    try:
+        return weather_source.weather(day)
+    except Exception as error:  # rate-limited or down: no weather driver rather than a failed run
+        log.warning("Weather unavailable: %s", str(error)[:200])
+        return {}
+
+
 def gather_context(recorder: RunRecorder, day: date) -> dict:
-    """Raw context for the context agent: events, weather, calendar."""
+    """Raw context for the context agent: events (live source + stored rows), weather, calendar."""
     with recorder.step("context", "sources.context", {"day": day}) as record:
-        raw = {"events": events_source.upcoming_events(day), "weather": weather_source.weather(day),
+        try:
+            live = events_source.upcoming_events(day)
+        except Exception as error:  # the open data portal is down: stored rows still count
+            log.warning("Live events unavailable: %s", str(error)[:200])
+            live = []
+        events = {(e["venue"], e["title"]): e for e in _stored_events(recorder, record, day) + live}
+        for event in events.values():
+            event["station_ids"] = [str(sid) for sid in event.get("station_ids", [])]
+        raw = {"events": list(events.values()), "weather": _weather(recorder, record, day),
                "calendar": calendar_source.calendar(day)}
         record.args["events_found"] = len(raw["events"])
     recorder.output("tool.context", raw)
@@ -83,6 +138,26 @@ def candidate_itineraries(recorder: RunRecorder, origin, destination, depart_at:
     return candidates
 
 
+def itineraries_avoiding(recorder: RunRecorder, origin, destination, depart_at: datetime,
+                         closed_station_ids: list[str]) -> list[dict]:
+    """Ask the journey planner again, forbidding the closed stations of a disrupted segment."""
+    (olat, olon), (dlat, dlon) = itineraries_source._coords(origin), itineraries_source._coords(destination)
+    params = {"from": f"{olon};{olat}", "to": f"{dlon};{dlat}", "datetime": depart_at.strftime("%Y%m%dT%H%M%S"),
+              "count": 3, "forbidden_uris[]": [f"stop_area:IDFM:{sid}" for sid in closed_station_ids]}
+    candidates: list[dict] = []
+    with recorder.step("itinerary", "navitia.journeys_avoiding_closed_stations", params) as record:
+        try:
+            response = httpx.get(itineraries_source.NAVITIA_URL, params=params,
+                                 headers={"apikey": config.PRIM_API_KEY}, timeout=15)
+            response.raise_for_status()
+            candidates = itineraries_source.parse_journeys(response.json())[:3]
+        except Exception as error:
+            log.warning("Alternative journeys unavailable: %s", str(error)[:200])
+        record.args["found"] = len(candidates)
+    recorder.output("tool.itineraries_avoiding", candidates)
+    return candidates
+
+
 def run_forecast(recorder: RunRecorder, request: ForecastRequest) -> str:
     """Timestral call chosen by the orchestrator. Returns the forecast run id."""
     args = request.model_dump(mode="json")
@@ -94,34 +169,89 @@ def run_forecast(recorder: RunRecorder, request: ForecastRequest) -> str:
             request.station_ids, request.start, request.horizon_days,
             with_events=request.with_events, model=request.model)
         record.args["forecast_run_id"] = forecast_run_id
+    with recorder.step("forecast", "forecast.hourly.materialize_hourly", {"forecast_run_id": forecast_run_id}) as record:
+        record.sql = "INSERT INTO forecasts ... SELECT ... FROM hourly_forecast WHERE run_id = {run_id:String}"
+        record.args["hourly_rows"] = hourly_module.materialize_hourly(forecast_run_id)
     recorder.output("tool.forecast_station_days", {**args, "forecast_run_id": forecast_run_id})
     return forecast_run_id
 
 
+AREA_SQL = """
+SELECT toString(n.station_id) AS station_id
+FROM stations AS n
+CROSS JOIN (
+    SELECT lat, lon FROM stations
+    WHERE has(lines, {line_label:String})
+      AND lat BETWEEN {lat_lo:Float64} - 0.002 AND {lat_hi:Float64} + 0.002
+      AND lon BETWEEN {lon_lo:Float64} - 0.002 AND {lon_hi:Float64} + 0.002
+) AS c
+WHERE geoDistance(n.lon, n.lat, c.lon, c.lat) <= {radius_m:Float64}
+GROUP BY n.station_id
+""".strip()
+
+
+CLOSED_SQL = """
+SELECT toString(station_id) AS station_id FROM stations
+WHERE has(lines, {line_label:String})
+  AND lat BETWEEN {lat_lo:Float64} - 0.002 AND {lat_hi:Float64} + 0.002
+  AND lon BETWEEN {lon_lo:Float64} - 0.002 AND {lon_hi:Float64} + 0.002
+""".strip()
+
+
+def disruption_area(recorder: RunRecorder, disruptions: list[Disruption]) -> tuple[list[str], list[str]]:
+    """Stations of a disrupted segment and every station within the redistribution radius.
+
+    The redistribution can only move load onto stations Timestral forecast in the same run, so these stations are
+    offered to the orchestrator's forecast choice. Returns (area station ids, closed station ids).
+    """
+    found: list[str] = []
+    closed: list[str] = []
+    payload = [d.model_dump(mode="json") for d in disruptions]
+    with recorder.step("disruption", "disruption_area", {"disruptions": payload}) as record:
+        for item in disruptions:
+            try:
+                client = clickhouse.get_client()
+                ends = [disruption_module._station_id(client, item.from_station),
+                        disruption_module._station_id(client, item.to_station)]
+                label = disruption_module._line_label(client, item.line)
+                coords = recorder.run_sql(record, "SELECT lat, lon FROM stations WHERE station_id IN "
+                                          "{ids:Array(UInt32)}", {"ids": [e for e in ends if e]})
+                if coords.empty:
+                    continue
+                box = {"line_label": label, "lat_lo": coords.lat.min(), "lat_hi": coords.lat.max(),
+                       "lon_lo": coords.lon.min(), "lon_hi": coords.lon.max()}
+                df = recorder.run_sql(record, AREA_SQL, {**box, "radius_m": disruption_module.RADIUS_M})
+                found += df.station_id.tolist()
+                segment = recorder.run_sql(record, CLOSED_SQL, box)
+                closed += segment.station_id.tolist()
+            except Exception as error:
+                log.warning("Disruption area failed: %s", str(error)[:200])
+        record.args["stations"] = len(set(found))
+        record.args["closed"] = sorted(set(closed))
+    return list(dict.fromkeys(found)), list(dict.fromkeys(closed))
+
+
 CROWD_SQL = """
-SELECT f.station_id AS station_id,
+SELECT toString(h.station_id) AS station_id,
        any(s.name) AS name,
-       argMax(f.q10, f.source = 'disruption') AS q10,
-       argMax(f.q50, f.source = 'disruption') AS q50,
-       argMax(f.q90, f.source = 'disruption') AS q90,
-       any(n.normal) AS normal,
-       any(p.share) AS share
-FROM forecasts AS f
-LEFT JOIN stations AS s ON s.station_id = f.station_id
+       any(s.lines) AS lines,
+       any(h.normal_q50) AS normal,
+       any(if(d.has_scenario = 1, d.q10, h.q10)) AS q10,
+       any(if(d.has_scenario = 1, d.q50, h.q50)) AS q50,
+       any(if(d.has_scenario = 1, d.q90, h.q90)) AS q90,
+       any(d.has_scenario) AS has_scenario
+FROM hourly_forecast AS h
+LEFT JOIN stations AS s ON s.station_id = h.station_id
 LEFT JOIN (
-    SELECT station_id, median(entries) AS normal
-    FROM ridership_daily
-    WHERE day >= {day:Date} - 56 AND day < {day:Date} AND toDayOfWeek(day) = toDayOfWeek({day:Date})
+    SELECT station_id, argMax(q10, created_at) AS q10, argMax(q50, created_at) AS q50,
+           argMax(q90, created_at) AS q90, 1 AS has_scenario
+    FROM forecasts
+    WHERE run_id = {run_id:String} AND source = 'disruption' AND target_day = {day:Date}
+      AND target_hour = {hour:UInt8}
     GROUP BY station_id
-) AS n ON n.station_id = f.station_id
-LEFT JOIN (
-    SELECT station_id, argMax(share, quarter) AS share
-    FROM hourly_profile
-    WHERE day_type = {day_type:String} AND hour = {hour:UInt8}
-    GROUP BY station_id
-) AS p ON p.station_id = f.station_id
-WHERE f.run_id = {run_id:String} AND f.target_day = {day:Date} AND f.target_hour IS NULL
-GROUP BY f.station_id
+) AS d ON d.station_id = h.station_id
+WHERE h.run_id = {run_id:String} AND h.target_day = {day:Date} AND h.hour = {hour:UInt8}
+GROUP BY h.station_id
 """.strip()
 
 
@@ -137,8 +267,7 @@ def _day_type(day: date, school_holiday: bool) -> str:
 def crowd_numbers(recorder: RunRecorder, forecast_run_id: str, station_ids: list[str], at: datetime,
                   school_holiday: bool = False) -> dict[str, StationForecast]:
     """Read the Timestral quantiles of a forecast run and turn them into ratios to normal and hourly entries."""
-    parameters = {"run_id": forecast_run_id, "day": at.date(), "hour": at.hour,
-                  "day_type": _day_type(at.date(), school_holiday)}
+    parameters = {"run_id": forecast_run_id, "day": at.date(), "hour": at.hour}
     result: dict[str, StationForecast] = {}
     with recorder.step("forecast", "crowd_numbers", parameters) as record:
         try:
@@ -148,13 +277,13 @@ def crowd_numbers(recorder: RunRecorder, forecast_run_id: str, station_ids: list
             df = None
         if df is not None:
             for row in df.itertuples():
-                if pd.isna(row.normal) or not row.normal or pd.isna(row.share):
+                if pd.isna(row.normal) or not row.normal:
                     continue
                 result[row.station_id] = StationForecast(
-                    station_id=row.station_id, name=row.name or row.station_id,
+                    station_id=row.station_id, name=row.name or row.station_id, lines=list(row.lines),
                     ratio_q10=row.q10 / row.normal, ratio_q50=row.q50 / row.normal, ratio_q90=row.q90 / row.normal,
-                    entries_hour_q10=row.q10 * row.share, entries_hour_q50=row.q50 * row.share,
-                    entries_hour_q90=row.q90 * row.share)
+                    entries_hour_q10=row.q10, entries_hour_q50=row.q50, entries_hour_q90=row.q90,
+                    normal_hour=row.normal, source="disruption" if row.has_scenario == 1 else "timestral")
         if not result and config.USE_STUBS:
             result = {station_id: _stub_forecast(station_id) for station_id in station_ids}
         record.args["stations_with_numbers"] = len(result)
@@ -177,11 +306,18 @@ def redistribute(recorder: RunRecorder, disruption: Disruption, at: datetime, fo
     """Move the closed line's Timestral load onto nearby lines (rule-based scenario, LOT 06)."""
     payload = disruption.model_dump(mode="json")
     with recorder.step("disruption", "forecast.disruption", {"disruption": payload, "at": at}) as record:
-        if hasattr(disruption_module, "apply_disruption"):
-            record.tool = "forecast.disruption.apply_disruption"
-            adjustments = disruption_module.apply_disruption(forecast_run_id, payload)
-        else:
-            record.tool = "forecast.disruption.redistribute"
-            adjustments = disruption_module.redistribute(payload, at)
+        record.tool = "forecast.disruption.apply_disruption"
+        record.sql = "SELECT * FROM redistribution_adjusted(...); SELECT * FROM redistribution_flows(...)"
+        adjusted = disruption_module.apply_disruption(forecast_run_id, payload)
+        redirected = adjusted.attrs.get("redirected")
+        adjustments = []
+        if redirected is not None and not redirected.empty:
+            hour_rows = redirected[(pd.to_datetime(redirected.target_day).dt.date == at.date())
+                                   & (redirected.target_hour == at.hour)]
+            adjustments = [{"station_id": str(r.station_id), "redirected_travelers": int(round(r.redirected_q90)),
+                            "redirected_q50": int(round(r.redirected_q50)), "hour": int(r.target_hour),
+                            "from_stations": [str(x) for x in r.from_stations]} for r in hour_rows.itertuples()]
+        record.args["adjusted_rows"] = len(adjusted)
+        record.args["receiving_stations"] = len(adjustments)
     recorder.output("tool.redistribution", adjustments)
     return adjustments
