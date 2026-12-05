@@ -220,3 +220,24 @@ CREATE TABLE IF NOT EXISTS backtest_results
 )
 ENGINE = MergeTree
 ORDER BY (run_id, variant, station_id, target_day);
+
+-- Metrics per backtest run and variant (created by the backtest lot, kept here as the schema source).
+CREATE TABLE IF NOT EXISTS backtest_metrics
+(
+    run_id String,
+    created_at DateTime64(3) DEFAULT now64(3),
+    model_size LowCardinality(String),
+    start_day Date,
+    end_day Date,
+    variant LowCardinality(String),
+    subset LowCardinality(String),
+    n UInt32,
+    mae Float64,
+    mape Float64,
+    wape Float64,
+    cov80 Float64,
+    cov90 Float64,
+    pinball Float64
+)
+ENGINE = MergeTree
+ORDER BY (run_id, variant, subset);
