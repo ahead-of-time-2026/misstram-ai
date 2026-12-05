@@ -1,0 +1,23 @@
+[project]
+name = "misstram"
+version = "0.1.0"
+description = "Crowd forecasts for Paris metro and RER stations, built on Timestral"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic>=2",
+    "clickhouse-connect",
+    "mistralai",
+    "langfuse",
+    "pandas",
+    "numpy",
+    "httpx",
+    "python-dotenv",
+    "matplotlib",
+    "timestral @ git+https://github.com/mistralai/timestral.git",
+]
+
+[tool.uv]
+package = false
+
