@@ -28,14 +28,14 @@ SELECT station_id, day, entries FROM ridership_daily
 WHERE station_id IN {stations:Array(UInt32)} AND day >= {ctx_start:Date} AND day < {start:Date}
 """
 COVARIATES_SQL = """
-SELECT toUInt32(station_id) AS station_id, day, event_flag, event_size, rain_mm, temp_max,
+SELECT station_id, day, event_flag, event_size, rain_mm, temp_max,
        bank_holiday, school_holiday, strike_day
 FROM covariates_daily
-WHERE toUInt32(station_id) IN {stations:Array(UInt32)} AND day >= {ctx_start:Date} AND day <= {end:Date}
+WHERE station_id IN {stations:Array(UInt32)} AND day >= {ctx_start:Date} AND day <= {end:Date}
 """
 EVENT_STATIONS_SQL = """
-SELECT DISTINCT toUInt32(station_id) AS station_id FROM covariates_daily
-WHERE toUInt32(station_id) IN {stations:Array(UInt32)} AND event_flag = 1
+SELECT DISTINCT station_id FROM covariates_daily
+WHERE station_id IN {stations:Array(UInt32)} AND event_flag = 1
   AND day >= {start:Date} AND day <= {end:Date}
 """
 

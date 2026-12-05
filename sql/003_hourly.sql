@@ -13,7 +13,7 @@ WITH
                     toDayOfWeek(f.target_day) = 6, if(c.school_holiday = 1, 'SAVS', 'SAHV'),
                     if(c.school_holiday = 1, 'JOVS', 'JOHV')) AS day_type
         FROM forecasts AS f
-        LEFT JOIN calendar_daily AS c ON c.day = f.target_day
+        LEFT JOIN calendar_daily AS c FINAL ON c.day = f.target_day
         WHERE f.source = 'timestral' AND isNull(f.target_hour)
     ),
     with_event AS (SELECT * FROM daily WHERE has(covariates_used, 'event_flag')),
@@ -27,7 +27,7 @@ WITH
         UNION ALL SELECT venue, start_ts, end_ts FROM events_upcoming
     ),
     event_hours AS (
-        SELECT toUInt32(vs.station_id) AS station_id, toDate(e.start_ts) AS day, h AS hour,
+        SELECT vs.station_id AS station_id, toDate(e.start_ts) AS day, h AS hour,
                1 / (2 * 2) AS share_of_extra
         FROM all_events AS e
         INNER JOIN venue_stations AS vs ON vs.venue = e.venue
