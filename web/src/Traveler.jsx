@@ -236,7 +236,7 @@ function Phone({ lang, setLang }) {
               {searching ? (
                 <div className="cherche" role="status" aria-live="polite">
                   <div className="cherche-scene">
-                    <MissTram size={48} talking={runs} />
+                    <span className="saute"><MissTram size={48} talking={runs} /></span>
                     <Tram run={runs} size={2} />
                   </div>
                   <p>{t("MissTram contrôle l'affluence de chaque gare…", "MissTram is checking the crowd at every station…")}</p>

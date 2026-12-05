@@ -103,3 +103,9 @@
 @keyframes remplit { 0% { background: var(--trait); } 30%, 100% { background: var(--encre); } }
 @keyframes remplit-orange { 0% { background: var(--trait); } 30%, 100% { background: var(--charge); } }
 @media (prefers-reduced-motion: reduce) { .telephone .cherche, .telephone .cherche-jauge i { animation: none; } .telephone .cherche-jauge i { background: var(--encre); } }
+/* During the search the tram crosses its whole rail once, and the inspector hops three times: finite, under 1.1 s. */
+.telephone .cherche .tram { animation: traverse 1.05s cubic-bezier(.45, 0, .3, 1) both; }
+@keyframes traverse { from { left: -64px; } to { left: calc(100% + 8px); } }
+.telephone .cherche .saute { display: block; animation: hop .34s cubic-bezier(.3, 0, .3, 1) 3 both; }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { .telephone .cherche .tram, .telephone .cherche .saute { animation: none; } .telephone .cherche .tram { left: calc(50% - 28px); } }
