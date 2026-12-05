@@ -1,7 +1,7 @@
 # MissTram
 
-Before a concert or a match, MissTram forecasts how crowded each Paris metro and RER station will be, using ten
-years of ridership data, events, weather, holidays and live disruptions. It suggests the fastest, least crowded
+Before a concert or a match, MissTram forecasts how crowded each Paris metro and RER station will be, using four
+and a half years of ridership data (2022 to June 2026), events, weather, holidays and live disruptions. It suggests the fastest, least crowded
 route to travelers, and drafts crowd-control actions for operators with the forecast range alongside. Nothing goes
 out until a human approves it.
 
