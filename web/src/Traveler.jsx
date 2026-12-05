@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import MissTram from "./MissTram.jsx";
-import Tram from "./Tram.jsx";
+import Tram, { Rame } from "./Tram.jsx";
 import { Badge, Carreaux, Walk } from "./parts.jsx";
 import { api, dayName, metres, pct, pretty, useCrowd, useData, useScenario } from "./data.js";
 import { LangContext, LangSwitch, fromApi, useLangState, useT } from "./i18n.jsx";
@@ -86,7 +86,7 @@ function Phone({ lang, setLang }) {
   useEffect(() => {
     setSearching(true); setRuns((x) => x + 1);
     const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const id = setTimeout(() => setSearching(false), calm ? 300 : 1650);
+    const id = setTimeout(() => setSearching(false), calm ? 300 : 1900);
     return () => clearTimeout(id);
   }, [searchKey]);
 
@@ -235,10 +235,10 @@ function Phone({ lang, setLang }) {
               )}
               {searching ? (
                 <div className="cherche" role="status" aria-live="polite">
-                  {/* The tram pulls in, MissTram hops aboard (a window lights up), the tram leaves with the search. */}
+                  {/* The tram pulls in, doors open, MissTram hops in, his head shows at the window, the tram leaves with him. */}
                   <div className="quai" key={runs} aria-hidden="true">
                     <span className="voyageur-chat"><MissTram size={36} /></span>
-                    <span className="convoi"><Tram bare size={3} /></span>
+                    <span className="convoi"><Rame size={3} /></span>
                   </div>
                   <p>{t("MissTram contrôle l'affluence de chaque gare…", "MissTram is checking the crowd at every station…")}</p>
                   <span className="cherche-jauge" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <i key={i} style={{ animationDelay: `${i * 160}ms` }} />)}</span>
