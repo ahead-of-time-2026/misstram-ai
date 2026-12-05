@@ -58,6 +58,9 @@ function Desk({ lang, setLang }) {
       if (id) api(`/api/runs/${id}`).then((run) => Array.isArray(run?.plan) && setLive((l) => ({ ...l, run }))).catch(() => {});
     });
   }, [sc, !!data]);
+  /* The backtest shown is the one stored in ClickHouse (the README numbers), never a figure computed on this screen. */
+  const [bt, setBt] = useState(null);
+  useEffect(() => { api("/api/backtest").then((b) => b?.wape != null && setBt(b)).catch(() => {}); }, []);
   const say = (text, tone = "") => { const id = Date.now(); setToast({ text, tone, id }); setTimeout(() => setToast((x) => (x?.id === id ? null : x)), 3400); };
 
   /* The agents' numbers when their API answers (ratio_to_normal, from Timestral); this screen's own otherwise. */
@@ -122,7 +125,6 @@ function Desk({ lang, setLang }) {
   const { summary, stations, lines } = data;
   const run = live.run || localRun(sc, crowd, summary, t);
   const station = selected && rows.get(selected);
-  const T = summary.test, days = summary.test_dates.length;
 
   const decide = async (p, d, counter = null) => {
     const cover = picked[p.proposal_id] || p.recommended, option = p.options?.find((o) => o.cover === cover);
@@ -317,16 +319,18 @@ function Desk({ lang, setLang }) {
               <p className="source">{live.proposals ? (live.stubs ? t("Exemple de l'équipe, servi par l'API en mode maquette.", "Team sample, served by the API in stub mode.") : t("Propositions des agents, en direct.", "Proposals from the agents, live.")) : t("Propositions préparées sur cet écran à partir des prévisions, en attendant l'API des agents.", "Proposals drafted on this screen from the forecasts, until the agents' API answers.")}</p>
             </section>
 
+            {bt && (
             <section className="preuve-test" aria-label={t("Test sur des jours cachés", "Backtest on hidden days")}>
-              <h2>{t(`Test sur ${days} jours cachés`, `Backtest on ${days} hidden days`)}</h2>
-              <p className="test-dates">{dayName(summary.test_dates[0], { day: "numeric", month: "long" })} – {dayName(summary.test_dates.at(-1), { day: "numeric", month: "long", year: "numeric" })} · {summary.model.replace("mistralai/", "")}</p>
+              <h2>{t("Test sur des jours cachés", "Backtest on hidden days")}</h2>
+              <p className="test-dates">{dayName(bt.start, { day: "numeric", month: "long" })} – {dayName(bt.end, { day: "numeric", month: "long", year: "numeric" })} · {bt.model}</p>
               <dl className="test-chiffres">
-                <div><dt>{t("plus juste que la semaine d'avant", "more accurate than last week")}</dt><dd>{Math.round(T.gain * 100)} %</dd></div>
-                <div><dt>{t("vrai chiffre dans la fourchette", "actual value inside the range")}</dt><dd>{Math.round(T.inside_80 * 100)} %</dd></div>
-                <div><dt>{t("gares mieux prévues", "stations better forecast")}</dt><dd>{n(T.stations_better)}<small>/{n(summary.data.stations)}</small></dd></div>
+                <div><dt>{t("erreur moyenne", "mean error")}</dt><dd>{bt.wape.toFixed(1)} %</dd></div>
+                <div><dt>{t("avec la semaine d'avant", "with last week's value")}</dt><dd>{bt.naive_wape.toFixed(1)} %</dd></div>
+                <div><dt>{t("vrai chiffre dans la fourchette", "actual value inside the range")}</dt><dd>{Math.round(bt.coverage_q10_q90)} %</dd></div>
               </dl>
-              <p className="source">{t(`Ratés : ${n(summary.data.stations - T.stations_better)} gares font moins bien que la semaine d'avant. Erreur moyenne : ${Math.round(T.error * 100)} % de l'affluence habituelle.`, `Misses: ${n(summary.data.stations - T.stations_better)} stations do worse than last week. Mean error: ${Math.round(T.error * 100)} % of usual crowding.`)}</p>
+              <p className="source">{t(`${n(bt.n)} jours-gares jamais vus par le modèle, ratés compris.`, `${n(bt.n)} station-days the model never saw, misses included.`)}</p>
             </section>
+            )}
 
             <section className="trace">
               <button type="button" className="deplier" aria-expanded={trace} onClick={() => setTrace(!trace)}>{t("Comment c'est décidé", "How it was decided")} {trace ? "−" : "+"}</button>
@@ -456,7 +460,7 @@ function demoSteps(summary, t) {
     { say: t("Concert ce soir à l'Accor Arena. Les gares autour se remplissent : l'effet est estimé d'après leurs jours de forte affluence passés.", "Concert tonight at Accor Arena. The stations around it fill up: the effect is estimated from their past peak days."), set: { venue: "bercy" } },
     { say: t("Incident : la ligne 14, qui dessert Bercy et Gare de Lyon, est coupée. Sa charge passe sur les gares voisines et je prépare de nouvelles propositions, sans elle.", "Incident: line 14, serving Bercy and Gare de Lyon, is down. Its load moves to nearby stations and I draft new proposals that avoid it."), set: { outage: "14" } },
     { say: t("Chaque action a deux tailles : le pire probable (q90) ou le cas médian. Vous validez, refusez, ou contre-proposez : je recalcule. Tout part au bac à sable.", "Every action comes in two sizes: the worst likely case (q90) or the median. You approve, reject, or counter: I recompute. Everything goes to the sandbox."), scroll: ".a-valider" },
-    { say: t(`Et la preuve : testé sur ${summary.test_dates.length} jours cachés, ratés compris.`, `And the proof: tested on ${summary.test_dates.length} hidden days, misses included.`), scroll: ".preuve-test" },
+    { say: t("Et la preuve : testé sur des jours cachés, ratés compris.", "And the proof: tested on hidden days, misses included."), scroll: ".preuve-test" },
     { say: t("Voici comment c'est décidé : le plan des agents, la requête ClickHouse, l'appel Timestral, le coût et la trace Langfuse.", "Here is how it was decided: the agents' plan, the ClickHouse query, the Timestral call, the cost and the Langfuse trace."), trace: true, scroll: ".trace" },
   ];
 }

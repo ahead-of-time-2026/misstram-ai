@@ -145,6 +145,12 @@ def operator_trigger(body: TriggerRequest):
     return proposals
 
 
+@app.get("/api/backtest")
+def backtest():
+    """Latest stored backtest (the README numbers), read from ClickHouse."""
+    return _safe(store.load_backtest, default={})
+
+
 @app.get("/api/runs/{run_id}", response_model=RunSummary)
 def get_run(run_id: str):
     stored = _safe(store.load_agent_outputs, "run_summary", run_id, default=[])

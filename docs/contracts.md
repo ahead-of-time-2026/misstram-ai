@@ -98,3 +98,7 @@ def active_disruptions(at: datetime) -> list[dict]   # line, from/to station, so
 
 ## ClickHouse tables
 See `docs/architecture.md`. Owners create tables through SQL files in `sql/` (Greg reviews schema changes).
+
+## GET /api/backtest
+Latest stored Timestral-209M backtest, all station-days, read from `backtest_metrics`:
+`{model, start, end, n, wape, naive_wape, coverage_q10_q90}` (percentages). Empty object if ClickHouse is unreachable.

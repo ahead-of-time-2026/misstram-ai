@@ -4,7 +4,6 @@ import Tram from "./Tram.jsx";
 import { Badge, Carreaux, Walk } from "./parts.jsx";
 import { api, dayName, metres, pct, pretty, useCrowd, useData, useScenario } from "./data.js";
 import { LangContext, LangSwitch, fromApi, useLangState, useT } from "./i18n.jsx";
-import routeMock from "../mocks/route.json";
 
 /* Venue exits: [from, to, venue name, scenario id]. Parc des Princes matches the team's mock (Porte d'Auteuil to Bastille). */
 const PRESETS = [["Bercy", "Chatelet", "Accor Arena", "bercy"], ["Pte D'Auteuil", "Bastille", "Parc des Princes", "pdp"], ["Stade De France", "Gare Du Nord", "Stade de France", "sdf"]];
@@ -90,9 +89,7 @@ function Phone({ lang, setLang }) {
     return () => clearTimeout(id);
   }, [searchKey]);
 
-  const mockLegs = routeMock.itineraries?.[0]?.legs || [];
-  const mockFits = !!mockLegs.length && norm(mockLegs[0].from) === norm(trip.from) && norm(mockLegs.at(-1).to) === norm(trip.to);
-  const source = apiRoute ? (stubs ? "exemple" : "live") : mockFits ? "exemple" : "estime";
+  const source = apiRoute ? (stubs ? "exemple" : "live") : "estime";
 
   const options = useMemo(() => {
     if (!crowd || !a || !b) return [];
@@ -100,9 +97,9 @@ function Phone({ lang, setLang }) {
     const shut = (code) => !!sc.outage && code === sc.outage;
     const start = minutesOf(when.hhmm);
     let list;
-    const src = apiRoute || (mockFits ? routeMock : null);
+    const src = apiRoute;
     if (src) {
-      const t0 = apiRoute ? start : minutesOf("22:50"); // the team's sample is timed for a 22:50 exit
+      const t0 = start;
       list = src.itineraries.map((it) => {
         const arrival = it.arrival_scheduled || it.arrival?.q50;
         let d = minutesOf(arrival) - t0; if (d < 0) d += 1440; // an arrival after midnight
