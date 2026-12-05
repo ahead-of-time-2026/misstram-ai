@@ -7,3 +7,9 @@ data/
 *.csv
 *.parquet
 .DS_Store
+
+# Web app: the screen data in web/public/data is small and versioned on purpose; build output and deps are not.
+!web/public/data/
+web/node_modules/
+web/dist/
+web/scripts/shots/
