@@ -145,7 +145,20 @@ def traveler_drafter(recorder: RunRecorder, facts: list[dict]) -> TravelerDraft:
     return draft
 
 
-def operator_facts(station, normal_hour: float, redirected: int, window: str) -> dict:
+_LINE_MENTION = re.compile(r"(?i)\b(?:lines?|lignes?|metro|métro|rer|m)\s*([0-9]{1,2}\s?(?:bis)?|[a-e])\b")
+
+
+def mentioned_lines(text: str) -> set[str]:
+    """Line names a free text refers to ("line 9", "ligne 7 bis", "RER A", "M9")."""
+    return {match.replace(" ", "").lower() for match in _LINE_MENTION.findall(text)}
+
+
+def relies_on_disrupted_line(text: str, disrupted_lines) -> bool:
+    return bool(mentioned_lines(text) & {str(line).replace(" ", "").lower() for line in disrupted_lines})
+
+
+def operator_facts(station, normal_hour: float, redirected: int, window: str,
+                   disrupted_lines=(), alternative_lines=()) -> dict:
     """Numbers the operator drafter may use: all derived from Timestral quantiles."""
     extra_q90 = max(0.0, station.entries_hour_q90 - normal_hour)
     extra_q50 = max(0.0, station.entries_hour_q50 - normal_hour)
@@ -155,6 +168,8 @@ def operator_facts(station, normal_hour: float, redirected: int, window: str) ->
         "entries_hour_q50": round(station.entries_hour_q50), "entries_hour_q90": round(station.entries_hour_q90),
         "extra_trains_q90": math.ceil(extra_q90 / TRAIN_CAPACITY), "extra_trains_q50": math.ceil(extra_q50 / TRAIN_CAPACITY),
         "redirected_travelers_cap": redirected,
+        "disrupted_lines": sorted(set(map(str, disrupted_lines))),
+        "alternative_lines": sorted(set(map(str, alternative_lines)) - set(map(str, disrupted_lines))),
     }
 
 
@@ -176,18 +191,39 @@ def operator_drafter(recorder: RunRecorder, facts: list[dict], drivers: list[str
                 draft.proposals[i] = _template_proposal(item, drivers)
         if replaced:
             recorder.output("drafter.number_check", {"replaced_by_template": replaced})
+        rewritten = enforce_no_disrupted_line(draft, known, drivers)
+        if rewritten:
+            recorder.output("drafter.disrupted_line_check", {"rewritten_without_disrupted_line": rewritten})
         if obs is not None:
             obs.update(output=draft.model_dump(mode="json"))
     recorder.output("drafter", draft)
     return draft
 
 
+def enforce_no_disrupted_line(draft: OperatorDraft, facts_by_station: dict, drivers: list[str]) -> list[str]:
+    """Rewrite any proposal that relies on a disrupted line (e.g. extra trains on it) from the facts.
+
+    The template sends extra trains to the alternative lines that receive the redistributed load. Returns the
+    station ids that were rewritten.
+    """
+    rewritten = []
+    for i, proposal in enumerate(draft.proposals):
+        item = facts_by_station[proposal.station_id]
+        text = " ".join([proposal.title, proposal.details, proposal.action_q90, proposal.action_q50])
+        if relies_on_disrupted_line(text, item.get("disrupted_lines", [])):
+            draft.proposals[i] = _template_proposal(item, drivers)
+            rewritten.append(proposal.station_id)
+    return rewritten
+
+
 def _template_proposal(item: dict, drivers: list[str]) -> ProposalText:
     """Deterministic proposal built only from the facts (offline mode, or when the draft invents a number)."""
     kind = "extra_trains" if item["extra_trains_q90"] > 0 else "broadcast"
     if kind == "extra_trains":
-        action_q90 = f"{item['extra_trains_q90']} extra train(s) at {item['station']}, {item['window']}"
-        action_q50 = f"{item['extra_trains_q50']} extra train(s) at {item['station']}, {item['window']}"
+        alternatives = item.get("alternative_lines") or []
+        on_lines = f" on line {', '.join(alternatives)}" if alternatives else ""
+        action_q90 = f"{item['extra_trains_q90']} extra train(s){on_lines} at {item['station']}, {item['window']}"
+        action_q50 = f"{item['extra_trains_q50']} extra train(s){on_lines} at {item['station']}, {item['window']}"
     else:
         action_q90 = f"Screens and app message at {item['station']}, {item['window']}"
         action_q50 = f"App message only for {item['station']}, {item['window']}"
