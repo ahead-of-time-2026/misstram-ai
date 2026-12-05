@@ -59,7 +59,7 @@ organizers' example ("order 420 units to cover the q90, or 310 at the median").
  "steps": [{"agent": "forecast", "tool": "forecast_station_days", "args": {"stations": ["..."], "model": "Timestral-209M"},
             "sql": "SELECT ... FROM covariates_daily ...", "timestral_call": "SELECT ... / forecaster.forecast(...)",
             "duration_ms": 840}],
- "cost_eur": 0.012, "latency_ms": 6400, "langfuse_trace_url": "https://..."}
+ "cost_usd": 0.012, "latency_ms": 6400, "langfuse_trace_url": "https://..."}
 ```
 
 ### `POST /api/demo/incident`

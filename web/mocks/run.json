@@ -11,5 +11,5 @@
     "sql": "SELECT station_id, day, entries FROM ridership_daily WHERE station_id IN ('71200','71201','71202')",
     "timestral_call": "forecaster.forecast(context, prediction_length=1, known_covariates=known)",
     "duration_ms": 840}],
- "cost_eur": 0.012, "latency_ms": 6400,
+ "cost_usd": 0.012, "latency_ms": 6400,
  "langfuse_trace_url": "https://cloud.langfuse.com/project/example/traces/5b1f0c3e"}

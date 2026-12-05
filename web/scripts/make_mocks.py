@@ -118,6 +118,6 @@ run_doc = {"run_id": run, "trigger": "Concert à l'Accor Arena ce soir, ligne 13
            "steps": [{"agent": "forecast", "tool": "forecast_station_days", "args": {"stations": [bercy["station_id"]], "model": "Timestral-123M"},
                       "sql": "SELECT station_id, day, sum(entries) FROM ridership_daily WHERE station_id IN (...) GROUP BY station_id, day",
                       "timestral_call": "forecaster.forecast(context, prediction_length=14)", "duration_ms": None}],
-           "cost_eur": None, "latency_ms": None, "langfuse_trace_url": None}
+           "cost_usd": None, "latency_ms": None, "langfuse_trace_url": None}
 (OUT / "run.json").write_text(json.dumps(run_doc, ensure_ascii=False, indent=1))
 print(f"{len(crowd)} stations at {AT} | Bercy {bercy['ratio_to_normal']} {bercy['entries_hour']} | {len(proposals)} proposals")

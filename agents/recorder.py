@@ -43,13 +43,13 @@ class RunRecorder:
         self.trigger = trigger
         self.plan: list[PlanStep] = []
         self.steps: list[RunStep] = []
-        self.cost_eur = 0.0
+        self.cost_usd = 0.0
         self.trace_url = ""
         self._started = time.perf_counter()
         self._outputs: list[tuple[str, datetime, str]] = []
 
-    def add_cost(self, cost_eur: float) -> None:
-        self.cost_eur += cost_eur
+    def add_cost(self, cost_usd: float) -> None:
+        self.cost_usd += cost_usd
 
     def output(self, agent: str, payload) -> None:
         """Keep an agent or tool output for the `agent_outputs` table."""
@@ -86,7 +86,7 @@ class RunRecorder:
     def finish(self) -> RunSummary:
         summary = RunSummary(
             run_id=self.run_id, trigger=self.trigger, plan=self.plan, steps=self.steps,
-            cost_eur=round(self.cost_eur, 6), latency_ms=int((time.perf_counter() - self._started) * 1000),
+            cost_usd=round(self.cost_usd, 6), latency_ms=int((time.perf_counter() - self._started) * 1000),
             langfuse_trace_url=self.trace_url,
         )
         _RUNS[self.run_id] = summary
