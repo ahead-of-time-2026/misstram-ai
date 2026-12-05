@@ -79,6 +79,22 @@ def _stored_events(recorder: RunRecorder, record, day: date) -> list[dict]:
              "station_ids": [int(i) for i in r.station_ids if i]} for r in df.itertuples()]
 
 
+def _weather(recorder: RunRecorder, record, day: date) -> dict:
+    """Weather of the day from `weather_daily` (the Timestral covariate), else the live source."""
+    try:
+        df = recorder.run_sql(record, "SELECT rain_mm, temp_max FROM weather_daily FINAL WHERE day = {day:Date}",
+                              {"day": day})
+        if not df.empty:
+            return {"rain_mm": float(df.rain_mm.iloc[0]), "temp_max": float(df.temp_max.iloc[0])}
+    except Exception as error:
+        log.warning("weather_daily not readable: %s", str(error)[:200])
+    try:
+        return weather_source.weather(day)
+    except Exception as error:  # rate-limited or down: no weather driver rather than a failed run
+        log.warning("Weather unavailable: %s", str(error)[:200])
+        return {}
+
+
 def gather_context(recorder: RunRecorder, day: date) -> dict:
     """Raw context for the context agent: events (live source + stored rows), weather, calendar."""
     with recorder.step("context", "sources.context", {"day": day}) as record:
@@ -90,7 +106,7 @@ def gather_context(recorder: RunRecorder, day: date) -> dict:
         events = {(e["venue"], e["title"]): e for e in _stored_events(recorder, record, day) + live}
         for event in events.values():
             event["station_ids"] = [str(sid) for sid in event.get("station_ids", [])]
-        raw = {"events": list(events.values()), "weather": weather_source.weather(day),
+        raw = {"events": list(events.values()), "weather": _weather(recorder, record, day),
                "calendar": calendar_source.calendar(day)}
         record.args["events_found"] = len(raw["events"])
     recorder.output("tool.context", raw)
