@@ -3,12 +3,14 @@
 Each candidate keeps only its public-transport legs. Leg stops are mapped to our
 `stations` ids: Navitia `stop_area:IDFM:<id>` equals the IDFM `id_zdc` used as `station_id`.
 When a stop area is unknown we fall back to the nearest station within a few hundred
-metres, and flag the leg so the match rate stays honest. If the call fails we return
-hard-coded candidates for the demo pair (Porte de Saint-Cloud -> Chatelet / Hotel de Ville).
+metres, and flag the leg so the match rate stays honest. If the call fails we replay
+a real Navitia answer saved for the demo pair (Porte de Saint-Cloud -> Châtelet).
 """
+import json
 import math
 from datetime import datetime
 from functools import lru_cache
+from pathlib import Path
 
 import httpx
 
@@ -122,23 +124,15 @@ def match_rate(candidates: list[dict]) -> dict:
             "matched": (hows.count("exact") + hows.count("nearest")) / total}
 
 
-def _fallback(depart_at: datetime) -> list[dict]:
-    """Demo pair only: Porte de Saint-Cloud -> Chatelet / Hotel de Ville (scheduled, not live)."""
-    def leg(mode, line, a, a_id, b, b_id):
-        return {"mode": mode, "line": line, "from": a, "to": b, "from_station_id": a_id,
-                "to_station_id": b_id, "match": {"from": "exact", "to": "exact"}}
+FALLBACK_FIXTURE = Path(__file__).resolve().parent / "fixtures" / "navitia_demo_journeys.json"
 
-    return [
-        {"summary": "Metro 9 then Metro 1", "arrival_scheduled": "23:12", "source": "fallback",
-         "legs": [leg("metro", "9", "Porte de Saint-Cloud", "71084", "Franklin D. Roosevelt", "71318"),
-                  leg("metro", "1", "Franklin D. Roosevelt", "71318", "Chatelet", "71264")]},
-        {"summary": "Metro 9 then Metro 1 (Hotel de Ville)", "arrival_scheduled": "23:16", "source": "fallback",
-         "legs": [leg("metro", "9", "Porte de Saint-Cloud", "71084", "Franklin D. Roosevelt", "71318"),
-                  leg("metro", "1", "Franklin D. Roosevelt", "71318", "Hotel de Ville", "415852")]},
-        {"summary": "Metro 9 then Metro 4", "arrival_scheduled": "23:22", "source": "fallback",
-         "legs": [leg("metro", "9", "Porte de Saint-Cloud", "71084", "Strasbourg - Saint-Denis", "71272"),
-                  leg("metro", "4", "Strasbourg - Saint-Denis", "71272", "Chatelet", "71264")]},
-    ]
+
+def _fallback(depart_at: datetime) -> list[dict]:
+    """Demo pair only: a real Navitia answer for Porte de Saint-Cloud -> Châtelet at 22:50 (5 Dec 2026), replayed."""
+    candidates = parse_journeys(json.loads(FALLBACK_FIXTURE.read_text()))[:3]
+    for candidate in candidates:
+        candidate["source"] = "fallback"
+    return candidates
 
 
 def candidate_itineraries(origin, destination, depart_at: datetime) -> list[dict]:
