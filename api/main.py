@@ -112,8 +112,8 @@ def decide(proposal_id: str, body: DecisionRequest):
 
 class IncidentRequest(BaseModel):
     line: str = "9"
-    from_station: str = "Pont de Sèvres"
-    to_station: str = "Mairie de Montreuil"
+    from_station: str = "Michel-Ange - Molitor"
+    to_station: str = "Porte de Saint-Cloud"
 
 
 @app.post("/api/demo/incident", response_model=Disruption)

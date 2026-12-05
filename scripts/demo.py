@@ -12,11 +12,13 @@ os.environ["USE_STUBS"] = "false"
 
 import time  # noqa: E402
 from datetime import date, datetime, timedelta, timezone  # noqa: E402
+from zoneinfo import ZoneInfo  # noqa: E402
 
 from agents import get_run_summary, run_operator, run_traveler  # noqa: E402
 from api import store  # noqa: E402
 from common.clickhouse import get_client, query_df  # noqa: E402
 
+PARIS = ZoneInfo("Europe/Paris")
 VENUE = "Parc des Princes"
 DEMO_SOURCE = "demo-scenario"
 ORIGIN, DESTINATION = "Porte de Saint-Cloud", "Châtelet"
@@ -36,7 +38,8 @@ def ensure_match(day: date) -> dict:
         return found.iloc[0].to_dict()
     ref = query_df("SELECT title, start_ts, end_ts, size, source FROM events_history "
                    "WHERE venue = {v:String} AND size > 0 ORDER BY start_ts DESC LIMIT 1", {"v": VENUE}).iloc[0]
-    start = datetime.combine(day, ref.start_ts.time())
+    # events_history keeps Paris time; events_upcoming stores UTC (like sources/events.load_upcoming).
+    start = datetime.combine(day, ref.start_ts.time(), PARIS).astimezone(timezone.utc).replace(tzinfo=None)
     end = start + (ref.end_ts - ref.start_ts)
     ids = query_df("SELECT station_id FROM venue_stations WHERE venue = {v:String}", {"v": VENUE}).station_id.tolist()
     row = [f"demo-psg-{day}", VENUE, "PSG match (demo scenario)", start, end, int(ref["size"]),
@@ -44,6 +47,12 @@ def ensure_match(day: date) -> dict:
     get_client().insert("events_upcoming", [row], column_names=[
         "event_id", "venue", "title", "start_ts", "end_ts", "size", "station_ids", "source"])
     return dict(zip(["event_id", "venue", "title", "start_ts", "end_ts", "size", "station_ids", "source"], row))
+
+
+def paris_time(value) -> datetime:
+    """Stored UTC (naive) -> Paris time."""
+    value = value.to_pydatetime() if hasattr(value, "to_pydatetime") else value
+    return (value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value).astimezone(PARIS)
 
 
 def coords(name: str) -> dict:
@@ -73,8 +82,8 @@ def main() -> None:
     today = date.today()
     depart_at = datetime.combine(today, datetime.strptime("22:50", "%H:%M").time())
     match = ensure_match(today)
-    print(f"Event: {match['title']} at {VENUE}, {match['start_ts']:%H:%M}-{match['end_ts']:%H:%M} "
-          f"({match['source']})")
+    start, end = (paris_time(match["start_ts"]), paris_time(match["end_ts"]))
+    print(f"Event: {match['title']} at {VENUE}, {start:%H:%M}-{end:%H:%M} Paris time ({match['source']})")
     weather = query_df("SELECT rain_mm FROM weather_daily FINAL WHERE day = {d:Date}", {"d": today})
     rain = float(weather.rain_mm.iloc[0]) if not weather.empty else 0.0
     print(f"Weather forecast: {'rain ' + format(rain, 'g') + ' mm' if rain > 0 else 'no rain forecast'}")

@@ -60,6 +60,13 @@ GROUP BY venue, title, start_ts, end_ts, size, source
 """.strip()
 
 
+def _paris(value) -> str:
+    """`events_upcoming` stores UTC (see sources/events.load_upcoming); show Paris time like the live source."""
+    stamp = pd.Timestamp(value)
+    stamp = stamp.tz_localize("UTC") if stamp.tzinfo is None else stamp
+    return stamp.tz_convert("Europe/Paris").isoformat(timespec="minutes")
+
+
 def _stored_events(recorder: RunRecorder, record, day: date) -> list[dict]:
     """Events of the day already stored in `events_upcoming` (same rows the Timestral covariates use)."""
     try:
@@ -67,8 +74,8 @@ def _stored_events(recorder: RunRecorder, record, day: date) -> list[dict]:
     except Exception as error:
         log.warning("events_upcoming not readable: %s", str(error)[:200])
         return []
-    return [{"venue": r.venue, "title": r.title, "start_ts": r.start_ts.isoformat(timespec="minutes"),
-             "end_ts": r.end_ts.isoformat(timespec="minutes"), "size": int(r.size), "source": r.source,
+    return [{"venue": r.venue, "title": r.title, "start_ts": _paris(r.start_ts), "end_ts": _paris(r.end_ts),
+             "size": int(r.size), "source": r.source,
              "station_ids": [int(i) for i in r.station_ids if i]} for r in df.itertuples()]
 
 
