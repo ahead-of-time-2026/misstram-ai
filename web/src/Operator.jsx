@@ -194,7 +194,9 @@ function Desk({ lang, setLang }) {
     try {
       const h = await api("/api/health");
       if (!h?.ok || h.stubs !== false) return done({ status: "offline" });
-      const date = outages.provenance.date;
+      /* The live agents run on tonight's evening: the injected incident is stamped now, and the agents only see incidents active at the time they plan for. */
+      const now = new Date();
+      const date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
       await api("/api/demo/incident", { method: "POST", body: JSON.stringify({ line: o.mode === "METRO" ? o.short : o.line, from_station: o.segment?.from || "", to_station: o.segment?.to || "" }) });
       const out = await api("/api/operator/trigger", { method: "POST", body: JSON.stringify({ start: `${date}T17:00:00`, end: `${date}T23:59:00`, reason: `Line ${o.short} disrupted` }) });
       if (!Array.isArray(out) || !out.length) return done({ status: "offline" });
