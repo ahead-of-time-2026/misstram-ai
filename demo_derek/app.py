@@ -14,9 +14,10 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from demo_derek import roles
+from demo_derek import roles, scorecard
 from demo_derek.agent import run_agent
 from demo_derek.decisions import decide, outbox
+from demo_derek.realtime import live_check
 from demo_derek.signals import accident_signal, event_signal, weather_signal
 from forecast_derek.stations import STATION_NAMES, VENUE_STATIONS
 
@@ -57,6 +58,36 @@ def chart(run: dict, station_id: str) -> go.Figure:
     fig.update_layout(height=420, margin=dict(l=10, r=10, t=10, b=10), hovermode="x unified",
                       legend=dict(orientation="h", y=-0.18), yaxis_title="entries per day")
     return fig
+
+
+def live_chart(run: dict, live: dict, station_id: str, day: date) -> go.Figure:
+    """Cumulative entries so far against the forecast range, hour by hour (forecast × cumulative hourly share)."""
+    shares = live["profile"][live["profile"]["station_id"] == station_id].set_index("hour")["share"]
+    hours = list(range(24))
+    cumulative_share = shares.reindex(hours, fill_value=0.0).cumsum()
+    fig = go.Figure()
+    for frame, name, color in ((run["baseline"], "without the signal", "rgba(120,120,120,0.22)"),
+                               (run["scenario"], "with the signal", "rgba(230,81,0,0.25)")):
+        row = frame[(frame["station_id"] == station_id) & (frame["target_day"] == day)].iloc[0]
+        x = [h + 1 for h in hours]
+        band(fig, x, row["q10"] * cumulative_share, row["q90"] * cumulative_share, f"q10–q90 path, {name}", color)
+    measured = live["live"][live["live"]["station_id"] == station_id].set_index("hour")["entries"]
+    if not measured.empty:
+        cumulative = measured.reindex(range(int(measured.index.max()) + 1), fill_value=0).cumsum()
+        fig.add_trace(go.Scatter(x=[h + 1 for h in cumulative.index], y=cumulative, name="Live entries so far",
+                                 line=dict(color="black", width=3)))
+    fig.update_layout(height=360, margin=dict(l=10, r=10, t=10, b=10), xaxis_title="hour of the day (end)",
+                      yaxis_title="cumulative entries", legend=dict(orientation="h", y=-0.25), hovermode="x unified")
+    return fig
+
+
+def accuracy_table(accuracy: dict) -> pd.DataFrame:
+    rows = [("Model alone, every day of the window", accuracy["baseline"])]
+    if accuracy.get("signal_days_with"):
+        rows += [("Event days, forecast without the event", accuracy["signal_days_without"]),
+                 ("Event days, forecast with the event", accuracy["signal_days_with"])]
+    return pd.DataFrame([{"forecast": name, "station-days": block["n"], "WAPE %": block["wape_pct"],
+                          "inside q10–q90 %": block["coverage_pct"]} for name, block in rows])
 
 
 def record(run: dict, proposal: dict, decision: str, text: str, option: dict | None) -> None:
@@ -142,6 +173,7 @@ with st.sidebar:
         with st.spinner("Agent running: data → Timestral → impact → drafts…"):
             st.session_state["run"] = run_agent(signal, use_mistral=use_mistral, store=store)
             st.session_state["decisions"] = {}
+            st.session_state.pop("live", None)
     st.caption("IDFM daily entries run until 30 June 2026, so the demo replays past days: "
                "the chart shows what really happened next to the forecast.")
 
@@ -197,13 +229,21 @@ for column, (head, value, note) in zip(st.columns(4), flow):
         st.markdown(f"**{value}**")
         st.caption(note)
 
-tab_agent, tab_human, tab_action, tab_trace = st.tabs(
-    ["② What the agent did", "③ Human decision", "④ Actions (sandbox)", "🔎 Trace and storage"])
+tab_agent, tab_human, tab_action, tab_live, tab_score, tab_trace = st.tabs(
+    ["② What the agent did", "③ Human decision", "④ Actions (sandbox)", "⏱️ Live check (ClickHouse)",
+     "📊 Scorecard (Langfuse)", "🔎 Trace and storage"])
 
 with tab_agent:
     st.info(run["summary"])
     st.dataframe(pd.DataFrame(run["steps"]).astype({"seconds": "object"}).fillna(""), hide_index=True,
                  use_container_width=True)
+    accuracy = run.get("accuracy") or {}
+    if accuracy.get("days_scored"):
+        st.markdown("**Accuracy against what really happened** (WAPE = sum of absolute errors ÷ sum of actuals)")
+        st.dataframe(accuracy_table(accuracy), hide_index=True, use_container_width=True)
+        if accuracy["data_gaps"]:
+            st.warning("Left out of the score as closures or data gaps, for the operator to label: " + "; ".join(
+                f"{g['station']} on {g['day']} ({g['actual']} entries)" for g in accuracy["data_gaps"]))
     impact = run["impact"]
     worst = impact.sort_values("ratio_risk", ascending=False).iloc[0]["station_id"]
     station_ids = list(dict.fromkeys(impact["station_id"]))
@@ -237,6 +277,60 @@ with tab_action:
     else:
         st.warning("Storage is off for this run: decisions stay in this page.")
         st.json(decisions)
+
+with tab_live:
+    st.markdown(
+        "Validations land in ClickHouse `validations_live` as they happen. The materialized view "
+        "`live_station_hour_mv` sums them per station and hour at insert time, and **one SQL query** compares the "
+        "day so far with the Timestral range scaled by the IDFM hourly profile. *above q90* = the day runs hotter "
+        "than forecast: the agent re-plans or alerts the operator. Here the live feed is a **replay of the real "
+        "day** (IDFM open data has no live counts): its total, spread over the hourly profile, with the extra "
+        "volume of an event at 22:00 and 23:00, when the crowd leaves.")
+    if not run["stored"]:
+        st.warning("Run the agent with storage on: the live check reads the forecasts from ClickHouse.")
+    else:
+        live_day = st.selectbox("Day to replay", run["plan"]["signal_days"])
+        until = st.slider("Stream the real day up to this hour", 6, 24, 23)
+        if st.button("▶ Stream into ClickHouse and check", type="primary"):
+            st.session_state["live"] = live_check(run, date.fromisoformat(live_day), until)
+            st.session_state["live_day"] = live_day
+        live = st.session_state.get("live")
+        if live:
+            rows_metric, insert_metric, query_metric = st.columns(3)
+            rows_metric.metric("Rows streamed", live["rows"])
+            insert_metric.metric("Insert + materialized view (ms)", live["insert_ms"])
+            query_metric.metric("Live check query (ms)", live["query_ms"])
+            icons = {"above q90": "🔴 above q90", "below q10": "🔵 below q10", "inside q10-q90": "🟢 inside"}
+            nowcast = live["nowcast"].assign(status=live["nowcast"]["status"].map(icons),
+                                             forecast=live["nowcast"]["forecast"].str.split(":").str[0])
+            st.dataframe(nowcast.drop(columns=["station_id"]), hide_index=True, use_container_width=True)
+            live_ids = list(dict.fromkeys(live["nowcast"]["station_id"]))
+            if live_ids:
+                hot = live["nowcast"][live["nowcast"]["status"] == "above q90"]["station_id"].tolist()
+                chosen = st.selectbox("Station", live_ids, index=live_ids.index(hot[0]) if hot else 0,
+                                      format_func=STATION_NAMES.get, key="live-station")
+                st.plotly_chart(live_chart(run, live, chosen, date.fromisoformat(st.session_state["live_day"])),
+                                use_container_width=True)
+            with st.expander("The live check, in SQL"):
+                st.code(live["sql"], language="sql")
+
+with tab_score:
+    st.markdown(
+        "Every agent run is one Langfuse trace. The agent scores itself (`policy_check`, `drafts_grounded`), "
+        "the forecast is scored against what really happened (`replay_*`), and **the operator scores the agent**: "
+        "each approve, edit or reject is a `human_decision` score. ClickHouse keeps the details of every decision.")
+    if st.button("Refresh the scorecard"):
+        st.session_state["scorecard"] = (scorecard.langfuse_scores(), scorecard.human_decisions(),
+                                         scorecard.agent_runs())
+    if "scorecard" in st.session_state:
+        scores, decided, runs = st.session_state["scorecard"]
+        st.markdown("**Langfuse scores, last 7 days** (read back from the Langfuse API)")
+        st.dataframe(scores, hide_index=True, use_container_width=True)
+        left, right = st.columns(2)
+        left.markdown("**Operator decisions per action** (ClickHouse `operator_decisions`)")
+        left.dataframe(decided, hide_index=True, use_container_width=True)
+        right.markdown("**Agent runs** (ClickHouse `agent_outputs`)")
+        right.dataframe(runs, hide_index=True, use_container_width=True)
 
 with tab_trace:
     if run["trace_url"]:

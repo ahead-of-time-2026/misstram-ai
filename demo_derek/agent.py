@@ -124,8 +124,16 @@ def run_agent(signal: Signal, model: str = TIMESTRAL_MODEL, use_mistral: bool = 
                                   extra_known=scenario_known)
         step("Timestral", "Forecasts the scenario (with the signal)", signal.enters_as, started)
 
-    # 4. Impact on the signal day(s).
+    # 4. Impact on the signal day(s), and accuracy against what really happened when the day is in the data.
     impact = impact_table(baseline, scenario, signal, signal_days, history)
+    accuracy = replay_accuracy(baseline, scenario, signal, signal_days, history)
+    if accuracy["days_scored"]:
+        gaps = accuracy["data_gaps"]
+        step("Agent", "Checks the forecast against what really happened",
+             f"Baseline WAPE {accuracy['baseline']['wape_pct']}% on {accuracy['days_scored']} station-days"
+             + (f"; with the signal on the signal days: {accuracy['signal_days_with']['wape_pct']}% vs "
+                f"{accuracy['signal_days_without']['wape_pct']}% without" if accuracy.get("signal_days_with") else "")
+             + (f"; {len(gaps)} data gap(s) left out for the operator to label" if gaps else ""))
     worst = impact.sort_values("ratio_risk", ascending=False).iloc[0]
     step("Agent", "Rates the crowd against a normal day",
          f"Worst: {worst['station']} on {worst['day']}, {worst['risk_q']} = {worst['ratio_risk']:.1f}× normal "
@@ -134,12 +142,13 @@ def run_agent(signal: Signal, model: str = TIMESTRAL_MODEL, use_mistral: bool = 
     # 5. Draft actions.
     started = time.perf_counter()
     facts = draft_facts(signal, impact)
-    drafted_by, summary, note = "rules", "", ""
+    drafted_by, summary, note, accepted_share = "rules", "", "", 1.0
     proposals = rule_drafts(signal, impact)
     if use_mistral:
         try:
             answer = mistral_draft(facts)
             checked, rejected = check_drafts(answer.get("proposals", []), signal, impact, facts)
+            accepted_share = len(checked) / max(1, len(checked) + rejected)
             if checked:
                 proposals, drafted_by, summary = checked, f"Mistral Large 4 ({MISTRAL_MODEL})", answer.get("summary", "")
                 note = f"{rejected} draft(s) failed the checks and were dropped" if rejected else "all drafts passed the checks"
@@ -155,7 +164,7 @@ def run_agent(signal: Signal, model: str = TIMESTRAL_MODEL, use_mistral: bool = 
     run = {
         "run_id": run_id, "trace_id": trace_id, "signal": signal.as_dict(), "plan": plan, "steps": steps,
         "history": history, "baseline": baseline, "scenario": scenario, "impact": impact,
-        "proposals": proposals, "drafted_by": drafted_by,
+        "proposals": proposals, "drafted_by": drafted_by, "accuracy": accuracy,
         "summary": summary or default_summary(signal, impact), "stored": False, "store_error": None,
         "trace_url": langfuse.get_trace_url(trace_id=trace_id) if trace_id else None,
     }
@@ -174,6 +183,16 @@ def run_agent(signal: Signal, model: str = TIMESTRAL_MODEL, use_mistral: bool = 
     policy_ok = all(p["kind"] in roles.ACTIONS for p in proposals)
     langfuse.score_current_trace(name="policy_check", value=1.0 if policy_ok else 0.0,
                                  comment="every proposal uses a kind from the action catalogue")
+    if drafted_by != "rules":
+        langfuse.score_current_trace(name="drafts_grounded", value=accepted_share,
+                                     comment="share of Mistral drafts that passed the kind and number checks")
+    for name, block in (("baseline", "baseline"), ("with_signal", "signal_days_with"),
+                        ("without_signal", "signal_days_without")):
+        if accuracy.get(block):
+            langfuse.score_current_trace(name=f"replay_wape_{name}", value=accuracy[block]["wape_pct"],
+                                         comment=f"WAPE % vs what really happened, {accuracy[block]['n']} station-days")
+            langfuse.score_current_trace(name=f"replay_coverage_{name}", value=accuracy[block]["coverage_pct"],
+                                         comment="% of actuals inside the q10-q90 band")
     langfuse.update_current_span(
         input=signal.as_dict(),
         output={"run_id": run_id, "drafted_by": drafted_by, "proposals": [p["title"] for p in proposals],
@@ -223,6 +242,42 @@ def impact_table(baseline: pd.DataFrame, scenario: pd.DataFrame, signal: Signal,
                 "actual": None if pd.isna(actual) else round(float(actual)),
             })
     return pd.DataFrame(rows)
+
+
+DATA_GAP_SHARE = 0.05  # an actual under 5% of a normal day is a closure or a data gap, not a crowd level
+
+
+def score(rows: list[tuple[float, float, float, float]]) -> dict | None:
+    """WAPE and q10-q90 coverage of (actual, q50, q10, q90) rows."""
+    if not rows:
+        return None
+    values = np.asarray(rows, dtype=float)
+    actual, median, low, high = values.T
+    return {"n": len(values), "wape_pct": round(100 * float(np.abs(actual - median).sum() / actual.sum()), 1),
+            "coverage_pct": round(100 * float(((actual >= low) & (actual <= high)).mean()))}
+
+
+def replay_accuracy(baseline: pd.DataFrame, scenario: pd.DataFrame, signal: Signal, signal_days: list,
+                    history: pd.DataFrame) -> dict:
+    """Forecast vs what really happened over the forecast window (the days IDFM has published).
+
+    The baseline (the model alone) is scored on every day. The scenario is scored only for an event, the one signal
+    that really happened on the replayed day; a weather change or an accident is a what-if on a past day."""
+    signal_set = {str(d) for d in signal_days}
+    all_rows, with_rows, without_rows, gaps = [], [], [], []
+    for (_, base), (_, scen) in zip(baseline.iterrows(), scenario.iterrows()):
+        actual = history[base["station_id"]].get(pd.Timestamp(base["target_day"]), np.nan)
+        if pd.isna(actual):
+            continue
+        if actual < DATA_GAP_SHARE * base["normal_entries"]:
+            gaps.append({"station": base["station_name"], "day": str(base["target_day"]), "actual": int(actual)})
+            continue
+        all_rows.append((actual, base["q50"], base["q10"], base["q90"]))
+        if signal.kind == "event" and str(base["target_day"]) in signal_set:
+            without_rows.append((actual, base["q50"], base["q10"], base["q90"]))
+            with_rows.append((actual, scen["q50"], scen["q10"], scen["q90"]))
+    return {"days_scored": len(all_rows), "data_gaps": gaps, "baseline": score(all_rows),
+            "signal_days_with": score(with_rows), "signal_days_without": score(without_rows)}
 
 
 def size_options(kind: str, row: pd.Series) -> list[dict]:
@@ -373,7 +428,7 @@ def store_run(run: dict, signal: Signal) -> None:
     now = datetime.now(timezone.utc)
     outputs = {
         "signal": run["signal"], "plan": run["plan"], "steps": run["steps"],
-        "impact": run["impact"].to_dict("records"),
+        "impact": run["impact"].to_dict("records"), "accuracy": run["accuracy"],
         "proposals": [{k: v for k, v in p.items()} for p in run["proposals"]],
         "run_summary": {"run_id": run["run_id"], "trigger": signal.title, "drafted_by": run["drafted_by"],
                         "summary": run["summary"], "langfuse_trace_url": run["trace_url"]},

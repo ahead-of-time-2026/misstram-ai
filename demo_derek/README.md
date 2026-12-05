@@ -2,6 +2,9 @@
 
 Owner: Derek. Built during the event (5 Dec 2026), on top of `forecast_derek/`.
 
+**The jury's five questions (data and accuracy, agent and human, Langfuse, ClickHouse in real time, results) are
+answered with our numbers in [FIVE_QUESTIONS.md](FIVE_QUESTIONS.md).**
+
 Something happens (a big event, a weather change, an accident). **The agent** decides what to forecast and runs
 **Timestral**, compares the forecast with a normal day and drafts actions. **A human operator** approves, edits or
 rejects each action. Approved actions only reach **the sandbox**. Every step lands in ClickHouse, and every run is
@@ -148,6 +151,8 @@ rows. Over time, the `human_decision` scores give the agent's approval rate, whi
 | [`signals.py`](signals.py) | The three signals, past event days, Open-Meteo weather, nearby stations |
 | [`agent.py`](agent.py) | The agent run: plan → data → Timestral ×2 (or the accident rule) → impact → drafts → store |
 | [`decisions.py`](decisions.py) | Operator decisions → `operator_decisions`, `sandbox_messages`, Langfuse score |
+| [`realtime.py`](realtime.py) | Live check: replay a real day into ClickHouse, compare the day so far with the band ([`sql_derek/realtime.sql`](../sql_derek/realtime.sql)) |
+| [`scorecard.py`](scorecard.py) | Langfuse scores read back from the API, operator decisions per action from ClickHouse |
 | [`app.py`](app.py) | The Streamlit control room |
 
 `forecast_derek.run.forecast_frame` gained `extra_known` (extra numeric covariates, such as the weather or event
