@@ -7,14 +7,54 @@ answered with our numbers in [FIVE_QUESTIONS.md](FIVE_QUESTIONS.md).**
 
 Something happens (a big event, a weather change, an accident). **The agent** decides what to forecast and runs
 **Timestral**, compares the forecast with a normal day and drafts actions. **A human operator** approves, edits or
-rejects each action. Approved actions only reach **the sandbox**. Every step lands in ClickHouse, and every run is
-one Langfuse trace.
+rejects each action, and the screen shows **how each decision changes the crowd** at every station. Approved actions
+only reach **the sandbox**. Every step lands in ClickHouse, and every run is one Langfuse trace.
 
 ```bash
 # from the repository root
-../ahead-of-time-setup/.venv/bin/streamlit run demo_derek/app.py --server.port 8601 --server.fileWatcherType none
+../ahead-of-time-setup/.venv/bin/streamlit run demo_derek/app.py --server.port 8601 --server.fileWatcherType none \
+  --theme.base light --theme.primaryColor "#FA500F" --theme.backgroundColor "#FFFAF0" \
+  --theme.secondaryBackgroundColor "#FFF0D6" --theme.textColor "#1A1A1A" --theme.baseRadius none \
+  --theme.borderColor "#D9CCB4" --theme.linkColor "#E10500"
 ```
-(`--server.fileWatcherType none`: Streamlit's file watcher trips over torch.)
+(`--server.fileWatcherType none`: Streamlit's file watcher trips over torch. The theme flags give Streamlit's widgets
+the control room's palette: warm paper, black ink, a red → yellow heat scale, inspired by Mistral AI's colours; the
+five-colour stripe is our own motif, no third-party logo. Without them the page still works, with default widgets.)
+
+## Who decides what, on one screen
+
+The top of the screen is four columns, each with a badge used everywhere else (steps, proposals, journal):
+
+| Badge | Decides | For this run, the screen shows |
+|---|---|---|
+| **TIMESTRAL COMPUTES** | Nothing: it produces the numbers (q01 … q99) | Station-days forecast, without and with the signal |
+| **AGENT DECIDES** | Alone: stations, days, covariates, how the signal enters, the crowd level, which actions to propose and their sizes, to monitor | Stations, days, the worst station and level, the number of proposals |
+| **YOU DECIDE** | Every outward action: approve, edit or reject; the size (median or q90); the words; the assumptions | Actions decided out of those waiting |
+| **SANDBOX SENDS** | Nothing: logs what you approved | Messages logged in `sandbox_messages` |
+
+The *You decide → the crowd* tab puts the proposals next to their effect. Each card says **"If you approve"** with the
+crowd level before → after at each station it touches, for the size you picked. The chart on the right shows every
+station-day before (faded bar: the agent's forecast) and after your decisions (solid bar), against the watch, high and
+critical lines, and updates with each click. A **decision journal** lists, per proposal, what the agent proposed,
+what you decided and what the sandbox logged.
+
+## What your decisions change ([`effects.py`](effects.py))
+
+Timestral's forecast never changes. Decisions change where travelers go and what a station can absorb:
+
+| Decision | Effect on the crowd (operator assumptions, example values) |
+|---|---|
+| Broadcast approved | 15% of the extra crowd (above a normal day) at the advised stations follows the advice (a slider: your assumption). It moves to nearby stations that are not advised, pro rata of their normal day, or to another time when all of them are advised |
+| Extra trains approved | Each train absorbs 4,000 entries (the rule that sized the action) |
+| Extra staff approved | Each agent absorbs 1,500 entries |
+| Crowd control approved | The entrances absorb 20% of a normal day more |
+| Rejected, or monitor | Nothing changes |
+
+**Crowd level after = (risk entries − moved away + moved in) ÷ (normal day + capacity added)**, with the same
+thresholds as the agent. An option sized at the q90 brings the q90 back to a normal day's load; the median-sized
+option does not. A broadcast can push a station that was fine into *high*: in the Stade de France replay, advising
+Stade de France–Saint-Denis and La Plaine–Stade de France moves travelers to Saint-Denis–Porte de Paris, which goes
+from 1.37× (normal) to 2.08× (high). The operator sees it before clicking.
 
 ```mermaid
 flowchart LR
@@ -123,16 +163,24 @@ rows. Over time, the `human_decision` scores give the agent's approval rate, whi
 
 ## Demo script (3 minutes)
 
-1. **Who does what**: the four cards at the top, then open the matrix.
-2. **Big event**: Stade de France, 23 May, 2 days, Mistral on, then *Run the agent*. Show the steps (who did each one),
-   the chart (grey = without the event, orange = with it, crosses = what really happened) and the levels.
-3. **Human decision**: approve the extra trains sized at the q90, edit and approve the broadcast, reject one. Then the
-   *Actions (sandbox)* tab: the rows come back from ClickHouse.
-4. **Weather**: rain at Bercy. The agent finds the rain moves the median by under 5%, so it only monitors. Nothing
-   needs a human.
-5. **Accident**: Porte de Saint-Cloud closed. The volume moves to Exelmans, Porte d'Auteuil and Michel-Ange–Molitor,
-   and the agent drafts a broadcast for the operator.
-6. **Trace**: *Open this run in Langfuse* shows the spans and both scores.
+1. **Who decides what**: the four columns at the top: Timestral computes, the agent decides alone, you decide every
+   outward action, the sandbox only logs.
+2. **Big event**: Stade de France, 23 May, 2 days, Mistral on, then *Run the agent*. The columns fill in for this run.
+   *2 · Agent decides*: each step has its badge (agent, Timestral, Mistral Large 4, data); the chart (grey = without
+   the event, orange = with it, crosses = what really happened) and the levels: Stade de France–Saint-Denis is
+   critical.
+3. **You decide → the crowd**: if the agent proposed a broadcast (Mistral Large 4 picks the actions, so the list
+   varies), read its *If you approve*: it helps the advised stations but pushes Saint-Denis–Porte de Paris from normal
+   to high. Approve the 4 extra trains sized at the q90: Stade de
+   France–Saint-Denis on 24 May goes from 9.91× (critical) to 1.00× (normal) in the chart. Pick the q50 size on
+   another card and see it is not enough. Reject crowd control: nothing changes. The journal shows agent → you →
+   sandbox for each proposal.
+4. **Sandbox**: the rows come back from ClickHouse `sandbox_messages` and `operator_decisions`.
+5. **Weather**: rain at Bercy. The rain moves the median by under 5%, so the agent only monitors: nothing waits for
+   you, nothing changes.
+6. **Accident**: Porte de Saint-Cloud closed. The volume moves to Exelmans, Porte d'Auteuil and Michel-Ange–Molitor;
+   the agent drafts a broadcast, and you see where the crowd would go if you approve it.
+7. **Trace**: *Open this run in Langfuse* shows the spans and the scores, including your decisions.
 
 ## Limits
 
@@ -151,6 +199,8 @@ rows. Over time, the `human_decision` scores give the agent's approval rate, whi
 | [`signals.py`](signals.py) | The three signals, past event days, Open-Meteo weather, nearby stations |
 | [`agent.py`](agent.py) | The agent run: plan → data → Timestral ×2 (or the accident rule) → impact → drafts → store |
 | [`decisions.py`](decisions.py) | Operator decisions → `operator_decisions`, `sandbox_messages`, Langfuse score |
+| [`effects.py`](effects.py) | What the operator's decisions do to the crowd: people moved, capacity added, level after |
+| [`style.py`](style.py) | The look: palette, badges, level chips, chart layout |
 | [`realtime.py`](realtime.py) | Live check: replay a real day into ClickHouse, compare the day so far with the band ([`sql_derek/realtime.sql`](../sql_derek/realtime.sql)) |
 | [`scorecard.py`](scorecard.py) | Langfuse scores read back from the API, operator decisions per action from ClickHouse |
 | [`app.py`](app.py) | The Streamlit control room |
