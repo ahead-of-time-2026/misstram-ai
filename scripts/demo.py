@@ -115,6 +115,7 @@ def main() -> None:
                               "end": (depart_at + timedelta(hours=1)).isoformat(),
                               "reason": "Line 9 disrupted after the match"})
     for p in proposals:
+        store.save_agent_output(p.run_id, "operator_proposal", p.model_dump())  # listed by the operator view
         options = "; ".join(f"{o.cover}: {o.action} ({o.expected_entries} entries/h)" for o in p.options)
         print(f"  [{p.kind}] {p.title} - {p.forecast.station} {p.forecast.ratio_q50}x (median) "
               f"to {p.forecast.ratio_q90}x (q90) - {options}")

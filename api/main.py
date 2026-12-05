@@ -48,11 +48,15 @@ def _remember(proposals: list[Proposal]) -> None:
 
 
 def _restore_proposals() -> None:
-    """Fill the in-memory list from ClickHouse, or from the mocks in stub mode."""
-    if not PROPOSALS:
-        for payload in _safe(store.load_agent_outputs, "operator_proposal", default=[]):
+    """Add proposals stored in ClickHouse (also by other processes, e.g. `make demo`), or the mocks in stub mode."""
+    for payload in _safe(store.load_agent_outputs, "operator_proposal", default=[]):
+        if payload.get("proposal_id") in PROPOSALS:
+            continue
+        try:
             proposal = Proposal.model_validate(payload)
-            PROPOSALS.setdefault(proposal.proposal_id, proposal)
+        except ValueError:  # written before a contract change
+            continue
+        PROPOSALS[proposal.proposal_id] = proposal
     if not PROPOSALS and config.USE_STUBS:
         for proposal in agents_bridge.mock_proposals():
             PROPOSALS[proposal.proposal_id] = proposal
