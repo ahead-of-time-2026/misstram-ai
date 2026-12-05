@@ -8,7 +8,7 @@ out until a human approves it.
 Built at the "Ahead of Time" hackathon (Mistral AI x ClickHouse, Paris, 5 December 2026) by Guillaume, Greg, Lenny,
 Derek and Noah.
 
-Demo video: _to be added at submission_ · Langfuse project: _to be added at submission_
+Demo video: _to be added at submission_ · Langfuse project: [cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb](https://cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb)
 
 ## How it works
 
@@ -136,14 +136,14 @@ cp .env.example .env     # then fill in the keys; never commit this file
 
 `.env` keys: `MISTRAL_API_KEY`, `CLICKHOUSE_HOST`, `CLICKHOUSE_PORT`, `CLICKHOUSE_USER`, `CLICKHOUSE_PASSWORD`,
 `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST`, `PRIM_API_KEY`, plus model names and `USE_STUBS`.
-ClickHouse Cloud is reached over HTTPS on port 443, not 8123. With `USE_STUBS=true` the crowd numbers and live sources
-are replaced by fixtures; set it to `false` for real Timestral forecasts and live PRIM data.
+ClickHouse Cloud is reached over HTTPS on port 443, not 8123. `USE_STUBS=false` (the default) runs on real Timestral
+forecasts and live PRIM data; `USE_STUBS=true` replaces them with fixtures, for front-end work without keys only.
 
 ```bash
 make ingest        # load IDFM ridership, profiles and stations into ClickHouse
 make covariates    # build weather, holiday, strike and event covariates
 make forecast      # run Timestral forecasts
-make backtest START=2026-04-01 END=2026-06-30
+make backtest START=2026-04-01 END=2026-06-30   # Timestral-209M by default
 make api           # FastAPI on http://localhost:8000
 make demo          # scripted demo scenario
 make evals         # scenario evaluations, scored in Langfuse
@@ -161,7 +161,7 @@ Judges' holdout:
 
 ```bash
 # any window of the stored ridership data
-uv run python -m backtest.run --start 2026-04-01 --end 2026-06-30
+uv run python -m backtest.run --start 2026-04-01 --end 2026-06-30 --model 209M
 
 # any daily series, from a CSV or a ClickHouse table
 uv run python -m backtest.forecast_any --csv holdout.csv --id-col store --time-col date --value-col sales --horizon 14
