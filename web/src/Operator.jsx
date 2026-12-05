@@ -44,10 +44,14 @@ function Desk({ lang, setLang }) {
     setDecided({}); setPicked({}); setEditing(null);
     if (!data) return;
     const at = `${data.summary.forecast_dates[sc.day ?? 0]}T22:45`;
-    Promise.allSettled([api("/api/operator/proposals"), api(`/api/stations/crowd?at=${at}`)]).then(([p, c]) => {
-      const proposals = p.status === "fulfilled" && Array.isArray(p.value) && p.value.length ? p.value : null;
-      const byId = c.status === "fulfilled" && Array.isArray(c.value) ? new Map(c.value.map((x) => [String(x.station_id), x])) : null;
-      setLive((l) => ({ ...l, proposals, crowd: byId }));
+    /* In stub mode the API answers the team's PSG sample whatever the scene: it is then shown only on the
+       Parc des Princes scene, labelled as a sample, and never mixed into the real forecasts of the map. */
+    Promise.allSettled([api("/api/health"), api("/api/operator/proposals"), api(`/api/stations/crowd?at=${at}`)]).then(([h, p, c]) => {
+      const stubs = h.status !== "fulfilled" || h.value?.stubs !== false;
+      const fits = !stubs || sc.venue === "pdp";
+      const proposals = fits && p.status === "fulfilled" && Array.isArray(p.value) && p.value.length ? p.value : null;
+      const byId = !stubs && c.status === "fulfilled" && Array.isArray(c.value) ? new Map(c.value.map((x) => [String(x.station_id), x])) : null;
+      setLive({ proposals, crowd: byId, run: null, stubs: h.status === "fulfilled" && stubs });
       const id = proposals?.[0]?.run_id;
       if (id) api(`/api/runs/${id}`).then((run) => setLive((l) => ({ ...l, run }))).catch(() => {});
     });
@@ -147,6 +151,19 @@ function Desk({ lang, setLang }) {
   const closeIntro = (go) => { sessionStorage.setItem("misstram-intro", "1"); setIntro(false); if (go) play(0); };
   const unread = inbox.filter((x) => !x.read).length;
   const toggle = (patch, msg) => { setFocus(null); set(patch); say(msg); };
+  /* The team's agents, for real: inject the incident, then run the operator agent on the evening of the day shown.
+     Their proposals replace this screen's drafts unless the API is in stub mode (then the sample stays on its scene). */
+  const runAgents = async (reason, date, line) => {
+    try {
+      if (line) await api("/api/demo/incident", { method: "POST", body: JSON.stringify({ line: line === "A" ? "RER A" : line }) });
+      const out = await api("/api/operator/trigger", { method: "POST", body: JSON.stringify({ start: `${date}T20:00:00`, end: `${date}T23:59:00`, reason }) });
+      if (Array.isArray(out) && out.length && !live.stubs) {
+        setLive((l) => ({ ...l, proposals: out }));
+        notify(t(`Les agents ont rendu ${out.length} proposition${out.length > 1 ? "s" : ""}`, `The agents returned ${out.length} proposal${out.length > 1 ? "s" : ""}`), "nouveau");
+        if (out[0].run_id) api(`/api/runs/${out[0].run_id}`).then((run) => setLive((l) => ({ ...l, run }))).catch(() => {});
+      }
+    } catch { /* agents' API unreachable: this screen's drafts stay, labelled as such */ }
+  };
   const kind = { broadcast: t("Annonce aux voyageurs", "Traveler announcement"), extra_trains: t("Rames en renfort", "Extra trains"), staff: t("Agents en gare", "Station staff") };
   const agent = { context: t("Contexte", "Context"), forecast: t("Prévision", "Forecast"), disruption: t("Perturbation", "Disruption"), critic: t("Critique", "Critic"), drafter: t("Rédacteur", "Drafter"), orchestrator: t("Orchestrateur", "Orchestrator"), itinerary: t("Itinéraires", "Itineraries") };
 
@@ -189,7 +206,7 @@ function Desk({ lang, setLang }) {
         <span className="sep" />
         <span className="titre-facteurs petit">{t("Panne", "Disruption")}</span>
         {OUTAGES.map((id) => (
-          <Chip key={id} on={sc.outage === id} alert onClick={() => toggle({ outage: sc.outage === id ? null : id }, sc.outage === id ? t("Trafic rétabli", "Service restored") : t(`${lineName(id, t)} interrompue : sa charge passe sur les lignes voisines`, `${lineName(id, t)} down: its load moves to nearby lines`))}>{id === "A" ? "RER A" : id}</Chip>
+          <Chip key={id} on={sc.outage === id} alert onClick={() => { if (sc.outage !== id) runAgents(`Line ${id} disrupted`, crowd.date, id); toggle({ outage: sc.outage === id ? null : id }, sc.outage === id ? t("Trafic rétabli", "Service restored") : t(`${lineName(id, t)} interrompue : sa charge passe sur les lignes voisines`, `${lineName(id, t)} down: its load moves to nearby lines`)); }}>{id === "A" ? "RER A" : id}</Chip>
         ))}
       </div>
 
@@ -250,7 +267,7 @@ function Desk({ lang, setLang }) {
                   const by = new Date(new Date(k.date + "T12:00:00").getTime() - (act ? 7 : 1) * 864e5), now = by <= new Date(summary.forecast_dates[0] + "T00:00:00");
                   return (
                     <li key={k.s.id} className={focus === k.s.id ? "on" : ""}>
-                      <button type="button" onClick={() => { setFocus(k.s.id); set({ day: k.day, venue: null, outage: null }); say(t(`Préparation de ${pretty(k.s.name)}, ${dayName(k.date)}`, `Preparing ${pretty(k.s.name)}, ${dayName(k.date)}`)); }}>
+                      <button type="button" onClick={() => { setFocus(k.s.id); set({ day: k.day, venue: null, outage: null }); runAgents(`Forecast peak at ${k.s.name}`, k.date); say(t(`Préparation de ${pretty(k.s.name)}, ${dayName(k.date)}`, `Preparing ${pretty(k.s.name)}, ${dayName(k.date)}`)); }}>
                         <span className="h-date"><b>{new Date(k.date + "T12:00:00").getDate()}</b><small>{dayName(k.date, { weekday: "short" }).replace(".", "")}</small></span>
                         <span className="h-quoi"><b>{pretty(k.s.name)}</b> <em>{pct(k.r - 1)}</em> <span className="h-n">{t(`+${n(k.extra)} voyageurs`, `+${n(k.extra)} travelers`)}</span>
                           <small>{act ? t("Rames en renfort et annonce", "Extra trains and announcement") : t("Annonce aux voyageurs", "Traveler announcement")} · {now ? t("à décider maintenant", "decide now") : `${t("à décider avant le", "decide by")} ${by.toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "short" })}`}</small></span>
@@ -293,7 +310,7 @@ function Desk({ lang, setLang }) {
                   );
                 })}
               </ul>
-              <p className="source">{live.proposals ? t("Propositions des agents, en direct.", "Proposals from the agents, live.") : t("Propositions préparées sur cet écran à partir des prévisions, en attendant l'API des agents.", "Proposals drafted on this screen from the forecasts, until the agents' API answers.")}</p>
+              <p className="source">{live.proposals ? (live.stubs ? t("Exemple de l'équipe, servi par l'API en mode maquette.", "Team sample, served by the API in stub mode.") : t("Propositions des agents, en direct.", "Proposals from the agents, live.")) : t("Propositions préparées sur cet écran à partir des prévisions, en attendant l'API des agents.", "Proposals drafted on this screen from the forecasts, until the agents' API answers.")}</p>
             </section>
 
             <section className="preuve-test" aria-label={t("Test sur des jours cachés", "Backtest on hidden days")}>

@@ -56,6 +56,8 @@ function Phone({ lang, setLang }) {
   const [tab, setTab] = useState("trajet");
   const [msgs, setMsgs] = useState([]); // {who, fr, en, best?}
   const [askedPref, setAskedPref] = useState(false);
+  const [stubs, setStubs] = useState(true);
+  useEffect(() => { api("/api/health").then((h) => setStubs(h?.stubs !== false)).catch(() => setStubs(true)); }, []);
   const [favs, setFavsState] = useState(readFavs);
   const [assign, setAssign] = useState(null); // "maison" | "travail" while the traveler picks that place
   const setFavs = (f) => { setFavsState(f); localStorage.setItem(FAVS, JSON.stringify(f)); };
@@ -71,12 +73,16 @@ function Phone({ lang, setLang }) {
     if (!a || !b || !date) return;
     const body = { from: { lat: a.lat, lon: a.lon }, to: { lat: b.lat, lon: b.lon }, depart_at: `${date}T${when.hhmm}:00` };
     if (when.mode === "arriver") body.arrive_by = `${date}T${when.hhmm}:00`;
-    api("/api/route", { method: "POST", body: JSON.stringify(body) }).then(setApiRoute).catch(() => setApiRoute(null));
+    /* Kept only if it answers this trip: in stub mode the API returns the team's sample whatever is asked. */
+    api("/api/route", { method: "POST", body: JSON.stringify(body) }).then((r) => {
+      const legs = r?.itineraries?.[0]?.legs || [];
+      setApiRoute(legs.length && norm(legs[0].from) === norm(trip.from) && norm(legs.at(-1).to) === norm(trip.to) ? r : null);
+    }).catch(() => setApiRoute(null));
   }, [trip.from, trip.to, !!data, date, when.mode, when.hhmm]);
 
   const mockLegs = routeMock.itineraries?.[0]?.legs || [];
   const mockFits = !!mockLegs.length && norm(mockLegs[0].from) === norm(trip.from) && norm(mockLegs.at(-1).to) === norm(trip.to);
-  const source = apiRoute ? "live" : mockFits ? "exemple" : "estime";
+  const source = apiRoute ? (stubs ? "exemple" : "live") : mockFits ? "exemple" : "estime";
 
   const options = useMemo(() => {
     if (!crowd || !a || !b) return [];

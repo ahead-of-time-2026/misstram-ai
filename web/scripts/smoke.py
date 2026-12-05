@@ -5,12 +5,14 @@
 Default base_url: http://localhost:5181 (the dev server). Writes screenshots to web/scripts/shots/.
 """
 
+import os
 import sys
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:5181"
+API = os.environ.get("MISSTRAM_API")  # e.g. http://localhost:8010: /api calls go to the team's API
 SHOTS = Path(__file__).parent / "shots"
 SHOTS.mkdir(exist_ok=True)
 results, errors = [], []
@@ -34,6 +36,8 @@ with sync_playwright() as pw:
 
     # --- the traveler, on a phone -------------------------------------------------------------------------------
     ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+    if API:
+        ctx.route("**/api/**", lambda route: route.continue_(url=route.request.url.replace(BASE, API)))
     page = ctx.new_page()
     watch(page, "voyageur")
     page.goto(BASE + "/")
@@ -98,6 +102,8 @@ with sync_playwright() as pw:
 
     # --- the operator, on a desk --------------------------------------------------------------------------------
     ctx = browser.new_context(viewport={"width": 1280, "height": 800}, device_scale_factor=2)
+    if API:
+        ctx.route("**/api/**", lambda route: route.continue_(url=route.request.url.replace(BASE, API)))
     page = ctx.new_page()
     watch(page, "opérateur")
     page.goto(BASE + "/operator")
