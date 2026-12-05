@@ -47,6 +47,8 @@ def save_sandbox_message(run_id: str, proposal_id: str, kind: str, payload: dict
 
 
 def save_disruption(line: str, from_station: str, to_station: str, ts: datetime) -> None:
+    """Store an injected incident. `ts` is sent timezone-aware (UTC) so ClickHouse never reads it as local time."""
+    ts = ts.replace(tzinfo=timezone.utc) if ts.tzinfo is None else ts.astimezone(timezone.utc)
     _insert(
         "disruptions",
         ["ts", "line", "from_station", "to_station", "source"],
@@ -81,3 +83,28 @@ def load_decisions() -> dict[str, str]:
         "FROM operator_decisions GROUP BY proposal_id"
     ).result_rows
     return {row[0]: row[1] for row in rows}
+
+
+def load_crowd(at: datetime) -> list[dict]:
+    """Hourly crowd per station at `at` (Paris time) from the run of that day covering the most stations."""
+    from forecast.hourly import hourly_crowd
+
+    rows = get_client().query(
+        "SELECT run_id FROM forecasts WHERE target_day = {d:Date} AND source = 'timestral' "
+        "AND isNotNull(target_hour) GROUP BY run_id ORDER BY uniqExact(station_id) DESC, max(created_at) DESC "
+        "LIMIT 1", parameters={"d": at.date()}).result_rows
+    if not rows:
+        return []
+    return hourly_crowd(rows[0][0], at.date(), at.hour)
+
+
+def load_backtest() -> dict:
+    """Headline of the latest backtest run (all station-days): Timestral with every covariate vs seasonal naive."""
+    rows = get_client().query(
+        "SELECT variant, n, mae, wape, cov80, model_size, start_day, end_day FROM backtest_metrics "
+        "WHERE run_id = (SELECT argMax(run_id, created_at) FROM backtest_metrics WHERE model_size = '209M') "
+        "AND subset = 'all' AND variant IN ('timestral_full', 'seasonal_naive')").named_results()
+    by = {r["variant"]: r for r in rows}
+    full, naive = by["timestral_full"], by["seasonal_naive"]
+    return {"model": f"Timestral-{full['model_size']}", "start": str(full["start_day"]), "end": str(full["end_day"]),
+            "n": full["n"], "wape": full["wape"], "naive_wape": naive["wape"], "coverage_q10_q90": full["cov80"]}

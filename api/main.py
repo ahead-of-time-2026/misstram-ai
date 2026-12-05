@@ -1,6 +1,7 @@
 """FastAPI app: traveler, operator and supervision endpoints. See docs/contracts.md."""
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -12,6 +13,8 @@ from common.models import (
     Decision, DecisionRequest, Disruption, Proposal, RouteRequest, RouteResponse,
     RunSummary, StationCrowd,
 )
+
+PARIS = ZoneInfo("Europe/Paris")
 
 # Proposals seen by this process (from the operator agent or the stubs).
 PROPOSALS: dict[str, Proposal] = {}
@@ -45,11 +48,15 @@ def _remember(proposals: list[Proposal]) -> None:
 
 
 def _restore_proposals() -> None:
-    """Fill the in-memory list from ClickHouse, or from the mocks in stub mode."""
-    if not PROPOSALS:
-        for payload in _safe(store.load_agent_outputs, "operator_proposal", default=[]):
+    """Add proposals stored in ClickHouse (also by other processes, e.g. `make demo`), or the mocks in stub mode."""
+    for payload in _safe(store.load_agent_outputs, "operator_proposal", default=[]):
+        if payload.get("proposal_id") in PROPOSALS:
+            continue
+        try:
             proposal = Proposal.model_validate(payload)
-            PROPOSALS.setdefault(proposal.proposal_id, proposal)
+        except ValueError:  # written before a contract change
+            continue
+        PROPOSALS[proposal.proposal_id] = proposal
     if not PROPOSALS and config.USE_STUBS:
         for proposal in agents_bridge.mock_proposals():
             PROPOSALS[proposal.proposal_id] = proposal
@@ -62,8 +69,13 @@ def health() -> dict:
 
 @app.get("/api/stations/crowd", response_model=list[StationCrowd])
 def stations_crowd(at: datetime | None = None):
-    """Crowd forecast per station (mock data until the forecast module serves it)."""
-    return agents_bridge.mock_crowd()
+    """Crowd forecast per station for one hour: Timestral hourly quantiles of the widest run of that day."""
+    if config.USE_STUBS:
+        return agents_bridge.mock_crowd()
+    at = at or datetime.now(PARIS)
+    if at.tzinfo is not None:
+        at = at.astimezone(PARIS).replace(tzinfo=None)
+    return _safe(store.load_crowd, at, default=[])
 
 
 @app.post("/api/route", response_model=RouteResponse)
@@ -104,8 +116,8 @@ def decide(proposal_id: str, body: DecisionRequest):
 
 class IncidentRequest(BaseModel):
     line: str = "9"
-    from_station: str = "Pont de Sèvres"
-    to_station: str = "Mairie de Montreuil"
+    from_station: str = "Michel-Ange - Molitor"
+    to_station: str = "Porte de Saint-Cloud"
 
 
 @app.post("/api/demo/incident", response_model=Disruption)
@@ -133,11 +145,20 @@ def operator_trigger(body: TriggerRequest):
     return proposals
 
 
+@app.get("/api/backtest")
+def backtest():
+    """Latest stored backtest (the README numbers), read from ClickHouse."""
+    return _safe(store.load_backtest, default={})
+
+
 @app.get("/api/runs/{run_id}", response_model=RunSummary)
 def get_run(run_id: str):
     stored = _safe(store.load_agent_outputs, "run_summary", run_id, default=[])
     if stored:
-        return RunSummary.model_validate(stored[0])
+        payload = stored[0]
+        if "cost_eur" in payload:  # runs stored before the USD rename (prices were already USD)
+            payload["cost_usd"] = payload.pop("cost_eur")
+        return RunSummary.model_validate(payload)
     if config.USE_STUBS:
         return agents_bridge.mock_run().model_copy(update={"run_id": run_id})
     raise HTTPException(404, "Unknown run")

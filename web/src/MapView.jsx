@@ -32,7 +32,9 @@ export function heat(ratio) {
   return "var(--encre)";
 }
 
-export default function MapView({ stations, lines, venues, rows, selected, onSelect, focus, venue, near, outage }) {
+/* `overlay` (the jury's outage scenario, optional): { cut: "METRO 9", closed: Set of ids, receivers: Map id -> { ratio, red50, red90 } }.
+   While it is on, only its stations carry a state: the closed ones as hollow squares, the receiving ones by their ratio. */
+export default function MapView({ stations, lines, venues, rows, selected, onSelect, focus, venue, near, outage, overlay }) {
   const { t } = useT();
   const [view, setView] = useState(START);
   const [tip, setTip] = useState(null); // what the pointer is on, and where
@@ -44,11 +46,17 @@ export default function MapView({ stations, lines, venues, rows, selected, onSel
   })), [lines]);
 
   const items = useMemo(() => stations.flatMap((st) => {
-    const r = rows.get(st.id);
-    if (!r || !Number.isFinite(r.ratio)) return [];
+    const r0 = rows.get(st.id);
+    if (!r0 || !Number.isFinite(r0.ratio)) return [];
     const [x, y] = px(st.lon, st.lat);
-    return [{ st, r, x, y, n: r.down ? "coupee" : niveau(r.ratio) }];
-  }), [stations, rows]);
+    if (overlay) {
+      const rec = overlay.receivers.get(st.id);
+      if (overlay.closed.has(st.id)) return [{ st, r: { ...r0, down: true, closed: true }, x, y, n: "coupee" }];
+      if (rec) { const r = { ...r0, ratio: rec.ratio, jury: rec }; return [{ st, r, x, y, n: niveau(rec.ratio) }]; }
+      return [{ st, r: r0, x, y, n: "habituel" }];
+    }
+    return [{ st, r: r0, x, y, n: r0.down ? "coupee" : niveau(r0.ratio) }];
+  }), [stations, rows, overlay]);
 
   // La gare qui porte l'anneau et l'étiquette : la gare sélectionnée, sinon la plus chargée.
   const phare = useMemo(() => {
@@ -63,12 +71,13 @@ export default function MapView({ stations, lines, venues, rows, selected, onSel
   // Lignes touchées par le scénario : celles des gares chargées, et la ligne en panne.
   const concernees = useMemo(() => {
     const set = new Set(outage ? [outage] : []);
+    if (overlay) set.add(overlay.cut.split(" ").pop());
     for (const it of items) {
       if (it.n === "charge" || it.n === "deborde") for (const l of it.st.lines) if (l.short) set.add(l.short);
     }
     return set;
-  }, [items, outage]);
-  const scenario = Boolean(venue || outage);
+  }, [items, outage, overlay]);
+  const scenario = Boolean(venue || outage || overlay);
   const estLigneConcernee = (line) => [...concernees].some((s) => line === s || line?.endsWith(" " + s));
 
   const zoom = (factor, cx, cy) => setView((v) => {
@@ -82,7 +91,7 @@ export default function MapView({ stations, lines, venues, rows, selected, onSel
   const unit = view.w / 880;
   const [vx, vy] = venue ? px(venue.lon, venue.lat) : [0, 0];
   const radius = venue ? (near / 1000) * (SCALE / 111) : 0;
-  const isDown = (name) => outage && new RegExp(`(^| )${outage}$`).test(name || "");
+  const isDown = (name) => (overlay ? name === overlay.cut : outage && new RegExp(`(^| )${outage}$`).test(name || ""));
 
   // Demi-côté d'un carré : fonction du ratio pour les gares chargées, point fixe sinon.
   const demi = (it) => (it.n === "charge" || it.n === "deborde") ? (3.4 + 2.2 * Math.min(it.r.ratio - 1, 1)) * unit : 1.6 * unit;
@@ -223,8 +232,14 @@ function Tip({ tip }) {
       <p className="info-badges">{s.lines.filter((l) => l.short).slice(0, 6).map((l) => <Badge key={l.name} line={l} />)}</p>
       <p className="info-titre">{pretty(s.name)}</p>
       <p className="info-sous">{s.district || s.town}</p>
-      <p className="info-chiffre"><b>{n(r.q50)}</b> {t("entrées prévues", "forecast entries")} <span className="estime">{t("estimé", "estimate")}</span></p>
-      <p className="info-sous" style={{ color: texte }}><Marque ratio={r.ratio} /> {pct(r.ratio - 1)} {t("par rapport à l'habitude", "vs a usual day")}{r.near && r.boost > 1 ? t(" · effet de l'événement inclus", " · event effect included") : ""}{r.down ? t(" · ligne en panne", " · line down") : ""}</p>
+      {r.closed && <p className="info-chiffre"><b>{t("Gare fermée", "Station closed")}</b> {t("par la panne simulée", "by the simulated outage")}</p>}
+      {r.closed ? null : r.jury ? (
+        <p className="info-chiffre"><b>+{n(r.jury.red50)}</b> {t("voyageurs redirigés, 17 h – minuit", "redirected travelers, 17:00 – midnight")} <span className="estime">{t("estimé", "estimate")}</span></p>
+      ) : (
+        <p className="info-chiffre"><b>{n(r.q50)}</b> {t("entrées prévues", "forecast entries")} <span className="estime">{t("estimé", "estimate")}</span></p>
+      )}
+      {r.closed ? null : r.jury ? <p className="info-sous" style={{ color: texte }}><Marque ratio={r.ratio} /> {pct(r.ratio - 1)} {t("par rapport à la soirée sans panne", "vs the evening without the outage")}</p> :
+      <p className="info-sous" style={{ color: texte }}><Marque ratio={r.ratio} /> {pct(r.ratio - 1)} {t("par rapport à l'habitude", "vs a usual day")}{r.near && r.boost > 1 ? t(" · effet de l'événement inclus", " · event effect included") : ""}{r.down ? t(" · ligne en panne", " · line down") : ""}</p>}
     </div>
   );
 }

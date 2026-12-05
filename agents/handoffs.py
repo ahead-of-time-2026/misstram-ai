@@ -57,6 +57,8 @@ class StationForecast(BaseModel):
     entries_hour_q10: float
     entries_hour_q50: float
     entries_hour_q90: float
+    normal_hour: float = 0.0
+    lines: list[str] = []
     source: Literal["timestral", "disruption", "stub"] = "timestral"
 
 

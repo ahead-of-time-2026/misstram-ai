@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import MapView from "./MapView.jsx";
 import MissTram from "./MissTram.jsx";
+import OutageModal, { lineLabel, localize, mapOverlay, useOutages } from "./Outage.jsx";
 import Tram from "./Tram.jsx";
 import { Badge, Chart, Range } from "./parts.jsx";
 import { api, dayName, n, pct, pretty, trusted, usual, useCrowd, useData, useScenario } from "./data.js";
@@ -32,7 +33,12 @@ function Desk({ lang, setLang }) {
   const [bell, setBell] = useState(false);
   const [fresh, setFresh] = useState(() => new Set());
   const [demo, setDemo] = useState(-1);
-  const [intro, setIntro] = useState(() => !sessionStorage.getItem("misstram-intro"));
+  /* The jury's outage trigger: /operator?jury=1 opens it at once (and skips the welcome card). */
+  const juryLink = useMemo(() => new URLSearchParams(location.search).get("jury") === "1", []);
+  const [jury, setJury] = useState({ open: juryLink, id: null, status: null, agents: null, queued: false });
+  const outages = useOutages(jury.open || !!jury.id);
+  const outage = outages?.scenarios?.find((x) => x.id === jury.id) || null;
+  const [intro, setIntro] = useState(() => !juryLink && !sessionStorage.getItem("misstram-intro"));
   const seen = useRef(null);
   const [focus, setFocus] = useState(null); // a station the operator prepares ahead of its peak
   const notify = (text, tone = "") => setInbox((x) => [{ id: Date.now() + Math.random(), text, tone, at: new Date(), read: false }, ...x].slice(0, 20));
@@ -58,6 +64,9 @@ function Desk({ lang, setLang }) {
       if (id) api(`/api/runs/${id}`).then((run) => Array.isArray(run?.plan) && setLive((l) => ({ ...l, run }))).catch(() => {});
     });
   }, [sc, !!data]);
+  /* The backtest shown is the one stored in ClickHouse (the README numbers), never a figure computed on this screen. */
+  const [bt, setBt] = useState(null);
+  useEffect(() => { api("/api/backtest").then((b) => b?.wape != null && setBt(b)).catch(() => {}); }, []);
   const say = (text, tone = "") => { const id = Date.now(); setToast({ text, tone, id }); setTimeout(() => setToast((x) => (x?.id === id ? null : x)), 3400); };
 
   /* The agents' numbers when their API answers (ratio_to_normal, from Timestral); this screen's own otherwise. */
@@ -79,7 +88,13 @@ function Desk({ lang, setLang }) {
     const big = ranked.filter((r) => r.s.normal >= 15000); // the sentence speaks of a station people know
     return crowd.venue ? ranked.filter((r) => r.near).sort((a, b) => b.q90 - b.u - (a.q90 - a.u))[0] : (big[0] || ranked[0]);
   }, [crowd, ranked, focus, rows]);
-  const proposals = useMemo(() => (crowd ? live.proposals || localProposals(hot, crowd, sc, t) : []), [crowd, hot, live.proposals, sc, lang]);
+  const proposals = useMemo(() => {
+    if (!crowd) return [];
+    const base = live.proposals || localProposals(hot, crowd, sc, t);
+    /* The outage plan the operator added from the jury's popup comes first, until service is restored. */
+    return outage && jury.queued && !jury.agents ? [...outage.plan.map((p) => localize(p, lang)), ...base] : base;
+  }, [crowd, hot, live.proposals, sc, lang, outage, jury.queued, jury.agents]);
+  const overlay = useMemo(() => mapOverlay(outage), [outage]);
   const ids = proposals.map((p) => p.proposal_id).join("|");
 
   /* Notifications: every proposal the agents add after a change of scenario is announced, marked new, and counted. */
@@ -122,7 +137,6 @@ function Desk({ lang, setLang }) {
   const { summary, stations, lines } = data;
   const run = live.run || localRun(sc, crowd, summary, t);
   const station = selected && rows.get(selected);
-  const T = summary.test, days = summary.test_dates.length;
 
   const decide = async (p, d, counter = null) => {
     const cover = picked[p.proposal_id] || p.recommended, option = p.options?.find((o) => o.cover === cover);
@@ -168,6 +182,30 @@ function Desk({ lang, setLang }) {
       }
     } catch { /* agents' API unreachable: this screen's drafts stay, labelled as such */ }
   };
+  /* The jury cuts a line: the popup shows the precomputed scenario at once; when the agents' API answers for real
+     (health ok, not stubs), the incident is injected and the operator agent runs on the same evening. */
+  const triggerOutage = async (id) => {
+    const o = outages?.scenarios?.find((x) => x.id === id);
+    if (!o) return;
+    setJury((j) => ({ ...j, id, status: "checking", agents: null, queued: false }));
+    setSelected(null); setFocus(null);
+    notify(t(`Panne déclenchée : ${lineLabel(o.line, t)}, ${n(o.totals.redirected_q50)} voyageurs redirigés (médian)`, `Outage triggered: ${lineLabel(o.line, t)}, ${n(o.totals.redirected_q50)} redirected travelers (median)`), "nouveau");
+    const done = (patch) => setJury((j) => (j.id === id ? { ...j, ...patch } : j));
+    try {
+      const h = await api("/api/health");
+      if (!h?.ok || h.stubs !== false) return done({ status: "offline" });
+      const date = outages.provenance.date;
+      await api("/api/demo/incident", { method: "POST", body: JSON.stringify({ line: o.mode === "METRO" ? o.short : o.line, from_station: o.segment?.from || "", to_station: o.segment?.to || "" }) });
+      const out = await api("/api/operator/trigger", { method: "POST", body: JSON.stringify({ start: `${date}T17:00:00`, end: `${date}T23:59:00`, reason: `Line ${o.short} disrupted` }) });
+      if (!Array.isArray(out) || !out.length) return done({ status: "offline" });
+      done({ status: "live", agents: out });
+      setLive((l) => ({ ...l, proposals: out }));
+      notify(t(`Les agents ont rendu ${out.length} proposition${out.length > 1 ? "s" : ""}`, `The agents returned ${out.length} proposal${out.length > 1 ? "s" : ""}`), "nouveau");
+      if (out[0].run_id) api(`/api/runs/${out[0].run_id}`).then((run) => Array.isArray(run?.plan) && setLive((l) => ({ ...l, run }))).catch(() => {});
+    } catch { done({ status: "offline" }); }
+  };
+  const restore = () => { setJury({ open: false, id: null, status: null, agents: null, queued: false }); say(t("Trafic rétabli", "Service restored")); };
+  const stationsById = new Map(stations.map((x) => [x.id, x]));
   const kind = { broadcast: t("Annonce aux voyageurs", "Traveler announcement"), extra_trains: t("Rames en renfort", "Extra trains"), staff: t("Agents en gare", "Station staff") };
   const agent = { context: t("Contexte", "Context"), forecast: t("Prévision", "Forecast"), disruption: t("Perturbation", "Disruption"), critic: t("Critique", "Critic"), drafter: t("Rédacteur", "Drafter"), orchestrator: t("Orchestrateur", "Orchestrator"), itinerary: t("Itinéraires", "Itineraries") };
 
@@ -182,6 +220,7 @@ function Desk({ lang, setLang }) {
             </button>
           ))}
         </nav>
+        <button type="button" className="demo-bouton panne-bouton" aria-haspopup="dialog" onClick={() => setJury((j) => ({ ...j, open: true }))}>{t("Déclencher une panne", "Trigger an outage")}</button>
         <button type="button" className="demo-bouton" onClick={() => play(demo < 0 ? 0 : -1)}>{demo < 0 ? t("Démo", "Demo") : t("Quitter", "Exit")}</button>
         <div className="cloche-zone">
           <button type="button" className="cloche" aria-expanded={bell} aria-label={t(`Notifications, ${unread} non lues`, `Notifications, ${unread} unread`)} onClick={() => { setBell(!bell); setInbox((x) => x.map((y) => ({ ...y, read: true }))); }}>
@@ -216,7 +255,7 @@ function Desk({ lang, setLang }) {
 
       <main className="plan">
         <MapView stations={stations} lines={lines} venues={summary.venues} rows={rows} selected={selected} onSelect={setSelected}
-          focus={null} venue={crowd.venue} near={1500} outage={sc.outage} />
+          focus={null} venue={crowd.venue} near={1500} outage={sc.outage} overlay={overlay} />
         {toast && demo < 0 && <p key={toast.id} className={`toast ${toast.tone}`} role="status">{toast.text}</p>}
         {demo >= 0 && (
           <div className="demo" role="status">
@@ -226,6 +265,11 @@ function Desk({ lang, setLang }) {
           </div>
         )}
       </main>
+      {jury.open && (
+        <OutageModal outages={outages} active={jury.id} stationsById={stationsById} status={jury.status} agents={jury.agents} queued={jury.queued}
+          onTrigger={triggerOutage} onReset={restore} onClose={() => setJury((j) => ({ ...j, open: false }))}
+          onQueue={() => { setJury((j) => ({ ...j, queued: true })); say(t("Plan ajouté au panneau À valider", "Plan added to the To approve panel")); }} />
+      )}
       {intro && (
         <div className="intro" role="dialog" aria-label="MissTram">
           <div className="intro-carte">
@@ -286,7 +330,7 @@ function Desk({ lang, setLang }) {
 
             <section className="a-valider">
               <h2>{t("À valider", "To approve")} <span>{proposals.filter((p) => !decided[p.proposal_id]).length}</span></h2>
-              {proposals[0]?.forecast && <p className="prevision-tete">{pretty(proposals[0].forecast.station)} · {times(proposals[0].forecast.ratio_q50)} {t("l'habitude (médian)", "usual (median)")}, {times(proposals[0].forecast.ratio_q90)} (q90)</p>}
+              {proposals[0]?.forecast && <p className="prevision-tete">{pretty(proposals[0].forecast.station)} · {times(proposals[0].forecast.ratio_q50)} {String(proposals[0].proposal_id).startsWith("outage-") ? t("la soirée sans panne (médian)", "the evening without the outage (median)") : t("l'habitude (médian)", "usual (median)")}, {times(proposals[0].forecast.ratio_q90)} (q90)</p>}
               <ul>
                 {proposals.map((p) => {
                   const dd = decided[p.proposal_id], range = rangeOf(p, rows);
@@ -317,16 +361,18 @@ function Desk({ lang, setLang }) {
               <p className="source">{live.proposals ? (live.stubs ? t("Exemple de l'équipe, servi par l'API en mode maquette.", "Team sample, served by the API in stub mode.") : t("Propositions des agents, en direct.", "Proposals from the agents, live.")) : t("Propositions préparées sur cet écran à partir des prévisions, en attendant l'API des agents.", "Proposals drafted on this screen from the forecasts, until the agents' API answers.")}</p>
             </section>
 
+            {bt && (
             <section className="preuve-test" aria-label={t("Test sur des jours cachés", "Backtest on hidden days")}>
-              <h2>{t(`Test sur ${days} jours cachés`, `Backtest on ${days} hidden days`)}</h2>
-              <p className="test-dates">{dayName(summary.test_dates[0], { day: "numeric", month: "long" })} – {dayName(summary.test_dates.at(-1), { day: "numeric", month: "long", year: "numeric" })} · {summary.model.replace("mistralai/", "")}</p>
+              <h2>{t("Test sur des jours cachés", "Backtest on hidden days")}</h2>
+              <p className="test-dates">{dayName(bt.start, { day: "numeric", month: "long" })} – {dayName(bt.end, { day: "numeric", month: "long", year: "numeric" })} · {bt.model}</p>
               <dl className="test-chiffres">
-                <div><dt>{t("plus juste que la semaine d'avant", "more accurate than last week")}</dt><dd>{Math.round(T.gain * 100)} %</dd></div>
-                <div><dt>{t("vrai chiffre dans la fourchette", "actual value inside the range")}</dt><dd>{Math.round(T.inside_80 * 100)} %</dd></div>
-                <div><dt>{t("gares mieux prévues", "stations better forecast")}</dt><dd>{n(T.stations_better)}<small>/{n(summary.data.stations)}</small></dd></div>
+                <div><dt>{t("erreur moyenne", "mean error")}</dt><dd>{bt.wape.toFixed(1)} %</dd></div>
+                <div><dt>{t("avec la semaine d'avant", "with last week's value")}</dt><dd>{bt.naive_wape.toFixed(1)} %</dd></div>
+                <div><dt>{t("vrai chiffre dans la fourchette", "actual value inside the range")}</dt><dd>{Math.round(bt.coverage_q10_q90)} %</dd></div>
               </dl>
-              <p className="source">{t(`Ratés : ${n(summary.data.stations - T.stations_better)} gares font moins bien que la semaine d'avant. Erreur moyenne : ${Math.round(T.error * 100)} % de l'affluence habituelle.`, `Misses: ${n(summary.data.stations - T.stations_better)} stations do worse than last week. Mean error: ${Math.round(T.error * 100)} % of usual crowding.`)}</p>
+              <p className="source">{t(`${n(bt.n)} jours-gares jamais vus par le modèle, ratés compris.`, `${n(bt.n)} station-days the model never saw, misses included.`)}</p>
             </section>
+            )}
 
             <section className="trace">
               <button type="button" className="deplier" aria-expanded={trace} onClick={() => setTrace(!trace)}>{t("Comment c'est décidé", "How it was decided")} {trace ? "−" : "+"}</button>
@@ -348,7 +394,7 @@ function Desk({ lang, setLang }) {
                     </details>
                   )}
                   <p className="metriques">
-                    <span>{t("Coût", "Cost")} <b>{run.cost_eur != null ? `${run.cost_eur.toLocaleString(lang === "en" ? "en-GB" : "fr-FR")} €` : "–"}</b></span>
+                    <span>{t("Coût", "Cost")} <b>{run.cost_usd != null ? `${run.cost_usd.toLocaleString(lang === "en" ? "en-GB" : "fr-FR")} $` : "–"}</b></span>
                     <span>{t("Temps", "Time")} <b>{run.latency_ms != null ? `${(run.latency_ms / 1000).toLocaleString(lang === "en" ? "en-GB" : "fr-FR")} s` : "–"}</b></span>
                     {run.langfuse_trace_url ? <a href={run.langfuse_trace_url} target="_blank" rel="noreferrer">{t("Trace Langfuse", "Langfuse trace")}</a> : <span>{t("Trace Langfuse : à venir", "Langfuse trace: to come")}</span>}
                   </p>
@@ -456,7 +502,7 @@ function demoSteps(summary, t) {
     { say: t("Concert ce soir à l'Accor Arena. Les gares autour se remplissent : l'effet est estimé d'après leurs jours de forte affluence passés.", "Concert tonight at Accor Arena. The stations around it fill up: the effect is estimated from their past peak days."), set: { venue: "bercy" } },
     { say: t("Incident : la ligne 14, qui dessert Bercy et Gare de Lyon, est coupée. Sa charge passe sur les gares voisines et je prépare de nouvelles propositions, sans elle.", "Incident: line 14, serving Bercy and Gare de Lyon, is down. Its load moves to nearby stations and I draft new proposals that avoid it."), set: { outage: "14" } },
     { say: t("Chaque action a deux tailles : le pire probable (q90) ou le cas médian. Vous validez, refusez, ou contre-proposez : je recalcule. Tout part au bac à sable.", "Every action comes in two sizes: the worst likely case (q90) or the median. You approve, reject, or counter: I recompute. Everything goes to the sandbox."), scroll: ".a-valider" },
-    { say: t(`Et la preuve : testé sur ${summary.test_dates.length} jours cachés, ratés compris.`, `And the proof: tested on ${summary.test_dates.length} hidden days, misses included.`), scroll: ".preuve-test" },
+    { say: t("Et la preuve : testé sur des jours cachés, ratés compris.", "And the proof: tested on hidden days, misses included."), scroll: ".preuve-test" },
     { say: t("Voici comment c'est décidé : le plan des agents, la requête ClickHouse, l'appel Timestral, le coût et la trace Langfuse.", "Here is how it was decided: the agents' plan, the ClickHouse query, the Timestral call, the cost and the Langfuse trace."), trace: true, scroll: ".trace" },
   ];
 }
@@ -509,7 +555,7 @@ function localRun(sc, crowd, summary, t) {
   const steps = [{ agent: "forecast", tool: "forecast_station_days", args: { model: summary.model.replace("mistralai/", "") },
     sql: "-- requête type, pas celle de ce run\nSELECT station_id, day, sum(nb_vald) AS entries FROM ridership_daily GROUP BY station_id, day",
     timestral_call: `forecaster.forecast(context, prediction_length=${summary.horizon_days})` }];
-  return { trigger, plan, steps, cost_eur: null, latency_ms: null, langfuse_trace_url: null };
+  return { trigger, plan, steps, cost_usd: null, latency_ms: null, langfuse_trace_url: null };
 }
 
 function StationDetail({ r, summary, day, date, onBack }) {
