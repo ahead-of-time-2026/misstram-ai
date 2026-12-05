@@ -36,10 +36,22 @@ Submit: the repo, a short demo video, and a link to our Langfuse project (make s
 - Langfuse (traces, scored evals, cost per run)
 Language/framework are free. We use Python.
 
+## Git workflow — the jury reads this repository
+The repository itself is judged, so keep it clean and professional:
+- **Never push directly to `main`.** Every change goes through a branch → pull request → merge.
+- Branch names: `feat/<topic>`, `fix/<topic>`, `docs/<topic>`, `chore/<topic>` (e.g. `feat/clickhouse-ingest`).
+- Commits: small, one purpose each, imperative English subject under 72 chars
+  (e.g. `Add daily ridership ingest from IDFM`). No "wip", "fix stuff", "update".
+- PRs: clear title, short description (what, why, how it was tested), using the PR template. Merge once it runs;
+  delete the branch after merging.
+- **No trace of AI tools anywhere**: no "Co-Authored-By: Claude", no "Generated with Claude Code" or similar in commits,
+  PR titles/bodies, issues or code comments; never add Claude or any AI account as a collaborator.
+  Commits are authored only by the teammate's own git identity.
+- No secrets, data dumps, notebooks outputs or large files in git (see `.gitignore`).
+- `main` must always run for the demo.
+
 ## Team conventions
 - Code, identifiers, comments and docstrings in **English**; keep code linear and readable.
 - Secrets only in `.env` (never committed). See `.env.example`.
-- No AI attribution in commits or PRs (no "Co-Authored-By: Claude", no "Generated with ...").
-- Small commits, push often; `main` must always run for the demo.
 - If you change the plan or discover something about the data, update the matching file in `docs/`
   so everyone's Claude stays in sync.
