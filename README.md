@@ -8,7 +8,8 @@ out until a human approves it.
 Built at the "Ahead of Time" hackathon (Mistral AI x ClickHouse, Paris, 5 December 2026) by Guillaume, Greg, Lenny,
 Derek and Noah.
 
-Demo video: _to be added at submission_ · Langfuse project: [cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb](https://cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb)
+Demo video: _to be added at submission_ · Langfuse project: [cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb](https://cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb) ·
+Example run: [operator run with line 9 closed](https://cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb/traces/382c8da7cf4cc402be67c9da8eeb649e)
 
 ## How it works
 
@@ -105,8 +106,8 @@ Ten scenarios (match or not, rain, holiday, disruption; traveler and operator si
 | Cost per run | about 0.005-0.010 USD (0.0734 USD for the 10 runs, agents only) |
 | Latency per run | 26-56 s |
 
-Demo scenario (`make demo`): after a line 9 incident is injected, the line 9 routes are rejected and the ranking moves
-to line 10 alternatives; the operator gets proposals with an option sized for the q90 and one at the median.
+Demo scenario (`make demo`): after a line 9 incident is injected, the operator gets proposals with an option sized for
+the q90 and one at the median. With `make demo ARGS="--side traveler"`, the routes avoid the closed section.
 
 ### ClickHouse scale
 All data lives in ClickHouse, and SQL does the aggregation, the hourly split and the nearby-station search
@@ -145,7 +146,8 @@ make covariates    # build weather, holiday, strike and event covariates
 make forecast      # run Timestral forecasts
 make backtest START=2026-04-01 END=2026-06-30   # Timestral-209M by default
 make api           # FastAPI on http://localhost:8000
-make demo          # scripted demo scenario
+make demo          # one live run: incident, plan, decision, Langfuse trace (waits for Enter)
+make web           # web app on http://localhost:5181, connected to the API
 make evals         # scenario evaluations, scored in Langfuse
 ```
 
