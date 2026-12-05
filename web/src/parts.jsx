@@ -1,4 +1,5 @@
 import { useT } from "./i18n.jsx";
+import { eventName } from "./data.js";
 /* The range drawn: q10 to q90 as a bar, the forecast as a square, the usual day as a tick. */
 export function Range({ q10, q50, q90, usual }) {
   const { t, lang } = useT();
@@ -135,6 +136,48 @@ export function Chart({ station, day, boost, summary }) {
       <figcaption>
         <span><i className="k-reel" />{t("Réel", "Actual")}</span><span><i className="k-prevu" />{t("Prévu", "Forecast")}</span><span><i className="k-fourch" />{t("Fourchette q10 à q90", "Range q10 to q90")}</span><span><i className="k-normale" />{t("Habitude", "Usual")}</span>
       </figcaption>
+    </figure>
+  );
+}
+
+/* Why a station is this crowded: the forecast split into what makes it. Timestral's own forecast for the day,
+   then each factor of the scene in the order it is applied (event, weather or holiday, load from a closed line),
+   with the high case (q90) and the usual same weekday as a mark. Factors are estimates; the base is the model's. */
+export function Causes({ r, sc, venue }) {
+  const { t, lang } = useT();
+  if (!r) return null;
+  const f = new Intl.NumberFormat(lang === "en" ? "en-GB" : "fr-FR"), k = (v) => f.format(Math.round(v));
+  const base = r.base ?? r.q50 - r.extra; // Timestral's own forecast, before the scene
+  const parts = [];
+  let run = base;
+  if (r.boost && r.boost !== 1 && venue) { const add = run * (r.boost - 1); parts.push({ id: "evt", label: t(`${eventName(venue, "fr")} à ${venue.name}`, `${eventName(venue, "en")} at ${venue.name}`), add }); run += add; }
+  const weather = (r.q50 - r.extra) - run;
+  if (Math.abs(weather) >= 1) { parts.push({ id: "meteo", label: [sc?.weather?.pluie && t("Pluie", "Rain"), sc?.weather?.ferie && t("Jour férié", "Bank holiday")].filter(Boolean).join(" · ") || t("Météo", "Weather"), add: weather }); run += weather; }
+  if (r.extra) { parts.push({ id: "panne", label: sc?.outage ? t(`Report de la ${sc.outage === "A" ? "RER A" : `ligne ${sc.outage}`} coupée`, `Load from closed ${sc.outage === "A" ? "RER A" : `line ${sc.outage}`}`) : t(`Report de ${sc?.closed?.name || "la gare"} (incident)`, `Load from ${sc?.closed?.name || "the station"} (incident)`), add: r.extra }); run += r.extra; }
+  const top = Math.max(r.q90, r.u, run) * 1.04, at = (v) => `${(Math.max(0, v) / top) * 100}%`;
+  let x = base;
+  const causes = parts.filter((p) => p.add > 0).length;
+  return (
+    <figure className="causes">
+      <figcaption>
+        <b>{t("Pourquoi cette affluence", "Why this crowd")}</b>
+        <span>{causes > 1 ? t(`${causes} causes s'additionnent ici`, `${causes} causes add up here`) : causes === 1 ? t("Une cause s'ajoute à la prévision", "One cause adds to the forecast") : t("Prévision seule, sans cause ajoutée", "Forecast only, nothing added")}</span>
+      </figcaption>
+      <div className="causes-barre" role="img" aria-label={t(`Prévision ${k(base)}, total ${k(r.q50)}, cas haut ${k(r.q90)}, habitude ${k(r.u)}`, `Forecast ${k(base)}, total ${k(r.q50)}, high case ${k(r.q90)}, usual ${k(r.u)}`)}>
+        <i className="c-base" style={{ left: 0, width: at(base) }} />
+        {parts.map((p) => { const from = p.add >= 0 ? x : x + p.add, w = Math.abs(p.add); x += p.add; return <i key={p.id} className={`c-${p.id}${p.add < 0 ? " moins" : ""}`} style={{ left: at(from), width: at(w) }} />; })}
+        <i className="c-q90" style={{ left: at(r.q50), width: `calc(${at(r.q90)} - ${at(r.q50)})` }} />
+        <i className="c-hab" style={{ left: at(r.u) }} />
+      </div>
+      <ul className="causes-liste">
+        <li><i className="c-base" /><span>{t("Prévision Timestral du jour", "Timestral forecast for the day")}</span><b>{k(base)}</b></li>
+        {parts.map((p) => <li key={p.id}><i className={`c-${p.id}`} /><span>{p.label} <em className="estime">{t("estimé", "estimate")}</em></span><b>{p.add >= 0 ? "+" : "−"}{k(Math.abs(p.add))}</b></li>)}
+        <li className="total"><i /><span>{t("Prévu (médiane)", "Forecast (median)")}</span><b>{k(r.q50)}</b></li>
+        <li><i className="c-q90" /><span>{t("Cas haut (q90)", "High case (q90)")}</span><b>{k(r.q90)}</b></li>
+        <li><i className="c-hab" /><span>{t("Habitude du même jour", "Usual same weekday")}</span><b>{k(r.u)}</b></li>
+      </ul>
+      {r.closed && <p className="causes-note">{r.closed === "fermee" ? t("Gare fermée : tous ses voyageurs se reportent sur les gares à moins de 600 m.", "Station closed: all its travelers move to stations within 600 m.") : t("Accès réduit : la moitié de ses voyageurs se reporte sur les gares à moins de 600 m.", "Reduced access: half of its travelers move to stations within 600 m.")} <em className="estime">{t("estimé", "estimate")}</em></p>}
+      {r.down && !r.closed && <p className="causes-note">{t(`La ${sc?.outage === "A" ? "RER A" : `ligne ${sc?.outage}`} est coupée ici : une partie de ses voyageurs se reporte sur les gares à moins de 600 m.`, `${sc?.outage === "A" ? "RER A" : `Line ${sc?.outage}`} is closed here: part of its travelers move to stations within 600 m.`)} <em className="estime">{t("estimé", "estimate")}</em></p>}
     </figure>
   );
 }

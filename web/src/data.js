@@ -54,7 +54,13 @@ export function useCrowd(data, sc) {
   return useMemo(() => {
     if (!data) return null;
     const { stations, summary } = data, day = sc.day ?? 0, date = summary.forecast_dates[day];
-    const v = summary.venues.find((x) => x.id === sc.venue);
+    /* The event: one of the big venues, or any station the operator names ("st:<id>"), with its kind. */
+    let v = summary.venues.find((x) => x.id === sc.venue);
+    if (!v && String(sc.venue || "").startsWith("st:")) {
+      const at = stations.find((x) => String(x.id) === sc.venue.slice(3));
+      if (at) v = { id: sc.venue, name: pretty(at.name), lat: at.lat, lon: at.lon };
+    }
+    if (v) v = { ...v, kind: sc.kind || KIND_OF[v.id] || "evenement" };
     const rows = new Map(), byName = new Map();
     for (const s of stations) {
       const u = usual(s, summary.history_dates, date);
@@ -64,15 +70,18 @@ export function useCrowd(data, sc) {
       const k = boost * eff("pluie") * eff("chaleur") * eff("ferie");
       const down = !!sc.outage && s.lines.some((l) => l.short === sc.outage);
       const f = s.forecast;
-      const r = { s, u, near, boost, down, extra: 0, widen: 1, q10: f.q10[day] * k, q50: f.q50[day] * k, q90: f.q90[day] * k };
+      const r = { s, u, near, boost, down, extra: 0, widen: 1, base: f.q50[day], q10: f.q10[day] * k, q50: f.q50[day] * k, q90: f.q90[day] * k };
       rows.set(s.id, r);
       byName.set(s.name.toLowerCase(), r);
     }
-    if (sc.outage) {
+    /* A station incident: closed, all its travellers move; reduced access, half of them. Same spread as a line cut. */
+    const shut = sc.closed ? rows.get(sc.closed.id) || [...rows.values()].find((r) => String(r.s.id) === String(sc.closed.id)) : null;
+    if (shut) { shut.down = true; shut.closed = sc.closed.kind || "fermee"; }
+    if (sc.outage || shut) {
       const cut = [...rows.values()].filter((r) => r.down);
       for (const c of cut) {
         const lines = c.s.lines.filter((l) => l.short && l.short !== sc.outage).length;
-        const moved = c.q50 * (lines ? 0.35 : 0.6); // the share of the station's travellers who used the closed line
+        const moved = c.closed ? c.q50 * (c.closed === "fermee" ? 1 : 0.5) : c.q50 * (lines ? 0.35 : 0.6); // the share of the station's travellers who must go elsewhere
         const around = [...rows.values()].filter((r) => !r.down && metres(r.s, c.s) <= 600);
         const total = around.reduce((a, r) => a + r.s.normal, 0) || 1;
         for (const r of around) { r.extra += (moved * r.s.normal) / total; r.widen = 1.15; }
@@ -99,7 +108,7 @@ const ELISIONS = new Set(["d", "l", "j", "qu", "n", "s", "m", "t"]);
 const ACCENTS = { chatelet: "Châtelet", defense: "Défense", etoile: "Étoile", opera: "Opéra", republique: "République", odeon: "Odéon", elysees: "Élysées", gaite: "Gaîté" };
 const majuscule = (m) => ACCENTS[m] || m.charAt(0).toUpperCase() + m.slice(1);
 /* IDFM abbreviations written out, as a traveler reads them. */
-const ABREGES = [[/\bPte\b\.?/gi, "Porte"], [/\bPicq\.?(?=\s|$)/gi, "Picquet"], [/\bPref\.?(?=\s|$)/gi, "Préfecture"], [/\bSt\b\.?/gi, "Saint"], [/\bSte\b\.?/gi, "Sainte"]];
+const ABREGES = [[/\bStras\.\s*St-/gi, "Strasbourg-Saint-"], [/\bVal Sei\b/gi, "Val de Seine"], [/\bPte\b\.?/gi, "Porte"], [/\bPicq\.?(?=\s|$)/gi, "Picquet"], [/\bPref\.?(?=\s|$)/gi, "Préfecture"], [/\bSt\b\.?/gi, "Saint"], [/\bSte\b\.?/gi, "Sainte"]];
 export function pretty(nom = "") {
   return pretty0(ABREGES.reduce((x, [re, to]) => x.replace(re, to), String(nom)));
 }
@@ -114,3 +123,9 @@ function pretty0(nom = "") {
     }).join("-");
   }).join(" ");
 }
+
+/* Kinds of event the operator can declare. The effect is the same estimate whatever the kind (each station's own
+   past peak days); the kind only names it. */
+const KIND_OF = { bercy: "concert", lda: "concert", pdp: "match", sdf: "match" };
+export const KINDS = [["concert", "Concert", "Concert"], ["match", "Match", "Match"], ["manif", "Manifestation", "Demonstration"], ["salon", "Salon", "Trade fair"], ["evenement", "Événement", "Event"]];
+export const eventName = (v, lang) => { const k = KINDS.find(([id]) => id === v?.kind) || KINDS[4]; return lang === "en" ? k[2] : k[1]; };
