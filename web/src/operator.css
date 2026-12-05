@@ -1,0 +1,132 @@
+/* MissTram — operator. Loaded after minimal.css: rules here refine or override it for this area only. */
+
+.bureau { --orange-texte: #b44d00; }
+
+/* Orange fills a crowded station only. Orange text uses the darker tone (about 5.2:1 on white). */
+.bureau .resume .phrase b { color: var(--orange-texte); font-weight: 700; }
+.bureau .a-valider h2 span { background: var(--encre); color: var(--blanc); }
+.bureau .toast.ok { background: var(--encre); color: var(--blanc); }
+.bureau .toast.ok::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--orange); vertical-align: 1px; }
+
+/* Secondary text is gray. Pale stays for rules and decoration. */
+.bureau .source, .bureau .pied, .bureau .note-test, .bureau .plage-note, .bureau .jours small, .bureau .titre-facteurs.petit { color: var(--gris); }
+
+/* The active outage uses ink: red is reserved for the overflow state. */
+.bureau .puce.alerte.on { background: var(--encre); border-color: var(--encre); }
+
+/* The forecast is written once, in the section header. */
+.bureau .prevision { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 13px; color: var(--gris); font-variant-numeric: tabular-nums; }
+.bureau .estime { font-size: 10.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); border: 1px solid var(--trait-fort); padding: 1px 5px; }
+
+/* Choice: one segmented control, 34 px high. */
+.bureau .choix { display: grid; gap: 6px; margin-top: 8px; }
+.bureau .segment { display: grid; grid-template-columns: 1fr 1fr; height: 34px; border: 1px solid var(--trait-fort); background: var(--blanc); }
+.bureau .segment button { display: flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 8px; font-size: 13px; font-weight: 550; color: var(--gris); }
+.bureau .segment button + button { border-left: 1px solid var(--trait-fort); }
+.bureau .segment button:hover { color: var(--encre); }
+.bureau .segment button[aria-pressed="true"] { background: var(--encre); color: var(--blanc); font-weight: 650; }
+.bureau .segment em { font-style: normal; font-size: 10.5px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; opacity: .75; }
+.bureau .choix .quoi { font-size: 13px; }
+.bureau .choix .micro { font-size: 10.5px; font-weight: 550; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); font-variant-numeric: tabular-nums; }
+
+/* Decided cards keep full opacity and take a heavy ink rule on top. */
+.bureau .action.approved, .bureau .action.edited, .bureau .action.rejected { opacity: 1; border-top: 3px solid var(--encre); padding-top: 12px; }
+.bureau .statut { font-size: 13px; font-weight: 650; }
+
+/* Decision panel: the steps are visible, the query is folded. */
+.bureau .requete { margin-top: 2px; border-top: 1px solid var(--trait); padding-top: 8px; font-size: 13px; color: var(--gris); }
+.bureau .requete summary { cursor: pointer; font-weight: 600; color: var(--gris); }
+.bureau .requete summary:hover { color: var(--encre); }
+.bureau .requete code { display: block; margin-top: 6px; padding: 8px 10px; background: var(--papier); font: 11.5px/1.4 ui-monospace, "SF Mono", Menlo, monospace; color: var(--encre); overflow-x: auto; white-space: pre-wrap; }
+.bureau .trace .test { font-size: 12px; color: var(--gris); margin-top: 10px; }
+
+/* the backtest, always visible: three numbers, the misses said plainly */
+.preuve-test h2 { font-size: 13px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); }
+.test-dates { font-size: 12px; color: var(--pale); margin-top: 2px; }
+.test-chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 8px; }
+.test-chiffres div { display: grid; gap: 2px; }
+.test-chiffres dd { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; order: -1; }
+.test-chiffres dd small { font-size: 12px; color: var(--gris); font-weight: 500; }
+.test-chiffres dt { font-size: 11.5px; color: var(--gris); line-height: 1.3; }
+.source-ligne { margin-bottom: 6px; }
+.source-tag { display: inline-block; font-size: 10.5px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--gris); }
+.source-tag.direct { color: var(--bleu); }
+.barre .langue { margin-left: 8px; }
+
+/* --- 14 h 20 : contre-proposition, notifications, démo guidée, ouverture -------------------------------------- */
+.bureau .segment button { white-space: nowrap; font-size: 12.5px; }
+.bureau .facteurs { gap: 4px; }
+.bureau .puce { padding: 0 10px; }
+.bureau .prevision-tete { font-size: 13px; color: var(--gris); margin: -2px 0 8px; font-variant-numeric: tabular-nums; }
+.bureau .action .risque b { color: var(--encre); margin-right: 4px; }
+.bureau .action.nouveau { animation: arrivee .45s var(--ressort, cubic-bezier(.2,.8,.2,1)) both; }
+.bureau .neuf { margin-left: 8px; padding: 1px 6px; font-style: normal; font-size: 10px; letter-spacing: .06em; background: var(--encre); color: var(--blanc); vertical-align: 1px; }
+@keyframes arrivee { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+.bureau .contre { display: grid; gap: 6px; margin-top: 8px; padding: 12px; background: var(--papier); border: 1px solid var(--trait-fort); }
+.bureau .contre .micro { font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); display: flex; justify-content: space-between; }
+.bureau .contre .micro b { color: var(--encre); font-size: 13px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.bureau .contre textarea { font: inherit; font-size: 13px; padding: 8px; border: 1px solid var(--trait-fort); background: var(--blanc); color: var(--encre); resize: vertical; }
+.bureau .contre input[type=range] { width: 100%; accent-color: var(--encre); }
+.bureau .contre .echelle { display: flex; justify-content: space-between; font-size: 11px; color: var(--gris); font-variant-numeric: tabular-nums; }
+.bureau .contre .recalcul { font-size: 13px; color: var(--gris); line-height: 1.45; }
+.bureau .contre .recalcul b { font-size: 18px; color: var(--encre); font-variant-numeric: tabular-nums; }
+.bureau .contre .boutons button[disabled] { opacity: .4; }
+
+.bureau .demo-bouton { height: 32px; padding: 0 12px; font-size: 13px; font-weight: 650; border: 1px solid var(--encre); color: var(--encre); background: var(--blanc); }
+.bureau .demo-bouton:hover { background: var(--encre); color: var(--blanc); }
+.cloche-zone { position: relative; }
+.cloche { position: relative; width: 34px; height: 32px; display: grid; place-items: center; color: var(--encre); border: 1px solid var(--trait-fort); background: var(--blanc); }
+.cloche b { position: absolute; top: -6px; right: -6px; min-width: 16px; height: 16px; padding: 0 4px; display: grid; place-items: center; font-size: 10.5px; background: var(--encre); color: var(--blanc); }
+.fil { position: absolute; right: 0; top: 40px; z-index: 30; width: 340px; max-height: 420px; overflow: auto; background: var(--blanc); border: 1px solid var(--trait-fort); box-shadow: 0 12px 32px rgb(16 23 58 / .12); }
+.fil-titre { padding: 10px 14px; font-size: 10.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); border-bottom: 1px solid var(--trait); }
+.fil ul { list-style: none; margin: 0; padding: 0; }
+.fil li { display: grid; grid-template-columns: 8px 1fr; gap: 10px; padding: 10px 14px; font-size: 13px; border-bottom: 1px solid var(--trait); }
+.fil li i { width: 8px; height: 8px; margin-top: 5px; background: var(--pale); }
+.fil li.nouveau i, .fil li.approved i { background: var(--charge); }
+.fil li.rejected i { background: var(--encre); }
+.fil li small { display: block; margin-top: 2px; font-size: 11px; color: var(--gris); }
+.fil-vide { padding: 14px; font-size: 13px; color: var(--gris); }
+
+.plan .demo { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 6; width: min(640px, calc(100% - 28px)); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 12px 14px; background: var(--blanc); border: 1px solid var(--encre); box-shadow: 0 12px 32px rgb(16 23 58 / .12); animation: arrivee .35s both; }
+.plan .demo p { font-size: 14px; line-height: 1.4; }
+.plan .demo .etiquette { display: block; font-size: 10.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--bleu); margin-bottom: 2px; }
+.plan .demo .principal, .intro .principal { height: 36px; padding: 0 16px; font-weight: 650; background: var(--encre); color: var(--blanc); white-space: nowrap; }
+
+.intro { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgb(247 247 244 / .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: arrivee .4s both; }
+.intro-carte { width: min(560px, calc(100% - 32px)); display: grid; justify-items: center; gap: 12px; padding: 36px 36px 22px; text-align: center; background: var(--blanc); border: 1px solid var(--encre); }
+.intro-carte .voie { width: 100%; }
+.intro-carte h1 { font-size: 30px; line-height: 1.12; letter-spacing: -.02em; font-weight: 700; color: var(--encre); text-wrap: balance; margin-top: 4px; }
+.intro-carte p { font-size: 15px; line-height: 1.5; color: var(--gris); text-wrap: pretty; }
+.intro-carte p b { color: var(--orange-texte); }
+.intro-boutons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 8px; }
+.intro-boutons button { height: 44px; font-size: 15px; font-weight: 650; border: 1px solid var(--encre); color: var(--encre); background: var(--blanc); }
+.intro-boutons .principal { height: 44px; }
+.intro-pied { font-size: 12px !important; margin-top: 6px; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .bureau .action.nouveau, .plan .demo, .intro { animation: none; } }
+.bureau .action .boutons { grid-template-columns: 1fr auto auto; }
+.bureau .action .boutons button { white-space: nowrap; padding: 0 12px; }
+.bureau .contre .boutons { grid-template-columns: 1fr auto; }
+.barre .lien { white-space: nowrap; }
+@media (max-width: 1300px) {
+  .barre { gap: 12px; padding: 0 14px; }
+  .jours button { width: 32px; }
+  .bureau .facteurs { padding: 0 12px; }
+  .bureau .puce { padding: 0 8px; font-size: 12.5px; }
+  .bureau .titre-facteurs { font-size: 13px; }
+}
+.bureau .horizon { display: grid; gap: 6px; }
+.bureau .horizon h2 { font-size: 13px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); }
+.bureau .horizon ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--trait); }
+.bureau .horizon li button { width: 100%; display: grid; grid-template-columns: 38px 1fr auto; gap: 10px; align-items: center; padding: 8px 4px; text-align: left; border-bottom: 1px solid var(--trait); }
+.bureau .horizon li button:hover, .bureau .horizon li.on button { background: var(--papier); }
+.bureau .horizon li.on .h-date { background: var(--encre); color: var(--blanc); }
+.bureau .h-date { display: grid; place-items: center; height: 38px; border: 1px solid var(--trait-fort); line-height: 1; }
+.bureau .h-date b { font-size: 15px; font-variant-numeric: tabular-nums; }
+.bureau .h-date small { font-size: 10px; text-transform: capitalize; color: inherit; opacity: .75; }
+.bureau .h-quoi { font-size: 13.5px; min-width: 0; }
+.bureau .h-quoi em { font-style: normal; font-weight: 650; color: var(--orange-texte); }
+.bureau .h-quoi small { display: block; font-size: 12px; color: var(--gris); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bureau .h-dans { font-size: 11px; font-weight: 650; letter-spacing: .04em; color: var(--gris); font-variant-numeric: tabular-nums; }
+.bureau .h-n { font-size: 12px; color: var(--gris); font-variant-numeric: tabular-nums; }
+@media (max-width: 1300px) { .bureau .titre-facteurs.petit { display: none; } }

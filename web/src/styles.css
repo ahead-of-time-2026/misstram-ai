@@ -1,0 +1,270 @@
+/* MissTram. The DA of the forecasting tool, at night: deep ink, the official line colours, warm squares where it fills up.
+   Squares the size of the mascot's; corners cut in steps of two squares. Yellow stays for what people say and choose. */
+:root {
+  --nuit: #060a2c; --nuit-2: #0c1440; --panneau: rgb(10 17 56 / .96); --craie: #ffffff; --doux: #b9c2ee; --pale: #8791c4; --trait: rgb(255 255 255 / .1);
+  --bleu: #2338d9; --bleu-clair: #8d9dff; --orange: #ff8005; --rouge: #fa5314; --jaune: #ffe066;
+  --calme: #5b6cf0; --normal: #e9ecff; --charge: #ff8005; --deborde: #fa5314; --eteint: #343c70;
+  --px: 6px; --bas: 118px; --marge: 16px;
+  --coin: polygon(0 calc(2 * var(--px)), var(--px) calc(2 * var(--px)), var(--px) var(--px), calc(2 * var(--px)) var(--px), calc(2 * var(--px)) 0, calc(100% - 2 * var(--px)) 0, calc(100% - 2 * var(--px)) var(--px), calc(100% - var(--px)) var(--px), calc(100% - var(--px)) calc(2 * var(--px)), 100% calc(2 * var(--px)), 100% calc(100% - 2 * var(--px)), calc(100% - var(--px)) calc(100% - 2 * var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - 2 * var(--px)) calc(100% - var(--px)), calc(100% - 2 * var(--px)) 100%, calc(2 * var(--px)) 100%, calc(2 * var(--px)) calc(100% - var(--px)), var(--px) calc(100% - var(--px)), var(--px) calc(100% - 2 * var(--px)), 0 calc(100% - 2 * var(--px)));
+  --ressort: cubic-bezier(.2, .9, .25, 1.12);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body, #root { height: 100%; }
+body { background: var(--nuit); color: var(--craie); font: 500 15px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--jaune); outline-offset: 2px; }
+.visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.etiquette { font-size: 11.5px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: var(--bleu-clair); }
+.app { position: fixed; inset: 0; }
+.chargement { height: 100%; display: grid; place-content: center; justify-items: center; gap: 18px; color: var(--doux); }
+
+/* --- the map ---------------------------------------------------------------------------------------- */
+.carte { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; background: radial-gradient(110% 90% at 50% 42%, #101a5c 0%, var(--nuit) 72%); }
+.lignes path { fill: none; stroke-linecap: square; opacity: .45; transition: opacity .4s; }
+.lignes path.metro { opacity: .7; }
+.lignes path.coupee { opacity: .9; stroke: #ffffff; stroke-dasharray: 3 4; }
+.gare { stroke: var(--nuit); cursor: pointer; transition: fill .5s ease; }
+.gare:hover { stroke: var(--craie); }
+.gare.choisie { stroke: var(--jaune); }
+.estompe { opacity: .18; }
+.nom-gare { fill: var(--craie); font-weight: 750; paint-order: stroke; stroke: var(--nuit); }
+.onde { fill: none; stroke: var(--deborde); transform-box: fill-box; transform-origin: center; animation: onde 1.8s ease-out infinite; }
+@keyframes onde { from { transform: scale(1); opacity: .9; } to { transform: scale(3.4); opacity: 0; } }
+.zone { fill: rgb(255 128 5 / .1); stroke: var(--orange); stroke-dasharray: 4 5; animation: respire 3s ease-in-out infinite; }
+@keyframes respire { 50% { fill: rgb(255 128 5 / .18); } }
+.salle rect { fill: none; stroke: var(--craie); }
+.salle .coeur { fill: var(--craie); stroke: none; }
+.salle.on rect { stroke: var(--orange); } .salle.on .coeur { fill: var(--orange); }
+.salle text { fill: var(--craie); text-anchor: middle; font-weight: 750; letter-spacing: .01em; paint-order: stroke; stroke: var(--nuit); }
+
+/* --- panels -------------------------------------------------------------------------------------------- */
+.gauche, .droite { position: absolute; top: var(--marge); bottom: calc(var(--bas) + 2 * var(--marge)); display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+.gauche { left: var(--marge); width: 340px; }
+.droite { right: var(--marge); width: 372px; }
+.gauche > *, .droite > * { pointer-events: auto; }
+.tete, .resultats, .selection, .scenario, .bulle, .etapes, .action, .fiche, .trajet, .bas, .legende, .note {
+  background: var(--panneau); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); clip-path: var(--coin); }
+.tete { display: grid; gap: 8px; padding-bottom: 6px; }
+.chercher input { background: rgb(255 255 255 / .07) !important; }
+.chercher { margin: 0 10px; clip-path: var(--coin); }
+.onglets { margin: 0 10px; background: rgb(255 255 255 / .06); }
+.logo { display: flex; align-items: center; gap: 10px; padding: 12px 16px 12px 10px; }
+.mascotte { image-rendering: pixelated; flex: none; }
+h1 { font-size: 30px; font-weight: 850; letter-spacing: -.035em; line-height: 1; }
+.logo p { color: var(--doux); margin-top: 5px; font-size: 13.5px; line-height: 1.3; }
+.onglets { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; gap: 4px; --px: 4px; }
+.onglets button { height: 40px; font-weight: 750; color: var(--doux); clip-path: var(--coin); --px: 3px; }
+.onglets button.actif { background: var(--craie); color: var(--nuit); }
+.chercher { display: block; --px: 4px; }
+.chercher input { width: 100%; height: 46px; border: 0; padding: 0 16px; background: transparent; font-size: 16px; }
+.chercher input::placeholder { color: var(--pale); }
+.resultats { list-style: none; padding: 6px; display: grid; gap: 2px; --px: 4px; }
+.resultats button { width: 100%; min-height: 44px; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 6px 10px; text-align: left; }
+.resultats button:hover { background: rgb(255 255 255 / .08); }
+.resultats .quoi { font-weight: 650; }
+.resultats .type { font-size: 12px; color: var(--pale); }
+.pastille-vide { width: 28px; height: 24px; display: grid; place-items: center; font-size: 10px; font-weight: 800; color: var(--doux); background: rgb(255 255 255 / .08); }
+
+.selection { padding: 14px 16px; display: grid; gap: 8px; min-height: 0; overflow: auto; animation: monte .4s var(--ressort) both; }
+.selection header { position: relative; }
+.selection h2 { font-size: 22px; font-weight: 850; letter-spacing: -.02em; }
+.resume { color: var(--doux); font-size: 13.5px; }
+.classement { list-style: none; padding: 0; display: grid; gap: 2px; }
+.classement button { width: 100%; min-height: 40px; display: grid; grid-template-columns: 12px 1fr auto; gap: 10px; align-items: center; text-align: left; padding: 0 6px; }
+.classement button:hover { background: rgb(255 255 255 / .07); }
+.classement i { width: 12px; height: 12px; }
+.classement .val { font-variant-numeric: tabular-nums; font-weight: 750; }
+.scenario { margin-top: auto; padding: 14px 16px; display: grid; gap: 10px; }
+.puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.puce { min-height: 36px; padding: 0 12px; font-size: 13.5px; font-weight: 650; background: rgb(255 255 255 / .08); clip-path: var(--coin); --px: 3px; transition: background .2s, color .2s; }
+.puce.on { background: var(--orange); color: var(--nuit); }
+.puce.panne.on { background: var(--craie); color: var(--nuit); }
+
+.bulle { padding: 16px 18px; display: grid; gap: 8px; animation: monte .45s var(--ressort) both; }
+@keyframes monte { from { transform: translateY(12px); opacity: 0; } }
+.dit { font-size: 19px; line-height: 1.32; font-weight: 650; text-wrap: pretty; }
+.dit strong { color: var(--charge); }
+.fourchette { color: var(--doux); font-size: 13.5px; }
+.operateur, .voyageur { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: auto; }
+.etapes { list-style: none; padding: 12px 16px; display: grid; gap: 7px; }
+.etapes li { display: grid; grid-template-columns: 112px 1fr; gap: 10px; font-size: 13px; color: var(--doux); animation: monte .35s var(--ressort) both; animation-delay: calc(var(--i) * 70ms); }
+.etapes .qui { font-weight: 750; color: var(--craie); display: grid; }
+.etapes em { font-style: normal; font-weight: 600; font-size: 11px; color: var(--bleu-clair); }
+.actions { list-style: none; padding: 0; display: grid; gap: 8px; }
+.action { padding: 14px 16px; display: grid; gap: 6px; }
+.action .titre, .trajet .titre { font-weight: 750; font-size: 16px; }
+.action .detail, .trajet .detail { color: var(--doux); font-size: 13.5px; }
+.action.oui { box-shadow: inset 4px 0 0 var(--orange); }
+.boutons { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px; margin-top: 4px; }
+.boutons button { height: 44px; font-weight: 750; clip-path: var(--coin); --px: 3px; transition: transform .15s var(--ressort); }
+.boutons button:active { transform: scale(.96); }
+.oui { background: var(--orange); color: var(--nuit); }
+.non { background: rgb(255 255 255 / .1); }
+.decide { font-weight: 650; color: var(--normal); font-size: 13.5px; }
+
+.trajets { list-style: none; padding: 0; display: grid; gap: 8px; }
+.trajet { padding: 14px 16px; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+.trajet .rang { width: 34px; height: 34px; display: grid; place-items: center; font-weight: 850; font-size: 17px; background: rgb(255 255 255 / .1); clip-path: var(--coin); --px: 3px; }
+.trajet.meilleur .rang { background: var(--orange); color: var(--nuit); }
+.trajet.bloque { opacity: .55; }
+.lignes-du-trajet { font-size: 13.5px; margin: 2px 0; }
+.note { padding: 10px 14px; font-size: 12px; color: var(--pale); --px: 4px; }
+
+.fiche { padding: 18px; display: grid; gap: 4px; overflow: auto; position: relative; animation: monte .4s var(--ressort) both; }
+.fermer { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; font-size: 26px; line-height: 1; color: var(--doux); }
+.lignes-badges { display: flex; flex-wrap: wrap; gap: 5px; padding-right: 40px; }
+.badge { min-width: 28px; height: 28px; padding: 0 7px; display: inline-grid; place-items: center; grid-auto-flow: column; gap: 4px; font-size: 14px; font-weight: 850; letter-spacing: -.01em; }
+.badge.rond { border-radius: 50%; padding: 0; width: 28px; }
+.badge.tram { border-radius: 2px; box-shadow: inset 0 3px 0 rgb(0 0 0 / .18); }
+.badge.train { font-size: 11.5px; border-radius: 2px; }
+.badge.train b { font-weight: 900; }
+.fiche h2 { font-size: 28px; font-weight: 850; letter-spacing: -.03em; line-height: 1.05; margin-top: 8px; }
+.ou, .quand { color: var(--doux); font-size: 13.5px; }
+.quand { text-transform: capitalize; margin-top: 6px; }
+.chiffre { display: flex; align-items: baseline; gap: 10px; font-size: 42px; font-weight: 850; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.chiffre i { width: 16px; height: 16px; align-self: center; }
+.chiffre small { font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--doux); }
+.entre { color: var(--doux); font-size: 13.5px; }
+.entre strong { color: var(--craie); }
+.evenement { font-size: 13px; color: var(--nuit); background: var(--orange); padding: 6px 10px; margin-top: 6px; font-weight: 650; clip-path: var(--coin); --px: 3px; }
+
+.graphe { margin: 12px 0 6px; }
+.graphe svg { width: 100%; display: block; }
+.graphe text { fill: var(--pale); font-size: 9.5px; }
+.graphe .grille { stroke: var(--trait); }
+.graphe .normale { stroke: var(--doux); stroke-dasharray: 2 3; stroke-width: 1; }
+.graphe .fourch { fill: rgb(141 157 255 / .3); }
+.graphe .reel { fill: none; stroke: var(--craie); stroke-width: 1.8; }
+.graphe .prevu { fill: none; stroke: var(--bleu-clair); stroke-width: 2; }
+.graphe .coupure { stroke: var(--pale); stroke-dasharray: 1 3; }
+.graphe .point { fill: var(--orange); }
+.graphe figcaption { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--doux); margin-top: 6px; }
+.graphe figcaption span { display: inline-flex; align-items: center; gap: 5px; }
+.graphe figcaption i { width: 14px; height: 3px; display: inline-block; }
+.k-reel { background: var(--craie); } .k-prevu { background: var(--bleu-clair); } .k-fourch { background: rgb(141 157 255 / .45); height: 9px !important; } .k-normale { background: repeating-linear-gradient(90deg, var(--doux) 0 2px, transparent 2px 4px); }
+.test { font-size: 12.5px; color: var(--doux); border-top: 1px solid var(--trait); padding-top: 10px; }
+
+/* --- the days ------------------------------------------------------------------------------------------- */
+.bas { position: absolute; left: var(--marge); right: var(--marge); bottom: var(--marge); height: var(--bas); padding: 12px 14px 10px; display: grid; gap: 6px; }
+.frise { display: grid; grid-template-columns: 52px 1fr; gap: 6px 12px; align-items: stretch; }
+.lecture { width: 52px; height: 62px; background: var(--orange); display: grid; place-items: center; clip-path: var(--coin); --px: 4px; }
+.lecture svg { width: 18px; height: 18px; fill: var(--nuit); }
+.jours { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; }
+.jour { width: 100%; height: 62px; display: grid; grid-template-rows: auto auto 1fr; justify-items: center; padding: 6px 2px 0; background: rgb(255 255 255 / .05); }
+.jour .sem { font-size: 11px; font-weight: 650; color: var(--pale); text-transform: capitalize; }
+.jour .num { font-size: 19px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.jour .jauge { align-self: end; width: 100%; height: calc(3px + 10px * var(--h)); background: var(--charge); transition: height .3s; }
+.jour.we { background: rgb(255 255 255 / .09); }
+.jour.actif { background: var(--craie); color: var(--nuit); }
+.jour.actif .sem { color: var(--nuit); }
+.mois { display: none; }
+.preuve { font-size: 12px; color: var(--pale); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.preuve strong { color: var(--doux); }
+
+.legende { position: absolute; left: calc(340px + 2 * var(--marge)); bottom: calc(var(--bas) + 2 * var(--marge)); list-style: none; padding: 8px 12px; display: flex; gap: 14px; font-size: 12px; color: var(--doux); --px: 3px; }
+.legende li { display: flex; align-items: center; gap: 6px; }
+.legende i { width: 11px; height: 11px; display: inline-block; }
+
+@media (max-width: 1000px) {
+  .droite { width: 320px; } .gauche { width: 300px; }
+  .legende { display: none; }
+  .preuve { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* --- what the pointer is on ----------------------------------------------------------------------------------- */
+.info { position: fixed; z-index: 10; pointer-events: none; min-width: 180px; max-width: 250px; padding: 12px 14px; display: grid; gap: 3px;
+  background: rgb(255 255 255 / .96); color: var(--nuit); clip-path: var(--coin); --px: 4px; animation: pop .16s var(--ressort) both; }
+@keyframes pop { from { transform: translateY(4px) scale(.97); opacity: 0; } }
+.info .etiquette { color: var(--bleu); }
+.info-titre { font-weight: 850; font-size: 16px; letter-spacing: -.015em; display: flex; align-items: center; gap: 8px; }
+.info-sous { font-size: 12.5px; color: #4c5577; }
+.info-chiffre { font-size: 13px; color: #4c5577; margin-top: 4px; }
+.info-chiffre b { font-size: 22px; color: var(--nuit); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.info-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+.info-badges .badge { min-width: 22px; height: 22px; font-size: 12px; }
+.info-badges .badge.rond { width: 22px; }
+.info-badges .badge.train { box-shadow: inset 0 0 0 1px #c9cde3; }
+.trait { width: 18px; height: 6px; display: inline-block; }
+.lignes path { pointer-events: stroke; cursor: help; }
+.lignes path.survol { opacity: 1; stroke-width: 3.2; }
+.salle { cursor: help; }
+.gare { transition: fill .5s ease, transform .2s var(--ressort); transform-box: fill-box; transform-origin: center; }
+.gare:hover { transform: scale(1.5); stroke: var(--craie); }
+
+/* --- the range, drawn --------------------------------------------------------------------------------------- */
+.plage { margin-top: 8px; }
+.rail { position: relative; height: 14px; background: rgb(255 255 255 / .07); }
+.rail span { position: absolute; top: 0; bottom: 0; }
+.rail .zone-q { background: rgb(141 157 255 / .45); }
+.rail .hab { width: 2px; margin-left: -1px; background: var(--doux); top: -3px; bottom: -3px; }
+.rail .med { width: 10px; margin-left: -5px; background: var(--orange); top: -2px; bottom: -2px; }
+.plage-legende { display: flex; justify-content: space-between; margin-top: 5px; font-size: 12px; color: var(--doux); font-variant-numeric: tabular-nums; }
+.plage-legende span { display: grid; white-space: nowrap; } .plage-legende span:last-child { text-align: right; } .plage-legende em { font-style: normal; font-size: 10.5px; color: var(--pale); }
+.plage-legende .mil { color: var(--orange); font-weight: 800; text-align: center; font-size: 13px; }
+.plage-note { font-size: 11.5px; color: var(--pale); display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+.plage-note i { width: 12px; height: 8px; display: inline-block; }
+.k-hab { width: 2px !important; height: 12px !important; background: var(--doux); }
+.k-zone { background: rgb(141 157 255 / .45); }
+
+/* --- the demo, step by step ---------------------------------------------------------------------------------- */
+.logo { position: relative; }
+.demo-bouton { margin-left: auto; align-self: flex-start; height: 34px; padding: 0 12px; font-size: 13px; font-weight: 800; background: var(--jaune); color: var(--nuit); clip-path: var(--coin); --px: 3px; }
+.demo { position: absolute; left: 50%; top: var(--marge); transform: translateX(-50%); width: min(460px, calc(100% - 760px)); min-width: 300px; z-index: 5;
+  display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; background: var(--craie); color: var(--nuit);
+  clip-path: var(--coin); animation: pop .3s var(--ressort) both; }
+.demo p { font-size: 14.5px; font-weight: 650; line-height: 1.3; display: grid; gap: 2px; }
+.demo .etiquette { color: var(--bleu); }
+.demo button { height: 44px; padding: 0 14px; font-weight: 800; clip-path: var(--coin); --px: 3px; }
+
+/* --- one place for every message: centred at the top of the map ---------------------------------------------- */
+.annonces { position: absolute; top: var(--marge); left: calc(340px + 2 * var(--marge)); right: calc(372px + 2 * var(--marge)); z-index: 6;
+  display: grid; justify-items: center; gap: 8px; pointer-events: none; }
+.annonces > * { pointer-events: auto; }
+.demo { position: static; transform: none; width: 100%; max-width: 460px; min-width: 0; }
+.toast { max-width: 420px; padding: 12px 18px; font-weight: 700; font-size: 14px; text-align: center; background: var(--craie); color: var(--nuit);
+  clip-path: var(--coin); --px: 4px; animation: toast 3.4s var(--ressort) both; }
+.toast.ok { background: var(--orange); }
+.toast.alerte { background: var(--nuit); color: var(--craie); box-shadow: inset 0 0 0 2px var(--craie); }
+@keyframes toast { 0% { transform: translateY(-10px); opacity: 0; } 8%, 85% { transform: none; opacity: 1; } 100% { transform: translateY(-6px); opacity: 0; } }
+
+/* --- the welcome: one story, centred ----------------------------------------------------------------------------- */
+.accueil { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 24px; background: rgb(6 10 44 / .72);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fondu .4s ease both; }
+@keyframes fondu { from { opacity: 0; } }
+.carte-accueil { width: min(560px, 100%); padding: 34px 36px 28px; display: grid; justify-items: center; text-align: center; gap: 12px;
+  background: var(--nuit-2); clip-path: var(--coin); --px: 8px; animation: monte .6s var(--ressort) both; }
+.carte-accueil h2 { font-size: 27px; font-weight: 850; letter-spacing: -.03em; line-height: 1.12; text-wrap: balance; margin-top: 4px; }
+.carte-accueil p { color: var(--doux); font-size: 16px; line-height: 1.45; text-wrap: pretty; max-width: 46ch; }
+.carte-accueil strong { color: var(--orange); }
+.carte-accueil .choix { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 10px; }
+.carte-accueil .choix button { height: 52px; font-weight: 800; font-size: 16px; clip-path: var(--coin); --px: 4px; }
+.carte-accueil .petit { font-size: 12px; color: var(--pale); margin-top: 4px; }
+
+/* --- the tram on its rail ------------------------------------------------------------------------------------------ */
+.voie { position: relative; width: 100%; height: 30px; overflow: hidden; }
+.voie::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: repeating-linear-gradient(90deg, var(--pale) 0 6px, transparent 6px 10px); opacity: .5; }
+.tram { position: absolute; bottom: 4px; left: 0; animation: roule 11s cubic-bezier(.55, 0, .45, 1) infinite; }
+/* in, a stop at the platform, out; then the rail stays empty a moment before the next one */
+@keyframes roule { 0% { left: -100px; } 38%, 52% { left: calc(50% - 42px); } 88%, 100% { left: calc(100% + 20px); } }
+.tete .voie { margin: -4px 10px 0; width: auto; }
+
+/* --- the dates, said plainly --------------------------------------------------------------------------------------- */
+.bas { height: auto; }
+.frise { grid-template-columns: 52px 1fr; }
+.frise-tete { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: 12.5px; color: var(--doux); }
+.frise-tete strong { font-size: 16px; color: var(--craie); font-weight: 800; }
+.frise-donnees { color: var(--pale); }
+.frise-cle { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--pale); }
+.frise-cle i { width: 12px; height: 4px; background: var(--charge); display: inline-block; }
+.preuve { display: none; }
+.gauche, .droite, .legende { bottom: calc(146px + 2 * var(--marge)); }
+
+
+/* --- the four families of factors --------------------------------------------------------------------------------- */
+.scenario { gap: 12px; }
+.famille { display: grid; grid-template-columns: 82px 1fr; gap: 8px; align-items: start; }
+.famille-nom { font-size: 12.5px; font-weight: 700; color: var(--doux); padding-top: 9px; }
+.puce { min-height: 34px; font-size: 13px; }

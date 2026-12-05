@@ -1,0 +1,92 @@
+/* MissTram — traveler. Loaded after minimal.css: every rule is scoped to .telephone so the operator desk is untouched. */
+
+/* --- hierarchy: header, search block, one rule between the trip and the ways ---------------------------------- */
+.telephone .v-tete { margin-bottom: 4px; }
+.telephone .v-bonsoir { font-size: 24px; }
+.telephone .ab { margin-top: 6px; }
+.telephone .filet { border: 0; border-top: 1px solid var(--trait); margin: 6px 0; }
+.telephone .pt.depart { background: none; border: 2px solid var(--encre); box-sizing: border-box; }
+.telephone .v-contexte { color: var(--encre); display: flex; align-items: center; }
+.telephone .pastille-n { background: var(--encre); }
+.telephone .evt.alerte { border-color: var(--encre); }
+
+/* --- small marks: the square that replaces the dash-glyph, the pixel arrow, the micro label ------------------- */
+.telephone .carre { display: inline-block; width: 6px; height: 6px; background: var(--encre); vertical-align: middle; margin-right: 6px; flex: none; }
+.telephone .fleche { display: inline-flex; vertical-align: middle; margin: 0 4px; }
+.telephone .fleche svg, .telephone .inverser svg, .telephone .ico svg, .telephone .demander svg { display: block; }
+.telephone .estime { font-size: 10.5px; font-weight: 550; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); }
+
+/* --- walking: one chip, nowrap, the glyph and the text on the same 24 px line -------------------------------- */
+.telephone .marche { height: 24px; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px 0 6px; flex: none; white-space: nowrap; background: var(--papier); color: var(--encre); font-size: 12px; font-weight: 650; }
+.telephone .marche svg { display: block; flex: none; }
+.telephone .marche .estime { font-size: 10px; }
+
+/* --- the option: the time is the largest thing on the card; only the best open way gets the full rank --------- */
+.telephone .v-heure { font-size: 24px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.telephone .v-heure .estime { margin-left: 6px; vertical-align: middle; }
+.telephone .rang.plein { width: 22px; height: 22px; }
+.telephone .v-option.ferme { opacity: 1; border-style: dashed; border-color: var(--pale); }
+.telephone .v-option.ferme.ouvert { border-color: var(--pale); }
+.telephone .v-option .rang { flex: none; }
+
+/* --- the detail: a step is a 24 px column, then the text on one line that never wraps inside the column ------- */
+.telephone .etapes-v li { grid-template-columns: 24px minmax(0, 1fr) auto; }
+.telephone .pastille { width: 24px; height: 24px; display: grid; place-items: center; }
+.telephone .de-a { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; display: block; font-size: 13px; }
+.telephone .de-a em.dist { display: block; font-style: normal; font-size: 12px; color: var(--gris); overflow: hidden; text-overflow: ellipsis; }
+.telephone .v-detail { justify-items: stretch; }
+.telephone .v-detail .suivre { justify-self: end; height: auto; padding: 4px 0; background: none; color: var(--bleu); font-size: 13px; font-weight: 650; }
+.telephone .suivi { display: flex; align-items: center; justify-self: stretch; }
+
+/* --- the switch between the two places: a pixel pair of arrows, not a glyph ---------------------------------- */
+.telephone .inverser { display: grid; place-items: center; }
+.telephone .inverser svg { color: currentColor; }
+
+/* --- the tabs: a 16 px icon on the grid, no box-shadow ----------------------------------------------------------- */
+.telephone .ico { height: 20px; }
+.telephone .ico-trajet i, .telephone .ico-soir i { box-shadow: none; }
+.telephone .onglets-bas button { color: var(--gris); }
+.telephone .onglets-bas button.on { color: var(--encre); }
+
+/* --- the chat: the reply card's arrow, the submit arrow --------------------------------------------------------- */
+.telephone .carte-trajet .voir { color: var(--bleu); }
+.telephone .demander button { display: grid; place-items: center; }
+
+/* --- footer and source: secondary ink, not the decorative pale --------------------------------------------------- */
+.telephone .v-pied { color: var(--gris); }
+.telephone .v-bonsoir + .v-quand { color: var(--gris); }
+
+/* --- 14 h 30 : heure de départ ou d'arrivée, chat propre, langue ------------------------------------------------ */
+.telephone .v-tete .langue { margin-left: auto; }
+.telephone .quand { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-top: 8px; }
+.telephone .segment-v { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--trait-fort); }
+.telephone .segment-v button { height: 38px; font-size: 13px; font-weight: 600; color: var(--gris); white-space: nowrap; }
+.telephone .segment-v button + button { border-left: 1px solid var(--trait-fort); }
+.telephone .segment-v button[aria-pressed="true"] { background: var(--encre); color: var(--blanc); }
+.telephone .quand input[type=time] { height: 40px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--encre); border: 1px solid var(--trait-fort); background: var(--blanc); }
+.telephone .quand input[type=time]:focus { outline: 2px solid var(--bleu); outline-offset: -1px; }
+.telephone .v-heure small { display: flex; justify-content: flex-end; align-items: center; gap: 4px; white-space: nowrap; }
+.telephone .suggestions { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -2px; padding: 0 2px 2px; }
+.telephone .suggestions::-webkit-scrollbar { display: none; }
+.telephone .suggestions button { flex: none; height: 34px; padding: 0 12px; font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--encre); border: 1px solid var(--trait-fort); background: var(--blanc); }
+.telephone .suggestions button:hover { border-color: var(--encre); }
+.telephone .demander { margin-top: 2px; }
+.telephone .chat .bulle .choix-bulle button { white-space: nowrap; }
+.telephone .v-pied .source-tag { margin-right: 6px; }
+.telephone .favoris { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-top: 8px; }
+.telephone .favoris::-webkit-scrollbar { display: none; }
+.telephone .favoris button { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--encre); border: 1px solid var(--trait-fort); background: var(--blanc); }
+.telephone .favoris button[aria-pressed="true"] { background: var(--encre); color: var(--blanc); border-color: var(--encre); }
+.telephone .favoris svg, .telephone .fav-ligne svg, .telephone .etoile svg { display: block; flex: none; }
+.telephone .favoris-liste { display: grid; gap: 0; margin: 4px 0 8px; }
+.telephone .favoris-liste .micro { font-size: 10.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); padding: 6px 0; }
+.telephone .fav-ligne { display: grid; grid-template-columns: 1fr auto; align-items: center; border-bottom: 1px solid var(--trait); }
+.telephone .fav-ligne > button:first-child { display: flex; align-items: center; gap: 10px; min-height: 48px; text-align: left; font-weight: 600; font-size: 14.5px; color: var(--encre); }
+.telephone .fav-ligne > button:first-child[disabled] { color: var(--gris); }
+.telephone .fav-ligne small { display: block; font-size: 12px; font-weight: 500; color: var(--gris); }
+.telephone .fav-ligne .changer { height: 32px; padding: 0 10px; font-size: 13px; font-weight: 650; color: var(--bleu); }
+.telephone .fav-vide { font-size: 13px; color: var(--gris); padding: 10px 0; }
+.telephone .feuille li.res { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.telephone .etoile { width: 40px; height: 40px; display: grid; place-items: center; color: var(--pale); }
+.telephone .etoile.on { color: var(--encre); }
+.telephone .favoris, .telephone .quand { flex: none; }

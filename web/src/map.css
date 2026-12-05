@@ -1,0 +1,55 @@
+/* MissTram — map. Loaded after minimal.css: rules here refine or override it for this area only. */
+
+/* La carte laisse en bas la bande de légende (32 px). */
+.carte { bottom: 32px; cursor: grab; background: var(--papier); }
+
+/* Lignes : traits fins et discrets. Pendant un scénario, les lignes non concernées s'effacent. */
+.carte .lignes path { fill: none; stroke-linecap: square; opacity: .22; transition: opacity .4s; }
+.carte .lignes path.metro { opacity: .28; }
+.carte .lignes path.coupee { opacity: .9; stroke: var(--encre); stroke-dasharray: 2 4; }
+.carte .lignes path.ecartee { opacity: .12; }
+.carte .lignes path.survol { opacity: 1; }
+
+/* Gares. Les visuels ne captent pas le pointeur : la zone .cible s'en charge. */
+.carte .point, .carte .halo, .carte .alerte, .carte .coupe, .carte .onde { pointer-events: none; }
+.carte .cible { fill: transparent; cursor: pointer; }
+.carte .coupe { fill: var(--papier); stroke: var(--encre); }
+.carte .estompe { opacity: .15; }
+
+/* Zone du lieu : contour pointillé encre, sans remplissage. */
+.carte .zone { fill: none; stroke: var(--encre); stroke-opacity: .5; stroke-dasharray: 3 5; animation: none; pointer-events: none; }
+
+/* Lieu : cadre et cœur en encre, étiquette sur pastille papier sans contour. */
+.carte .salle .cadre { fill: none; stroke: var(--encre); }
+.carte .salle .coeur { fill: var(--encre); stroke: none; }
+.carte .pastille { fill: var(--papier); stroke: none; }
+.carte text.lieu { fill: var(--encre); font-weight: 650; stroke: none; text-anchor: middle; }
+
+/* Étiquette de la gare phare. */
+.carte .nom-gare { fill: var(--encre); font-weight: 650; paint-order: stroke; stroke: var(--papier); }
+
+/* Anneau unique : encre, 3,2 s, lent. Figé si le mouvement est réduit. */
+@keyframes onde-carte {
+  from { transform: scale(1); opacity: .6; }
+  to { transform: scale(2.2); opacity: 0; }
+}
+.carte .onde { fill: none; stroke: var(--encre); transform-box: fill-box; transform-origin: center; animation: onde-carte 3.2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .carte .onde { animation: none; opacity: .5; }
+  .carte .lignes path { transition: none; }
+}
+
+/* Légende : bande blanche sous la carte, filet fin, ne recouvre plus les lignes. */
+.cle-bande {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 32px; margin: 0; padding: 0 16px; box-sizing: border-box;
+  display: flex; align-items: center; gap: 16px; list-style: none;
+  background: var(--blanc); border-top: 1px solid var(--trait);
+  font-size: 12px; color: var(--gris); white-space: nowrap;
+}
+.cle-bande span { display: inline-flex; align-items: center; gap: 6px; }
+.cle-bande .marque { width: 10px; height: 10px; display: block; flex: none; }
+.cle-bande .cle-pied { margin-left: auto; font-size: 11px; color: var(--gris); }
+
+/* Infobulle : marque et puce « estimé » sans glyphe unicode. */
+.info .marque { width: 10px; height: 10px; display: inline-block; vertical-align: -1px; margin-right: 4px; }
+.info .puce-estime { font-size: 10.5px; color: var(--gris); border: 1px solid var(--trait-fort); padding: 0 5px; margin-left: 4px; }

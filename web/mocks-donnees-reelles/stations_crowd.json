@@ -1,0 +1,12101 @@
+[
+ {
+  "station_id": "412687",
+  "name": "Pernety",
+  "lat": 48.83423,
+  "lon": 2.31862,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 0.99,
+   "q90": 1.26
+  },
+  "entries_hour": {
+   "q10": 188,
+   "q50": 224,
+   "q90": 249
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "412697",
+  "name": "Noisy-Le-Grand",
+  "lat": 48.84084,
+  "lon": 2.5499,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 0.95,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 337,
+   "q50": 383,
+   "q90": 422
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "412992",
+  "name": "Boucicaut",
+  "lat": 48.84109,
+  "lon": 2.28795,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 0.98,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 170,
+   "q50": 196,
+   "q90": 215
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "415852",
+  "name": "Hotel De Ville",
+  "lat": 48.85746,
+  "lon": 2.35129,
+  "ratio_to_normal": {
+   "q10": 0.75,
+   "q50": 0.92,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 1348,
+   "q50": 1662,
+   "q90": 1942
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "422067",
+  "name": "Val D Or",
+  "lat": 48.85607,
+  "lon": 2.2166,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 1.02,
+   "q90": 1.19
+  },
+  "entries_hour": {
+   "q10": 38,
+   "q50": 46,
+   "q90": 54
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "422420",
+  "name": "Viroflay Rd",
+  "lat": 48.80559,
+  "lon": 2.16837,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 1.18,
+   "q90": 1.43
+  },
+  "entries_hour": {
+   "q10": 15,
+   "q50": 21,
+   "q90": 26
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "422776",
+  "name": "Essonnes Robins",
+  "lat": 48.60556,
+  "lon": 2.46246,
+  "ratio_to_normal": {
+   "q10": 0.37,
+   "q50": 0.9,
+   "q90": 1.27
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 5,
+   "q90": 7
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "424296",
+  "name": "Villiers Neauph",
+  "lat": 48.81533,
+  "lon": 1.8775,
+  "ratio_to_normal": {
+   "q10": 0.83,
+   "q50": 0.98,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 3,
+   "q50": 4,
+   "q90": 4
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "424396",
+  "name": "Ivry Sur Seine",
+  "lat": 48.81399,
+  "lon": 2.39169,
+  "ratio_to_normal": {
+   "q10": 0.48,
+   "q50": 0.82,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 28,
+   "q50": 49,
+   "q90": 63
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "425779",
+  "name": "Les Sablons",
+  "lat": 48.88102,
+  "lon": 2.27224,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.93,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 248,
+   "q50": 296,
+   "q90": 359
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "426083",
+  "name": "Stains Cerisaie",
+  "lat": 48.95473,
+  "lon": 2.3918,
+  "ratio_to_normal": {
+   "q10": 0.68,
+   "q50": 0.96,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 39,
+   "q50": 54,
+   "q90": 66
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "426093",
+  "name": "Dugny Courneuve",
+  "lat": 48.94393,
+  "lon": 2.41112,
+  "ratio_to_normal": {
+   "q10": 0.32,
+   "q50": 0.8,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 9,
+   "q50": 23,
+   "q90": 33
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "426280",
+  "name": "Rosny Bois.P",
+  "lat": 48.88264,
+  "lon": 2.48086,
+  "ratio_to_normal": {
+   "q10": 0.94,
+   "q50": 1.05,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 359,
+   "q50": 401,
+   "q90": 430
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "427230",
+  "name": "Robinson",
+  "lat": 48.78024,
+  "lon": 2.28143,
+  "ratio_to_normal": {
+   "q10": 0.41,
+   "q50": 0.79,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 27,
+   "q50": 51,
+   "q90": 67
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "461505",
+  "name": "Chatillon-Mon.",
+  "lat": 48.81067,
+  "lon": 2.30102,
+  "ratio_to_normal": {
+   "q10": 0.75,
+   "q50": 1.0,
+   "q90": 1.27
+  },
+  "entries_hour": {
+   "q10": 247,
+   "q50": 288,
+   "q90": 318
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "462934",
+  "name": "Ozoir La Ferrie",
+  "lat": 48.77078,
+  "lon": 2.69025,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.84,
+   "q90": 0.94
+  },
+  "entries_hour": {
+   "q10": 7,
+   "q50": 8,
+   "q90": 9
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "463564",
+  "name": "Bastille",
+  "lat": 48.85296,
+  "lon": 2.36897,
+  "ratio_to_normal": {
+   "q10": 0.9,
+   "q50": 1.06,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 2250,
+   "q50": 2640,
+   "q90": 2934
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "463754",
+  "name": "Sevres Rg",
+  "lat": 48.82122,
+  "lon": 2.21486,
+  "ratio_to_normal": {
+   "q10": 0.66,
+   "q50": 0.91,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 16,
+   "q50": 22,
+   "q90": 27
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "463843",
+  "name": "Triel Sur Seine",
+  "lat": 48.98107,
+  "lon": 2.00593,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 1.24,
+   "q90": 1.64
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 2,
+   "q90": 2
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "463850",
+  "name": "Trappes",
+  "lat": 48.7748,
+  "lon": 2.00657,
+  "ratio_to_normal": {
+   "q10": 0.45,
+   "q50": 0.8,
+   "q90": 1.14
+  },
+  "entries_hour": {
+   "q10": 10,
+   "q50": 18,
+   "q90": 26
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "473829",
+  "name": "Bir-Hakeim",
+  "lat": 48.85394,
+  "lon": 2.28933,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.96,
+   "q90": 1.14
+  },
+  "entries_hour": {
+   "q10": 1279,
+   "q50": 1577,
+   "q90": 1861
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "474149",
+  "name": "Chateau-Landon",
+  "lat": 48.87844,
+  "lon": 2.36197,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.9,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 50,
+   "q50": 59,
+   "q90": 68
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "474150",
+  "name": "La Muette",
+  "lat": 48.85805,
+  "lon": 2.27415,
+  "ratio_to_normal": {
+   "q10": 0.9,
+   "q50": 1.05,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 242,
+   "q50": 282,
+   "q90": 311
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "474152",
+  "name": "Porte Dauphine",
+  "lat": 48.87076,
+  "lon": 2.27564,
+  "ratio_to_normal": {
+   "q10": 0.75,
+   "q50": 0.87,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 113,
+   "q50": 131,
+   "q90": 157
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "478505",
+  "name": "Juvisy",
+  "lat": 48.68967,
+  "lon": 2.38334,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.94,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 283,
+   "q50": 330,
+   "q90": 385
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "478733",
+  "name": "Magenta",
+  "lat": 48.88078,
+  "lon": 2.35873,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 1.05,
+   "q90": 1.25
+  },
+  "entries_hour": {
+   "q10": 890,
+   "q50": 1148,
+   "q90": 1373
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "478855",
+  "name": "Etampes",
+  "lat": 48.43692,
+  "lon": 2.15953,
+  "ratio_to_normal": {
+   "q10": 0.6,
+   "q50": 0.85,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 11,
+   "q50": 15,
+   "q90": 20
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "478860",
+  "name": "Villejuif Gustave Ro",
+  "lat": 48.79305,
+  "lon": 2.34937,
+  "ratio_to_normal": {
+   "q10": 0.9,
+   "q50": 1.05,
+   "q90": 1.2
+  },
+  "entries_hour": {
+   "q10": 94,
+   "q50": 109,
+   "q90": 124
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "478883",
+  "name": "Porte D.Clign.",
+  "lat": 48.89772,
+  "lon": 2.34496,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.97,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 124,
+   "q50": 174,
+   "q90": 205
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "478885",
+  "name": "Le Peletier",
+  "lat": 48.87497,
+  "lon": 2.34058,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 0.98,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 285,
+   "q50": 328,
+   "q90": 362
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "478926",
+  "name": "Auber",
+  "lat": 48.87216,
+  "lon": 2.32993,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.06,
+   "q90": 1.25
+  },
+  "entries_hour": {
+   "q10": 662,
+   "q50": 798,
+   "q90": 935
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "479068",
+  "name": "Etienne Marcel",
+  "lat": 48.86397,
+  "lon": 2.34962,
+  "ratio_to_normal": {
+   "q10": 0.86,
+   "q50": 1.04,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 407,
+   "q50": 491,
+   "q90": 548
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "479928",
+  "name": "Buzenval",
+  "lat": 48.85198,
+  "lon": 2.40193,
+  "ratio_to_normal": {
+   "q10": 0.91,
+   "q50": 1.02,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 116,
+   "q50": 131,
+   "q90": 142
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "482368",
+  "name": "Havr.Caumartin",
+  "lat": 48.87361,
+  "lon": 2.32762,
+  "ratio_to_normal": {
+   "q10": 0.94,
+   "q50": 1.09,
+   "q90": 1.24
+  },
+  "entries_hour": {
+   "q10": 462,
+   "q50": 535,
+   "q90": 614
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "483315",
+  "name": "Lucie Aubrac",
+  "lat": 48.80363,
+  "lon": 2.31805,
+  "ratio_to_normal": {
+   "q10": 0.89,
+   "q50": 1.15,
+   "q90": 1.43
+  },
+  "entries_hour": {
+   "q10": 119,
+   "q50": 155,
+   "q90": 192
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "488087",
+  "name": "Nanterre La Folie Rer E",
+  "lat": 48.89759,
+  "lon": 2.22374,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.94,
+   "q90": 1.33
+  },
+  "entries_hour": {
+   "q10": 68,
+   "q50": 91,
+   "q90": 129
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "490779",
+  "name": "S. Gainsbourg",
+  "lat": 48.88132,
+  "lon": 2.42719,
+  "ratio_to_normal": {
+   "q10": 0.87,
+   "q50": 0.96,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 92,
+   "q50": 101,
+   "q90": 108
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "490782",
+  "name": "La Dhuys",
+  "lat": 48.87799,
+  "lon": 2.46547,
+  "ratio_to_normal": {
+   "q10": 0.87,
+   "q50": 0.98,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 108,
+   "q50": 120,
+   "q90": 130
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "490783",
+  "name": "Cot. Beauclair",
+  "lat": 48.88224,
+  "lon": 2.46736,
+  "ratio_to_normal": {
+   "q10": 0.9,
+   "q50": 1.06,
+   "q90": 1.2
+  },
+  "entries_hour": {
+   "q10": 47,
+   "q50": 55,
+   "q90": 63
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "490784",
+  "name": "Saint Denis Pleyel",
+  "lat": 48.91747,
+  "lon": 2.34654,
+  "ratio_to_normal": {
+   "q10": 0.46,
+   "q50": 0.7,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 104,
+   "q50": 157,
+   "q90": 233
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59403",
+  "name": "Angerville",
+  "lat": 48.3113,
+  "lon": 2.00353,
+  "ratio_to_normal": {
+   "q10": 0.49,
+   "q50": 0.88,
+   "q90": 1.22
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 4
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59420",
+  "name": "Boigneville",
+  "lat": 48.34166,
+  "lon": 2.37882,
+  "ratio_to_normal": {
+   "q10": 0.64,
+   "q50": 0.89,
+   "q90": 1.18
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 4
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59470",
+  "name": "Maisse",
+  "lat": 48.39364,
+  "lon": 2.39341,
+  "ratio_to_normal": {
+   "q10": 0.58,
+   "q50": 0.85,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 4,
+   "q50": 5,
+   "q90": 7
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59531",
+  "name": "St Martin",
+  "lat": 48.42736,
+  "lon": 2.14525,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 1.04,
+   "q90": 1.26
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59565",
+  "name": "Boutigny",
+  "lat": 48.43449,
+  "lon": 2.37667,
+  "ratio_to_normal": {
+   "q10": 0.57,
+   "q50": 0.84,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 3,
+   "q50": 5,
+   "q90": 6
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59661",
+  "name": "Ferte Alais",
+  "lat": 48.48551,
+  "lon": 2.35219,
+  "ratio_to_normal": {
+   "q10": 0.42,
+   "q50": 0.61,
+   "q90": 0.78
+  },
+  "entries_hour": {
+   "q10": 7,
+   "q50": 10,
+   "q90": 12
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59678",
+  "name": "Etrechy",
+  "lat": 48.49364,
+  "lon": 2.19458,
+  "ratio_to_normal": {
+   "q10": 0.68,
+   "q50": 0.94,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59734",
+  "name": "Chamarande",
+  "lat": 48.51425,
+  "lon": 2.21552,
+  "ratio_to_normal": {
+   "q10": 0.3,
+   "q50": 0.69,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59761",
+  "name": "Lardy",
+  "lat": 48.5204,
+  "lon": 2.25474,
+  "ratio_to_normal": {
+   "q10": 0.54,
+   "q50": 0.86,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 2
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59825",
+  "name": "Ballancourt",
+  "lat": 48.5315,
+  "lon": 2.37052,
+  "ratio_to_normal": {
+   "q10": 0.63,
+   "q50": 0.83,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59830",
+  "name": "Bouray",
+  "lat": 48.53289,
+  "lon": 2.29008,
+  "ratio_to_normal": {
+   "q10": 0.64,
+   "q50": 0.86,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 3,
+   "q50": 4,
+   "q90": 5
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59836",
+  "name": "Dourdan",
+  "lat": 48.53373,
+  "lon": 2.00877,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 1.05,
+   "q90": 1.28
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 2,
+   "q90": 3
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59842",
+  "name": "Sermaise",
+  "lat": 48.53581,
+  "lon": 2.06938,
+  "ratio_to_normal": {
+   "q10": 0.54,
+   "q50": 1.0,
+   "q90": 1.49
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 2,
+   "q90": 3
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59843",
+  "name": "Dourdan La Fore",
+  "lat": 48.53562,
+  "lon": 1.9959,
+  "ratio_to_normal": {
+   "q10": 0.29,
+   "q50": 1.29,
+   "q90": 3.43
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59882",
+  "name": "St Cheron",
+  "lat": 48.55093,
+  "lon": 2.12494,
+  "ratio_to_normal": {
+   "q10": 0.65,
+   "q50": 0.98,
+   "q90": 1.18
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59940",
+  "name": "Breuillet Villa",
+  "lat": 48.56433,
+  "lon": 2.17038,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.95,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59948",
+  "name": "Marolles",
+  "lat": 48.56559,
+  "lon": 2.29092,
+  "ratio_to_normal": {
+   "q10": 0.62,
+   "q50": 0.87,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 3
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59953",
+  "name": "Coudray Montcea",
+  "lat": 48.56612,
+  "lon": 2.49271,
+  "ratio_to_normal": {
+   "q10": 0.19,
+   "q50": 0.74,
+   "q90": 1.23
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 2,
+   "q90": 3
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "59984",
+  "name": "Mennecy",
+  "lat": 48.5706,
+  "lon": 2.4321,
+  "ratio_to_normal": {
+   "q10": 0.67,
+   "q50": 0.85,
+   "q90": 0.99
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 3
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60028",
+  "name": "Breuillet Bruye",
+  "lat": 48.57751,
+  "lon": 2.19206,
+  "ratio_to_normal": {
+   "q10": 0.59,
+   "q50": 0.9,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60052",
+  "name": "Egly",
+  "lat": 48.58272,
+  "lon": 2.22345,
+  "ratio_to_normal": {
+   "q10": 0.51,
+   "q50": 0.85,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60072",
+  "name": "Arpajon",
+  "lat": 48.58601,
+  "lon": 2.24107,
+  "ratio_to_normal": {
+   "q10": 0.67,
+   "q50": 0.98,
+   "q90": 1.2
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 4
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60084",
+  "name": "Moulin Galant",
+  "lat": 48.58715,
+  "lon": 2.47349,
+  "ratio_to_normal": {
+   "q10": 0.6,
+   "q50": 0.82,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60115",
+  "name": "Norville St Ger",
+  "lat": 48.59112,
+  "lon": 2.26621,
+  "ratio_to_normal": {
+   "q10": 0.6,
+   "q50": 0.94,
+   "q90": 1.21
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 2
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60124",
+  "name": "Villabe",
+  "lat": 48.59281,
+  "lon": 2.46155,
+  "ratio_to_normal": {
+   "q10": 0.09,
+   "q50": 0.69,
+   "q90": 1.26
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 3,
+   "q90": 5
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60247",
+  "name": "Bretigny",
+  "lat": 48.60674,
+  "lon": 2.30206,
+  "ratio_to_normal": {
+   "q10": 0.48,
+   "q50": 0.77,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 7,
+   "q50": 12,
+   "q90": 16
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60309",
+  "name": "Corbeil Essonne",
+  "lat": 48.61343,
+  "lon": 2.47293,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.92,
+   "q90": 1.0
+  },
+  "entries_hour": {
+   "q10": 50,
+   "q50": 57,
+   "q90": 62
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60422",
+  "name": "Bras De Fer",
+  "lat": 48.62333,
+  "lon": 2.45141,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 0.9,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 28,
+   "q50": 35,
+   "q90": 43
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60450",
+  "name": "Evry Courcouron",
+  "lat": 48.62529,
+  "lon": 2.42888,
+  "ratio_to_normal": {
+   "q10": 0.74,
+   "q50": 0.86,
+   "q90": 0.97
+  },
+  "entries_hour": {
+   "q10": 167,
+   "q50": 194,
+   "q90": 219
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60454",
+  "name": "Gazeran",
+  "lat": 48.62604,
+  "lon": 1.77325,
+  "ratio_to_normal": {
+   "q10": 0.55,
+   "q50": 0.98,
+   "q90": 1.27
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60522",
+  "name": "Evry",
+  "lat": 48.63427,
+  "lon": 2.45257,
+  "ratio_to_normal": {
+   "q10": 0.6,
+   "q50": 0.81,
+   "q90": 0.96
+  },
+  "entries_hour": {
+   "q10": 8,
+   "q50": 11,
+   "q90": 13
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60536",
+  "name": "St Michel Orge",
+  "lat": 48.63588,
+  "lon": 2.30683,
+  "ratio_to_normal": {
+   "q10": 0.68,
+   "q50": 0.91,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 15,
+   "q50": 20,
+   "q90": 24
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60542",
+  "name": "Orangis",
+  "lat": 48.63635,
+  "lon": 2.4078,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 0.85,
+   "q90": 0.96
+  },
+  "entries_hour": {
+   "q10": 21,
+   "q50": 24,
+   "q90": 27
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60665",
+  "name": "Rambouillet",
+  "lat": 48.64422,
+  "lon": 1.83294,
+  "ratio_to_normal": {
+   "q10": 0.47,
+   "q50": 0.97,
+   "q90": 1.25
+  },
+  "entries_hour": {
+   "q10": 8,
+   "q50": 17,
+   "q90": 22
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60785",
+  "name": "Ste Genevieve",
+  "lat": 48.65281,
+  "lon": 2.31274,
+  "ratio_to_normal": {
+   "q10": 0.63,
+   "q50": 0.89,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 14,
+   "q50": 20,
+   "q90": 25
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60797",
+  "name": "Grigny Centre",
+  "lat": 48.65485,
+  "lon": 2.39678,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.92,
+   "q90": 1.0
+  },
+  "entries_hour": {
+   "q10": 103,
+   "q50": 115,
+   "q90": 125
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60839",
+  "name": "Ris Orangis",
+  "lat": 48.65898,
+  "lon": 2.41521,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.84,
+   "q90": 0.97
+  },
+  "entries_hour": {
+   "q10": 5,
+   "q50": 6,
+   "q90": 7
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60915",
+  "name": "Epinay Sur Orge",
+  "lat": 48.67006,
+  "lon": 2.33399,
+  "ratio_to_normal": {
+   "q10": 0.59,
+   "q50": 0.93,
+   "q90": 1.18
+  },
+  "entries_hour": {
+   "q10": 26,
+   "q50": 42,
+   "q90": 53
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60981",
+  "name": "Viry Chatillon",
+  "lat": 48.67609,
+  "lon": 2.38678,
+  "ratio_to_normal": {
+   "q10": 0.71,
+   "q50": 0.85,
+   "q90": 0.98
+  },
+  "entries_hour": {
+   "q10": 38,
+   "q50": 46,
+   "q90": 52
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "60987",
+  "name": "Savigny Sur Org",
+  "lat": 48.67645,
+  "lon": 2.35248,
+  "ratio_to_normal": {
+   "q10": 0.6,
+   "q50": 0.87,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 23,
+   "q50": 32,
+   "q90": 39
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61094",
+  "name": "Souppes Chateau",
+  "lat": 48.18094,
+  "lon": 2.73625,
+  "ratio_to_normal": {
+   "q10": 0.61,
+   "q50": 0.86,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 4
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61145",
+  "name": "Bagneaux Sur L",
+  "lat": 48.22955,
+  "lon": 2.70394,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 1.01,
+   "q90": 1.29
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61218",
+  "name": "Nemours St Pier",
+  "lat": 48.26776,
+  "lon": 2.68565,
+  "ratio_to_normal": {
+   "q10": 0.65,
+   "q50": 0.88,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 4,
+   "q50": 5,
+   "q90": 6
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61318",
+  "name": "Bourron Marlott",
+  "lat": 48.33268,
+  "lon": 2.69248,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.86,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 2,
+   "q90": 2
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61327",
+  "name": "Montigny Sur L",
+  "lat": 48.33648,
+  "lon": 2.738,
+  "ratio_to_normal": {
+   "q10": 0.46,
+   "q50": 0.78,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 2,
+   "q90": 3
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61410",
+  "name": "Moret Veneux",
+  "lat": 48.3786,
+  "lon": 2.79931,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 1.02,
+   "q90": 1.25
+  },
+  "entries_hour": {
+   "q10": 15,
+   "q50": 22,
+   "q90": 27
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61412",
+  "name": "Grande Paroisse",
+  "lat": 48.37864,
+  "lon": 2.89638,
+  "ratio_to_normal": {
+   "q10": 0.61,
+   "q50": 1.02,
+   "q90": 1.36
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 2,
+   "q90": 3
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61414",
+  "name": "Montereau",
+  "lat": 48.37953,
+  "lon": 2.94252,
+  "ratio_to_normal": {
+   "q10": 0.73,
+   "q50": 0.85,
+   "q90": 0.95
+  },
+  "entries_hour": {
+   "q10": 12,
+   "q50": 14,
+   "q90": 15
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61423",
+  "name": "St Mammes",
+  "lat": 48.38269,
+  "lon": 2.81658,
+  "ratio_to_normal": {
+   "q10": 0.65,
+   "q50": 0.91,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 4
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61480",
+  "name": "Thomery",
+  "lat": 48.39431,
+  "lon": 2.76403,
+  "ratio_to_normal": {
+   "q10": 0.66,
+   "q50": 0.89,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61537",
+  "name": "Champagne Seine",
+  "lat": 48.40728,
+  "lon": 2.79892,
+  "ratio_to_normal": {
+   "q10": 0.48,
+   "q50": 0.84,
+   "q90": 1.2
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 2,
+   "q90": 3
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61579",
+  "name": "Fontainebleau",
+  "lat": 48.41638,
+  "lon": 2.72666,
+  "ratio_to_normal": {
+   "q10": 0.66,
+   "q50": 0.83,
+   "q90": 0.98
+  },
+  "entries_hour": {
+   "q10": 24,
+   "q50": 30,
+   "q90": 36
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61630",
+  "name": "Vulaines Sur Se",
+  "lat": 48.4305,
+  "lon": 2.753,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 1.2,
+   "q90": 1.53
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 2,
+   "q90": 3
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61658",
+  "name": "Hericy",
+  "lat": 48.44267,
+  "lon": 2.76072,
+  "ratio_to_normal": {
+   "q10": 0.55,
+   "q50": 0.97,
+   "q90": 1.29
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 2,
+   "q90": 3
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61727",
+  "name": "Bois Le Roi",
+  "lat": 48.47552,
+  "lon": 2.69203,
+  "ratio_to_normal": {
+   "q10": 0.75,
+   "q50": 0.98,
+   "q90": 1.18
+  },
+  "entries_hour": {
+   "q10": 9,
+   "q50": 12,
+   "q90": 14
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61826",
+  "name": "Livry Sur Seine",
+  "lat": 48.51027,
+  "lon": 2.67897,
+  "ratio_to_normal": {
+   "q10": 0.5,
+   "q50": 0.91,
+   "q90": 1.26
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61858",
+  "name": "Longueville",
+  "lat": 48.51375,
+  "lon": 3.25003,
+  "ratio_to_normal": {
+   "q10": 0.87,
+   "q50": 1.01,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61926",
+  "name": "Melun Gare",
+  "lat": 48.52724,
+  "lon": 2.65499,
+  "ratio_to_normal": {
+   "q10": 0.79,
+   "q50": 0.92,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 209,
+   "q50": 242,
+   "q90": 278
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61943",
+  "name": "Boissise Le Roi",
+  "lat": 48.52975,
+  "lon": 2.57207,
+  "ratio_to_normal": {
+   "q10": 0.0,
+   "q50": 0.59,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61961",
+  "name": "Ste Colombe",
+  "lat": 48.52915,
+  "lon": 3.25537,
+  "ratio_to_normal": {
+   "q10": 0.45,
+   "q50": 0.73,
+   "q90": 0.98
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "61976",
+  "name": "Ponthierry",
+  "lat": 48.53514,
+  "lon": 2.54435,
+  "ratio_to_normal": {
+   "q10": 0.29,
+   "q50": 0.74,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 3,
+   "q50": 8,
+   "q90": 13
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62003",
+  "name": "Mee",
+  "lat": 48.53878,
+  "lon": 2.62552,
+  "ratio_to_normal": {
+   "q10": 0.58,
+   "q50": 0.85,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 23,
+   "q50": 34,
+   "q90": 41
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62064",
+  "name": "Champbenoist",
+  "lat": 48.5453,
+  "lon": 3.28668,
+  "ratio_to_normal": {
+   "q10": 0.71,
+   "q50": 0.93,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62139",
+  "name": "Provins",
+  "lat": 48.55543,
+  "lon": 3.3018,
+  "ratio_to_normal": {
+   "q10": 0.48,
+   "q50": 0.75,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62168",
+  "name": "Nangis",
+  "lat": 48.56195,
+  "lon": 3.01201,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.93,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 5,
+   "q50": 6,
+   "q90": 7
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62172",
+  "name": "St Fargeau",
+  "lat": 48.56507,
+  "lon": 2.54261,
+  "ratio_to_normal": {
+   "q10": 0.87,
+   "q50": 1.07,
+   "q90": 1.23
+  },
+  "entries_hour": {
+   "q10": 19,
+   "q50": 23,
+   "q90": 27
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62176",
+  "name": "Cesson",
+  "lat": 48.56495,
+  "lon": 2.59455,
+  "ratio_to_normal": {
+   "q10": 0.41,
+   "q50": 0.72,
+   "q90": 0.91
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 4,
+   "q90": 5
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62290",
+  "name": "Savigny Le Temp",
+  "lat": 48.59556,
+  "lon": 2.58395,
+  "ratio_to_normal": {
+   "q10": 0.57,
+   "q50": 0.83,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 28,
+   "q50": 41,
+   "q90": 51
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62351",
+  "name": "Mormant",
+  "lat": 48.61402,
+  "lon": 2.88825,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.89,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 2,
+   "q90": 2
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62412",
+  "name": "Lieusaint-Moiss",
+  "lat": 48.62838,
+  "lon": 2.56958,
+  "ratio_to_normal": {
+   "q10": 0.61,
+   "q50": 0.82,
+   "q90": 0.99
+  },
+  "entries_hour": {
+   "q10": 56,
+   "q50": 75,
+   "q90": 91
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62471",
+  "name": "Verneuil Etang",
+  "lat": 48.64437,
+  "lon": 2.82517,
+  "ratio_to_normal": {
+   "q10": 0.66,
+   "q50": 0.9,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 4
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62558",
+  "name": "Combs La Ville",
+  "lat": 48.6679,
+  "lon": 2.54755,
+  "ratio_to_normal": {
+   "q10": 0.64,
+   "q50": 0.91,
+   "q90": 1.18
+  },
+  "entries_hour": {
+   "q10": 27,
+   "q50": 38,
+   "q90": 49
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62596",
+  "name": "Boussy St Antoi",
+  "lat": 48.68102,
+  "lon": 2.53313,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.88,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 33,
+   "q50": 42,
+   "q90": 49
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62804",
+  "name": "Perray",
+  "lat": 48.6931,
+  "lon": 1.85659,
+  "ratio_to_normal": {
+   "q10": 0.6,
+   "q50": 0.88,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 2,
+   "q90": 2
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62825",
+  "name": "La Hacquiniere",
+  "lat": 48.69526,
+  "lon": 2.15164,
+  "ratio_to_normal": {
+   "q10": 0.63,
+   "q50": 0.82,
+   "q90": 0.98
+  },
+  "entries_hour": {
+   "q10": 6,
+   "q50": 8,
+   "q90": 9
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62851",
+  "name": "Bures-S-Yvette",
+  "lat": 48.69625,
+  "lon": 2.16438,
+  "ratio_to_normal": {
+   "q10": 0.56,
+   "q50": 0.77,
+   "q90": 0.99
+  },
+  "entries_hour": {
+   "q10": 11,
+   "q50": 15,
+   "q90": 19
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62890",
+  "name": "Gif-S-Yvette",
+  "lat": 48.6982,
+  "lon": 2.13657,
+  "ratio_to_normal": {
+   "q10": 0.64,
+   "q50": 0.86,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 13,
+   "q50": 18,
+   "q90": 22
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62892",
+  "name": "Orsay-Ville",
+  "lat": 48.69751,
+  "lon": 2.18105,
+  "ratio_to_normal": {
+   "q10": 0.61,
+   "q50": 0.81,
+   "q90": 0.96
+  },
+  "entries_hour": {
+   "q10": 41,
+   "q50": 55,
+   "q90": 65
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62951",
+  "name": "Courcelle-S-Yv",
+  "lat": 48.70122,
+  "lon": 2.09798,
+  "ratio_to_normal": {
+   "q10": 0.52,
+   "q50": 0.76,
+   "q90": 0.95
+  },
+  "entries_hour": {
+   "q10": 7,
+   "q50": 10,
+   "q90": 13
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "62978",
+  "name": "St-Remy-Les-Ch",
+  "lat": 48.70275,
+  "lon": 2.07124,
+  "ratio_to_normal": {
+   "q10": 0.44,
+   "q50": 0.73,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 15,
+   "q50": 24,
+   "q90": 34
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63025",
+  "name": "Le Guichet",
+  "lat": 48.7054,
+  "lon": 2.19273,
+  "ratio_to_normal": {
+   "q10": 0.55,
+   "q50": 0.77,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 16,
+   "q50": 23,
+   "q90": 31
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63029",
+  "name": "Lozere",
+  "lat": 48.70597,
+  "lon": 2.21226,
+  "ratio_to_normal": {
+   "q10": 0.61,
+   "q50": 0.84,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 12,
+   "q50": 16,
+   "q90": 21
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63044",
+  "name": "Yerres",
+  "lat": 48.70661,
+  "lon": 2.48424,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.9,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 30,
+   "q50": 39,
+   "q90": 45
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63067",
+  "name": "Palaiseau-Vil.",
+  "lat": 48.70814,
+  "lon": 2.23731,
+  "ratio_to_normal": {
+   "q10": 0.6,
+   "q50": 0.82,
+   "q90": 1.0
+  },
+  "entries_hour": {
+   "q10": 17,
+   "q50": 24,
+   "q90": 29
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63071",
+  "name": "Vigneux",
+  "lat": 48.70812,
+  "lon": 2.41387,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.93,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 77,
+   "q50": 91,
+   "q90": 113
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63072",
+  "name": "Montgeron",
+  "lat": 48.70824,
+  "lon": 2.46228,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.9,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 37,
+   "q50": 47,
+   "q90": 55
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63134",
+  "name": "Athis Mons",
+  "lat": 48.71263,
+  "lon": 2.40363,
+  "ratio_to_normal": {
+   "q10": 0.41,
+   "q50": 0.79,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 4,
+   "q90": 5
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63175",
+  "name": "Palaiseau",
+  "lat": 48.71695,
+  "lon": 2.24567,
+  "ratio_to_normal": {
+   "q10": 0.6,
+   "q50": 0.84,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 23,
+   "q50": 32,
+   "q90": 39
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63240",
+  "name": "Essarts Le Roi",
+  "lat": 48.72192,
+  "lon": 1.89,
+  "ratio_to_normal": {
+   "q10": 0.3,
+   "q50": 0.74,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 3,
+   "q90": 4
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63244",
+  "name": "Massy-Palais.",
+  "lat": 48.72542,
+  "lon": 2.25854,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.96,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 660,
+   "q50": 774,
+   "q90": 893
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63320",
+  "name": "Massy-Verrier.",
+  "lat": 48.73489,
+  "lon": 2.274,
+  "ratio_to_normal": {
+   "q10": 0.73,
+   "q50": 0.9,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 18,
+   "q50": 22,
+   "q90": 26
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63352",
+  "name": "Igny",
+  "lat": 48.74085,
+  "lon": 2.23084,
+  "ratio_to_normal": {
+   "q10": 0.18,
+   "q50": 0.58,
+   "q90": 0.83
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63369",
+  "name": "Coignieres",
+  "lat": 48.74348,
+  "lon": 1.92104,
+  "ratio_to_normal": {
+   "q10": 0.6,
+   "q50": 0.88,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 4,
+   "q50": 5,
+   "q90": 6
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63404",
+  "name": "Bievres",
+  "lat": 48.75102,
+  "lon": 2.21586,
+  "ratio_to_normal": {
+   "q10": 0.92,
+   "q50": 1.84,
+   "q90": 2.65
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63426",
+  "name": "Verriere",
+  "lat": 48.75519,
+  "lon": 1.94305,
+  "ratio_to_normal": {
+   "q10": 0.75,
+   "q50": 0.92,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 48,
+   "q50": 58,
+   "q90": 68
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63454",
+  "name": "Vauboyen",
+  "lat": 48.75884,
+  "lon": 2.19301,
+  "ratio_to_normal": {
+   "q10": 0.52,
+   "q50": 0.83,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63523",
+  "name": "Jouy En Josas",
+  "lat": 48.76478,
+  "lon": 2.16395,
+  "ratio_to_normal": {
+   "q10": 0.68,
+   "q50": 1.01,
+   "q90": 1.27
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 2,
+   "q90": 3
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63594",
+  "name": "Petit Jouy",
+  "lat": 48.77163,
+  "lon": 2.14697,
+  "ratio_to_normal": {
+   "q10": 0.4,
+   "q50": 0.77,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 4,
+   "q90": 5
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63812",
+  "name": "St Quentin Yve",
+  "lat": 48.78739,
+  "lon": 2.04462,
+  "ratio_to_normal": {
+   "q10": 0.61,
+   "q50": 0.79,
+   "q90": 0.94
+  },
+  "entries_hour": {
+   "q10": 106,
+   "q50": 137,
+   "q90": 164
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63880",
+  "name": "Versailles Ch",
+  "lat": 48.79514,
+  "lon": 2.13516,
+  "ratio_to_normal": {
+   "q10": 0.68,
+   "q50": 0.92,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 259,
+   "q50": 349,
+   "q90": 430
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63886",
+  "name": "Porchefontaine",
+  "lat": 48.79653,
+  "lon": 2.15238,
+  "ratio_to_normal": {
+   "q10": 0.74,
+   "q50": 1.05,
+   "q90": 1.31
+  },
+  "entries_hour": {
+   "q10": 9,
+   "q50": 13,
+   "q90": 16
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63893",
+  "name": "Houdan",
+  "lat": 48.79603,
+  "lon": 1.6027,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.95,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 6,
+   "q50": 8,
+   "q90": 10
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63923",
+  "name": "Viroflay Rg",
+  "lat": 48.80084,
+  "lon": 2.17125,
+  "ratio_to_normal": {
+   "q10": 0.74,
+   "q50": 0.91,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 51,
+   "q50": 63,
+   "q90": 76
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63955",
+  "name": "Montfort L Amau",
+  "lat": 48.8026,
+  "lon": 1.81647,
+  "ratio_to_normal": {
+   "q10": 0.74,
+   "q50": 1.0,
+   "q90": 1.2
+  },
+  "entries_hour": {
+   "q10": 4,
+   "q50": 5,
+   "q90": 6
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63989",
+  "name": "Montreuil",
+  "lat": 48.80594,
+  "lon": 2.15299,
+  "ratio_to_normal": {
+   "q10": 0.79,
+   "q50": 1.05,
+   "q90": 1.25
+  },
+  "entries_hour": {
+   "q10": 19,
+   "q50": 25,
+   "q90": 30
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "63999",
+  "name": "Fontenay Fleury",
+  "lat": 48.80725,
+  "lon": 2.04052,
+  "ratio_to_normal": {
+   "q10": 0.71,
+   "q50": 0.89,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 9,
+   "q50": 11,
+   "q90": 13
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64021",
+  "name": "Versailles Rd",
+  "lat": 48.80948,
+  "lon": 2.13509,
+  "ratio_to_normal": {
+   "q10": 0.75,
+   "q50": 1.09,
+   "q90": 1.32
+  },
+  "entries_hour": {
+   "q10": 97,
+   "q50": 141,
+   "q90": 170
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64025",
+  "name": "Garancieres",
+  "lat": 48.81048,
+  "lon": 1.76458,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.92,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 4
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64145",
+  "name": "Villepreux",
+  "lat": 48.82365,
+  "lon": 1.99286,
+  "ratio_to_normal": {
+   "q10": 0.62,
+   "q50": 0.84,
+   "q90": 1.0
+  },
+  "entries_hour": {
+   "q10": 8,
+   "q50": 11,
+   "q90": 13
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64175",
+  "name": "Orgerus",
+  "lat": 48.82658,
+  "lon": 1.70322,
+  "ratio_to_normal": {
+   "q10": 0.66,
+   "q50": 0.88,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 3
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64194",
+  "name": "Tacoignieres",
+  "lat": 48.82943,
+  "lon": 1.66901,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 0.92,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64195",
+  "name": "Plaisir Les Cl",
+  "lat": 48.83096,
+  "lon": 1.96003,
+  "ratio_to_normal": {
+   "q10": 0.43,
+   "q50": 0.74,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 7,
+   "q50": 12,
+   "q90": 16
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64199",
+  "name": "Plaisir Grignon",
+  "lat": 48.83192,
+  "lon": 1.9444,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.94,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 16,
+   "q50": 20,
+   "q90": 23
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64251",
+  "name": "Celle St Cloud",
+  "lat": 48.84272,
+  "lon": 2.13813,
+  "ratio_to_normal": {
+   "q10": 0.74,
+   "q50": 0.94,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 13,
+   "q50": 16,
+   "q90": 19
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64301",
+  "name": "Bougival",
+  "lat": 48.85425,
+  "lon": 2.13213,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.98,
+   "q90": 1.18
+  },
+  "entries_hour": {
+   "q10": 4,
+   "q50": 5,
+   "q90": 6
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64338",
+  "name": "Beynes",
+  "lat": 48.86,
+  "lon": 1.8756,
+  "ratio_to_normal": {
+   "q10": 0.66,
+   "q50": 0.87,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64341",
+  "name": "Louveciennes",
+  "lat": 48.86121,
+  "lon": 2.12319,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.97,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 6,
+   "q50": 7,
+   "q90": 9
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64382",
+  "name": "St Nom La Brete",
+  "lat": 48.86787,
+  "lon": 2.0508,
+  "ratio_to_normal": {
+   "q10": 0.71,
+   "q50": 1.01,
+   "q90": 1.36
+  },
+  "entries_hour": {
+   "q10": 6,
+   "q50": 8,
+   "q90": 9
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "64405",
+  "name": "Marly Le Roi",
+  "lat": 48.8715,
+  "lon": 2.09655,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.97,
+   "q90": 1.14
+  },
+  "entries_hour": {
+   "q10": 10,
+   "q50": 12,
+   "q90": 14
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64483",
+  "name": "Chatou-Croissy",
+  "lat": 48.88521,
+  "lon": 2.1559,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 0.99,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 83,
+   "q50": 98,
+   "q90": 111
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64514",
+  "name": "Le Vesinet-Cen",
+  "lat": 48.89009,
+  "lon": 2.1346,
+  "ratio_to_normal": {
+   "q10": 0.91,
+   "q50": 1.05,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 60,
+   "q50": 68,
+   "q90": 75
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64572",
+  "name": "Mareil",
+  "lat": 48.89298,
+  "lon": 1.87185,
+  "ratio_to_normal": {
+   "q10": 0.67,
+   "q50": 1.0,
+   "q90": 1.29
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64582",
+  "name": "Le Vesinet-L.P",
+  "lat": 48.89797,
+  "lon": 2.12212,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 0.97,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 69,
+   "q50": 83,
+   "q90": 93
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64589",
+  "name": "St-Germain",
+  "lat": 48.89973,
+  "lon": 2.0951,
+  "ratio_to_normal": {
+   "q10": 0.73,
+   "q50": 1.03,
+   "q90": 1.34
+  },
+  "entries_hour": {
+   "q10": 269,
+   "q50": 329,
+   "q90": 372
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "64674",
+  "name": "Maule",
+  "lat": 48.90955,
+  "lon": 1.85686,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.89,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 2,
+   "q90": 2
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64741",
+  "name": "Houilles",
+  "lat": 48.92038,
+  "lon": 2.18535,
+  "ratio_to_normal": {
+   "q10": 0.83,
+   "q50": 1.0,
+   "q90": 1.14
+  },
+  "entries_hour": {
+   "q10": 151,
+   "q50": 181,
+   "q90": 208
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64883",
+  "name": "Poissy",
+  "lat": 48.93327,
+  "lon": 2.04107,
+  "ratio_to_normal": {
+   "q10": 0.29,
+   "q50": 0.75,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 64,
+   "q50": 164,
+   "q90": 243
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64918",
+  "name": "Sartrouville",
+  "lat": 48.93774,
+  "lon": 2.15709,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 1.0,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 195,
+   "q50": 240,
+   "q90": 278
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64945",
+  "name": "Nezel Aulnay",
+  "lat": 48.93872,
+  "lon": 1.84052,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.95,
+   "q90": 1.29
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "64949",
+  "name": "Villennes Seine",
+  "lat": 48.93949,
+  "lon": 1.9996,
+  "ratio_to_normal": {
+   "q10": 0.0,
+   "q50": 0.09,
+   "q90": 0.91
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 1,
+   "q90": 8
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65048",
+  "name": "Maisons Laffitt",
+  "lat": 48.9455,
+  "lon": 2.14502,
+  "ratio_to_normal": {
+   "q10": 0.0,
+   "q50": 0.55,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 34,
+   "q90": 65
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65051",
+  "name": "Breval",
+  "lat": 48.94346,
+  "lon": 1.54177,
+  "ratio_to_normal": {
+   "q10": 0.4,
+   "q50": 0.61,
+   "q90": 0.86
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 2,
+   "q90": 2
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65063",
+  "name": "Argenteuil",
+  "lat": 48.9468,
+  "lon": 2.2579,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 0.94,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 237,
+   "q50": 267,
+   "q90": 291
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65110",
+  "name": "Val D Argent",
+  "lat": 48.95065,
+  "lon": 2.23253,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 0.92,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 63,
+   "q50": 72,
+   "q90": 80
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65190",
+  "name": "Acheres Grand",
+  "lat": 48.9554,
+  "lon": 2.09352,
+  "ratio_to_normal": {
+   "q10": 0.0,
+   "q50": 0.66,
+   "q90": 1.54
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65227",
+  "name": "Epinay Villetan",
+  "lat": 48.95855,
+  "lon": 2.32841,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 0.94,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 382,
+   "q50": 448,
+   "q90": 520
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65305",
+  "name": "St Gratien",
+  "lat": 48.96359,
+  "lon": 2.28593,
+  "ratio_to_normal": {
+   "q10": 0.43,
+   "q50": 0.8,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 8,
+   "q50": 14,
+   "q90": 20
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65326",
+  "name": "Epone Mezieres",
+  "lat": 48.96334,
+  "lon": 1.80909,
+  "ratio_to_normal": {
+   "q10": 0.4,
+   "q50": 0.67,
+   "q90": 0.9
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 4
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65360",
+  "name": "Barre Ormesson",
+  "lat": 48.96633,
+  "lon": 2.31658,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.94,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 18,
+   "q50": 24,
+   "q90": 29
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65399",
+  "name": "Cormeilles",
+  "lat": 48.96867,
+  "lon": 2.19309,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.96,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 52,
+   "q50": 60,
+   "q90": 67
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65441",
+  "name": "Sannois",
+  "lat": 48.97099,
+  "lon": 2.26383,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.96,
+   "q90": 1.18
+  },
+  "entries_hour": {
+   "q10": 17,
+   "q50": 21,
+   "q90": 26
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65443",
+  "name": "Chanteloup",
+  "lat": 48.97037,
+  "lon": 2.02752,
+  "ratio_to_normal": {
+   "q10": 0.73,
+   "q50": 0.91,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65485",
+  "name": "Enghien",
+  "lat": 48.97275,
+  "lon": 2.30714,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.91,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 55,
+   "q50": 71,
+   "q90": 89
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65490",
+  "name": "Aubergenville",
+  "lat": 48.97214,
+  "lon": 1.84835,
+  "ratio_to_normal": {
+   "q10": 0.39,
+   "q50": 0.79,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 4,
+   "q50": 9,
+   "q90": 13
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65542",
+  "name": "Andresy",
+  "lat": 48.9746,
+  "lon": 2.04867,
+  "ratio_to_normal": {
+   "q10": 0.53,
+   "q50": 0.79,
+   "q90": 1.0
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65562",
+  "name": "Deuil Montmagny",
+  "lat": 48.97605,
+  "lon": 2.33852,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 0.95,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 17,
+   "q50": 20,
+   "q90": 23
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65582",
+  "name": "Garges Sarcelle",
+  "lat": 48.97695,
+  "lon": 2.39063,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.95,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 265,
+   "q50": 331,
+   "q90": 378
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65659",
+  "name": "Frette Montigny",
+  "lat": 48.97989,
+  "lon": 2.18034,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.91,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 6,
+   "q50": 7,
+   "q90": 8
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65663",
+  "name": "Champ De Course",
+  "lat": 48.97952,
+  "lon": 2.29217,
+  "ratio_to_normal": {
+   "q10": 0.56,
+   "q50": 0.85,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 33,
+   "q50": 51,
+   "q90": 64
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65668",
+  "name": "Issou Porchevil",
+  "lat": 48.97929,
+  "lon": 1.78397,
+  "ratio_to_normal": {
+   "q10": 0.27,
+   "q50": 0.5,
+   "q90": 0.82
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65669",
+  "name": "Ermont Eaubonne",
+  "lat": 48.98051,
+  "lon": 2.2711,
+  "ratio_to_normal": {
+   "q10": 0.79,
+   "q50": 0.95,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 138,
+   "q50": 165,
+   "q90": 193
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65691",
+  "name": "Vernouillet",
+  "lat": 48.98145,
+  "lon": 1.98314,
+  "ratio_to_normal": {
+   "q10": 0.0,
+   "q50": 0.19,
+   "q90": 0.94
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 7,
+   "q90": 33
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65732",
+  "name": "Gargenville",
+  "lat": 48.98298,
+  "lon": 1.80891,
+  "ratio_to_normal": {
+   "q10": 0.71,
+   "q50": 0.95,
+   "q90": 1.24
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65749",
+  "name": "Groslay",
+  "lat": 48.98432,
+  "lon": 2.35341,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.93,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 8,
+   "q50": 10,
+   "q90": 11
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65752",
+  "name": "Cernay",
+  "lat": 48.985,
+  "lon": 2.25747,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.93,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 32,
+   "q50": 39,
+   "q90": 45
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65770",
+  "name": "Mantes Station",
+  "lat": 48.98365,
+  "lon": 1.71521,
+  "ratio_to_normal": {
+   "q10": 0.65,
+   "q50": 0.86,
+   "q90": 1.0
+  },
+  "entries_hour": {
+   "q10": 10,
+   "q50": 13,
+   "q90": 15
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65788",
+  "name": "Limay",
+  "lat": 48.98417,
+  "lon": 1.74779,
+  "ratio_to_normal": {
+   "q10": 0.0,
+   "q50": 0.4,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65827",
+  "name": "Maurecourt",
+  "lat": 48.98664,
+  "lon": 2.05957,
+  "ratio_to_normal": {
+   "q10": 0.64,
+   "q50": 0.84,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65897",
+  "name": "Herblay",
+  "lat": 48.99029,
+  "lon": 2.16191,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 0.94,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 39,
+   "q50": 46,
+   "q90": 52
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65910",
+  "name": "Ermont Halte",
+  "lat": 48.99031,
+  "lon": 2.26329,
+  "ratio_to_normal": {
+   "q10": 0.59,
+   "q50": 0.85,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 4,
+   "q50": 6,
+   "q90": 8
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65931",
+  "name": "Mantes La Jolie",
+  "lat": 48.9895,
+  "lon": 1.70302,
+  "ratio_to_normal": {
+   "q10": 0.65,
+   "q50": 0.86,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 21,
+   "q50": 28,
+   "q90": 33
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65985",
+  "name": "Clairieres",
+  "lat": 48.99261,
+  "lon": 1.95548,
+  "ratio_to_normal": {
+   "q10": 0.0,
+   "q50": 0.5,
+   "q90": 1.48
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 2,
+   "q90": 5
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65988",
+  "name": "Juziers",
+  "lat": 48.99224,
+  "lon": 1.84513,
+  "ratio_to_normal": {
+   "q10": 0.79,
+   "q50": 0.94,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "65994",
+  "name": "Mureaux",
+  "lat": 48.99259,
+  "lon": 1.91353,
+  "ratio_to_normal": {
+   "q10": 0.14,
+   "q50": 0.41,
+   "q90": 0.72
+  },
+  "entries_hour": {
+   "q10": 10,
+   "q50": 28,
+   "q90": 49
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66005",
+  "name": "Franconville",
+  "lat": 48.99371,
+  "lon": 2.23428,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.89,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 56,
+   "q50": 66,
+   "q90": 74
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66009",
+  "name": "Villiers Le Bel",
+  "lat": 48.99378,
+  "lon": 2.41619,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 0.89,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 115,
+   "q50": 142,
+   "q90": 161
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66063",
+  "name": "Gros Noyer",
+  "lat": 48.9961,
+  "lon": 2.25966,
+  "ratio_to_normal": {
+   "q10": 0.66,
+   "q50": 0.85,
+   "q90": 0.99
+  },
+  "entries_hour": {
+   "q10": 7,
+   "q50": 9,
+   "q90": 11
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66079",
+  "name": "Sarcelles",
+  "lat": 48.99601,
+  "lon": 2.36868,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.97,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 59,
+   "q50": 71,
+   "q90": 84
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66095",
+  "name": "Conflans Ste Ho",
+  "lat": 48.99663,
+  "lon": 2.09777,
+  "ratio_to_normal": {
+   "q10": 0.73,
+   "q50": 0.88,
+   "q90": 0.99
+  },
+  "entries_hour": {
+   "q10": 80,
+   "q50": 96,
+   "q90": 109
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66157",
+  "name": "Rosny Sur Seine",
+  "lat": 48.99739,
+  "lon": 1.63017,
+  "ratio_to_normal": {
+   "q10": 0.48,
+   "q50": 0.82,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66321",
+  "name": "Meulan",
+  "lat": 49.00576,
+  "lon": 1.90178,
+  "ratio_to_normal": {
+   "q10": 0.86,
+   "q50": 1.09,
+   "q90": 1.46
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66334",
+  "name": "Thun  Paradis",
+  "lat": 49.0067,
+  "lon": 1.91924,
+  "ratio_to_normal": {
+   "q10": 0.68,
+   "q50": 0.83,
+   "q90": 0.98
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66335",
+  "name": "Montigny Beauch",
+  "lat": 49.00777,
+  "lon": 2.1965,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 0.94,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 77,
+   "q50": 90,
+   "q90": 102
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66338",
+  "name": "Vaux Sur Seine",
+  "lat": 49.00713,
+  "lon": 1.96355,
+  "ratio_to_normal": {
+   "q10": 0.75,
+   "q50": 0.9,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66436",
+  "name": "Neuville Univer",
+  "lat": 49.01413,
+  "lon": 2.07831,
+  "ratio_to_normal": {
+   "q10": 0.0,
+   "q50": 0.44,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 4,
+   "q90": 10
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66452",
+  "name": "St Leu",
+  "lat": 49.01532,
+  "lon": 2.24284,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.88,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 10,
+   "q50": 12,
+   "q90": 15
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66484",
+  "name": "Eragny Neuville",
+  "lat": 49.01769,
+  "lon": 2.09018,
+  "ratio_to_normal": {
+   "q10": 0.71,
+   "q50": 0.96,
+   "q90": 1.19
+  },
+  "entries_hour": {
+   "q10": 6,
+   "q50": 8,
+   "q90": 10
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66491",
+  "name": "Pierrelaye",
+  "lat": 49.01914,
+  "lon": 2.15466,
+  "ratio_to_normal": {
+   "q10": 0.65,
+   "q50": 0.86,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 15,
+   "q50": 20,
+   "q90": 26
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66520",
+  "name": "Vaucelles",
+  "lat": 49.02177,
+  "lon": 2.22938,
+  "ratio_to_normal": {
+   "q10": 0.67,
+   "q50": 0.86,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 4,
+   "q50": 5,
+   "q90": 6
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66533",
+  "name": "Ecouen",
+  "lat": 49.02321,
+  "lon": 2.36222,
+  "ratio_to_normal": {
+   "q10": 0.64,
+   "q50": 0.82,
+   "q90": 0.98
+  },
+  "entries_hour": {
+   "q10": 12,
+   "q50": 16,
+   "q90": 19
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66535",
+  "name": "Goussainville",
+  "lat": 49.02316,
+  "lon": 2.46217,
+  "ratio_to_normal": {
+   "q10": 0.74,
+   "q50": 0.9,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 58,
+   "q50": 71,
+   "q90": 81
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66557",
+  "name": "Taverny",
+  "lat": 49.02496,
+  "lon": 2.22232,
+  "ratio_to_normal": {
+   "q10": 0.64,
+   "q50": 0.85,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 10,
+   "q50": 13,
+   "q90": 15
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66650",
+  "name": "Noues",
+  "lat": 49.03318,
+  "lon": 2.47803,
+  "ratio_to_normal": {
+   "q10": 0.57,
+   "q50": 0.85,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 5,
+   "q50": 7,
+   "q90": 9
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66654",
+  "name": "Domont",
+  "lat": 49.03297,
+  "lon": 2.33683,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.85,
+   "q90": 0.98
+  },
+  "entries_hour": {
+   "q10": 23,
+   "q50": 28,
+   "q90": 32
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66659",
+  "name": "St Ouen Liesse",
+  "lat": 49.03399,
+  "lon": 2.12826,
+  "ratio_to_normal": {
+   "q10": 0.61,
+   "q50": 0.84,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 4,
+   "q50": 5,
+   "q90": 6
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66672",
+  "name": "Bessancourt",
+  "lat": 49.03531,
+  "lon": 2.21025,
+  "ratio_to_normal": {
+   "q10": 0.64,
+   "q50": 0.8,
+   "q90": 0.94
+  },
+  "entries_hour": {
+   "q10": 5,
+   "q50": 6,
+   "q90": 7
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66696",
+  "name": "Cergy Prefectur",
+  "lat": 49.03646,
+  "lon": 2.07953,
+  "ratio_to_normal": {
+   "q10": 0.0,
+   "q50": 0.39,
+   "q90": 0.81
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 74,
+   "q90": 154
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66731",
+  "name": "St Ouen Eglise",
+  "lat": 49.03896,
+  "lon": 2.10346,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 1.0,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 5,
+   "q50": 6,
+   "q90": 7
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66741",
+  "name": "Bonnieres",
+  "lat": 49.03876,
+  "lon": 1.58153,
+  "ratio_to_normal": {
+   "q10": 0.54,
+   "q50": 0.87,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66795",
+  "name": "Bouffemont",
+  "lat": 49.04517,
+  "lon": 2.32292,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.93,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 3
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66798",
+  "name": "Frepillon",
+  "lat": 49.04543,
+  "lon": 2.19709,
+  "ratio_to_normal": {
+   "q10": 0.62,
+   "q50": 0.83,
+   "q90": 0.99
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 2,
+   "q90": 2
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66803",
+  "name": "St Ouen Aumone",
+  "lat": 49.04531,
+  "lon": 2.10511,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 0.87,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 20,
+   "q50": 24,
+   "q90": 27
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66816",
+  "name": "Pontoise",
+  "lat": 49.04665,
+  "lon": 2.0952,
+  "ratio_to_normal": {
+   "q10": 0.68,
+   "q50": 0.94,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 162,
+   "q50": 226,
+   "q90": 259
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66834",
+  "name": "Cergy Le Haut",
+  "lat": 49.04788,
+  "lon": 2.011,
+  "ratio_to_normal": {
+   "q10": 0.52,
+   "q50": 0.82,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 47,
+   "q50": 75,
+   "q90": 94
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66858",
+  "name": "Cergy St Christ",
+  "lat": 49.04965,
+  "lon": 2.03429,
+  "ratio_to_normal": {
+   "q10": 0.26,
+   "q50": 0.7,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 23,
+   "q50": 62,
+   "q90": 91
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66915",
+  "name": "Epluches",
+  "lat": 49.0551,
+  "lon": 2.12274,
+  "ratio_to_normal": {
+   "q10": 0.64,
+   "q50": 0.91,
+   "q90": 1.33
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 2,
+   "q90": 2
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66934",
+  "name": "Mery Sur Oise",
+  "lat": 49.05805,
+  "lon": 2.19124,
+  "ratio_to_normal": {
+   "q10": 0.67,
+   "q50": 0.86,
+   "q90": 0.99
+  },
+  "entries_hour": {
+   "q10": 5,
+   "q50": 6,
+   "q90": 7
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66952",
+  "name": "Pont Petit",
+  "lat": 49.06115,
+  "lon": 2.13154,
+  "ratio_to_normal": {
+   "q10": 0.44,
+   "q50": 0.72,
+   "q90": 1.0
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "66977",
+  "name": "Osny",
+  "lat": 49.06297,
+  "lon": 2.0579,
+  "ratio_to_normal": {
+   "q10": 0.49,
+   "q50": 0.81,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 10,
+   "q50": 16,
+   "q90": 22
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67000",
+  "name": "Montsoult",
+  "lat": 49.06629,
+  "lon": 2.32292,
+  "ratio_to_normal": {
+   "q10": 0.66,
+   "q50": 0.84,
+   "q90": 0.96
+  },
+  "entries_hour": {
+   "q10": 11,
+   "q50": 14,
+   "q90": 16
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67027",
+  "name": "Auvers Sur Oise",
+  "lat": 49.07046,
+  "lon": 2.1753,
+  "ratio_to_normal": {
+   "q10": 0.42,
+   "q50": 0.64,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67056",
+  "name": "Boissy L Ailler",
+  "lat": 49.07584,
+  "lon": 2.02495,
+  "ratio_to_normal": {
+   "q10": 0.41,
+   "q50": 0.75,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 4,
+   "q90": 5
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67065",
+  "name": "Meriel",
+  "lat": 49.0777,
+  "lon": 2.20545,
+  "ratio_to_normal": {
+   "q10": 0.71,
+   "q50": 0.9,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 3
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67072",
+  "name": "Villaines",
+  "lat": 49.07927,
+  "lon": 2.35051,
+  "ratio_to_normal": {
+   "q10": 0.27,
+   "q50": 0.59,
+   "q90": 0.84
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67107",
+  "name": "Valmondois",
+  "lat": 49.09107,
+  "lon": 2.20182,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.87,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 3,
+   "q50": 3,
+   "q90": 4
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67126",
+  "name": "Belloy St Ma",
+  "lat": 49.0984,
+  "lon": 2.36127,
+  "ratio_to_normal": {
+   "q10": 0.54,
+   "q50": 0.87,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 2
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67131",
+  "name": "Us",
+  "lat": 49.09965,
+  "lon": 1.97054,
+  "ratio_to_normal": {
+   "q10": 0.22,
+   "q50": 0.56,
+   "q90": 0.91
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 2,
+   "q90": 2
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67169",
+  "name": "Presles",
+  "lat": 49.11406,
+  "lon": 2.28792,
+  "ratio_to_normal": {
+   "q10": 0.53,
+   "q50": 0.72,
+   "q90": 0.93
+  },
+  "entries_hour": {
+   "q10": 14,
+   "q50": 20,
+   "q90": 25
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67172",
+  "name": "Isle Adam",
+  "lat": 49.11478,
+  "lon": 2.21002,
+  "ratio_to_normal": {
+   "q10": 0.62,
+   "q50": 0.81,
+   "q90": 0.97
+  },
+  "entries_hour": {
+   "q10": 7,
+   "q50": 10,
+   "q90": 11
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67176",
+  "name": "Viarmes",
+  "lat": 49.11663,
+  "lon": 2.36825,
+  "ratio_to_normal": {
+   "q10": 0.34,
+   "q50": 0.72,
+   "q90": 0.98
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 2,
+   "q90": 2
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67177",
+  "name": "Luzarches",
+  "lat": 49.11713,
+  "lon": 2.42011,
+  "ratio_to_normal": {
+   "q10": 0.62,
+   "q50": 0.93,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 4
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67227",
+  "name": "Nointel Mours",
+  "lat": 49.13258,
+  "lon": 2.28052,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.87,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 3,
+   "q50": 3,
+   "q90": 4
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67241",
+  "name": "Champagne Oise",
+  "lat": 49.136,
+  "lon": 2.24268,
+  "ratio_to_normal": {
+   "q10": 0.22,
+   "q50": 0.39,
+   "q90": 0.61
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67292",
+  "name": "Persan Beaumont",
+  "lat": 49.14772,
+  "lon": 2.27782,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.92,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 24,
+   "q50": 27,
+   "q90": 30
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67325",
+  "name": "Bruyeres Sur O",
+  "lat": 49.15513,
+  "lon": 2.32483,
+  "ratio_to_normal": {
+   "q10": 0.59,
+   "q50": 0.83,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 3
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67352",
+  "name": "Chars",
+  "lat": 49.16267,
+  "lon": 1.93693,
+  "ratio_to_normal": {
+   "q10": 0.31,
+   "q50": 0.79,
+   "q90": 1.21
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 5,
+   "q90": 8
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67476",
+  "name": "Brunoy",
+  "lat": 48.69911,
+  "lon": 2.50668,
+  "ratio_to_normal": {
+   "q10": 0.65,
+   "q50": 0.89,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 39,
+   "q50": 53,
+   "q90": 63
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67604",
+  "name": "Marles En Brie",
+  "lat": 48.73494,
+  "lon": 2.86896,
+  "ratio_to_normal": {
+   "q10": 0.71,
+   "q50": 0.94,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67625",
+  "name": "Tournan",
+  "lat": 48.73949,
+  "lon": 2.75882,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.92,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 8,
+   "q50": 9,
+   "q90": 10
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67658",
+  "name": "Gretz",
+  "lat": 48.74645,
+  "lon": 2.72723,
+  "ratio_to_normal": {
+   "q10": 0.75,
+   "q50": 0.89,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 2,
+   "q90": 2
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67805",
+  "name": "Mortcerf",
+  "lat": 48.7895,
+  "lon": 2.90739,
+  "ratio_to_normal": {
+   "q10": 0.67,
+   "q50": 0.84,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 2,
+   "q90": 3
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67839",
+  "name": "Roissy En Brie",
+  "lat": 48.79565,
+  "lon": 2.65039,
+  "ratio_to_normal": {
+   "q10": 0.71,
+   "q50": 0.85,
+   "q90": 0.96
+  },
+  "entries_hour": {
+   "q10": 26,
+   "q50": 31,
+   "q90": 35
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67897",
+  "name": "Emerainville",
+  "lat": 48.80584,
+  "lon": 2.61919,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 0.89,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 39,
+   "q50": 48,
+   "q90": 55
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67917",
+  "name": "Faremoutiers",
+  "lat": 48.80865,
+  "lon": 2.99311,
+  "ratio_to_normal": {
+   "q10": 0.6,
+   "q50": 0.9,
+   "q90": 1.18
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67920",
+  "name": "Coulommiers",
+  "lat": 48.80787,
+  "lon": 3.08165,
+  "ratio_to_normal": {
+   "q10": 0.68,
+   "q50": 0.93,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 2,
+   "q90": 2
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67924",
+  "name": "Guerard",
+  "lat": 48.81078,
+  "lon": 2.95373,
+  "ratio_to_normal": {
+   "q10": 0.47,
+   "q50": 0.83,
+   "q90": 1.22
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 4,
+   "q90": 6
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "67944",
+  "name": "Mouroux",
+  "lat": 48.8138,
+  "lon": 3.04294,
+  "ratio_to_normal": {
+   "q10": 0.57,
+   "q50": 0.84,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 4
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "68105",
+  "name": "Bussy-St-Geor.",
+  "lat": 48.83654,
+  "lon": 2.70898,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.91,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 131,
+   "q50": 148,
+   "q90": 164
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "68123",
+  "name": "Lognes",
+  "lat": 48.83922,
+  "lon": 2.63321,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.93,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 69,
+   "q50": 78,
+   "q90": 87
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "68129",
+  "name": "Torcy",
+  "lat": 48.83965,
+  "lon": 2.65513,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 0.97,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 253,
+   "q50": 291,
+   "q90": 337
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "68153",
+  "name": "Noisiel",
+  "lat": 48.84351,
+  "lon": 2.61668,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 0.96,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 125,
+   "q50": 142,
+   "q90": 157
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "68266",
+  "name": "Val D'Europe",
+  "lat": 48.85482,
+  "lon": 2.77243,
+  "ratio_to_normal": {
+   "q10": 0.92,
+   "q50": 1.06,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 286,
+   "q50": 332,
+   "q90": 362
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "68293",
+  "name": "Crecy La C T14",
+  "lat": 48.85956,
+  "lon": 2.90574,
+  "ratio_to_normal": {
+   "q10": 0.65,
+   "q50": 0.95,
+   "q90": 1.2
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 2
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "68385",
+  "name": "M.L.V.Chessy",
+  "lat": 48.86995,
+  "lon": 2.78223,
+  "ratio_to_normal": {
+   "q10": 0.91,
+   "q50": 1.01,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 886,
+   "q50": 981,
+   "q90": 1090
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "68407",
+  "name": "Chelles Gournay",
+  "lat": 48.87414,
+  "lon": 2.58333,
+  "ratio_to_normal": {
+   "q10": 0.91,
+   "q50": 1.08,
+   "q90": 1.29
+  },
+  "entries_hour": {
+   "q10": 75,
+   "q50": 90,
+   "q90": 107
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "68419",
+  "name": "Vaires Torcy",
+  "lat": 48.87521,
+  "lon": 2.63759,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.87,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 25,
+   "q50": 32,
+   "q90": 38
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "68494",
+  "name": "Lagny Thorigny",
+  "lat": 48.88219,
+  "lon": 2.70601,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.88,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 37,
+   "q50": 47,
+   "q90": 56
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "68505",
+  "name": "Couilly St G T14",
+  "lat": 48.88268,
+  "lon": 2.85432,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 1.03,
+   "q90": 1.36
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "68653",
+  "name": "Esbly",
+  "lat": 48.90307,
+  "lon": 2.81025,
+  "ratio_to_normal": {
+   "q10": 0.6,
+   "q50": 0.8,
+   "q90": 0.93
+  },
+  "entries_hour": {
+   "q10": 5,
+   "q50": 6,
+   "q90": 8
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "68916",
+  "name": "Villeparisis",
+  "lat": 48.95315,
+  "lon": 2.60314,
+  "ratio_to_normal": {
+   "q10": 0.46,
+   "q50": 0.87,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 19,
+   "q50": 36,
+   "q90": 46
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "68918",
+  "name": "Ferte Ss Jouarr",
+  "lat": 48.95082,
+  "lon": 3.12491,
+  "ratio_to_normal": {
+   "q10": 0.61,
+   "q50": 0.92,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 6,
+   "q50": 9,
+   "q90": 11
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "68963",
+  "name": "Meaux Gare",
+  "lat": 48.95693,
+  "lon": 2.87336,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.89,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 99,
+   "q50": 127,
+   "q90": 148
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "68980",
+  "name": "Changis St Jean",
+  "lat": 48.95916,
+  "lon": 3.02611,
+  "ratio_to_normal": {
+   "q10": 0.59,
+   "q50": 0.86,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 4
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "68984",
+  "name": "Trilport",
+  "lat": 48.96023,
+  "lon": 2.95006,
+  "ratio_to_normal": {
+   "q10": 0.55,
+   "q50": 0.78,
+   "q90": 0.95
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 3,
+   "q90": 4
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69065",
+  "name": "Mitry Claye",
+  "lat": 48.97586,
+  "lon": 2.64241,
+  "ratio_to_normal": {
+   "q10": 0.42,
+   "q50": 0.84,
+   "q90": 1.21
+  },
+  "entries_hour": {
+   "q10": 3,
+   "q50": 6,
+   "q90": 8
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69072",
+  "name": "Nanteuil Saacy",
+  "lat": 48.97403,
+  "lon": 3.2193,
+  "ratio_to_normal": {
+   "q10": 0.58,
+   "q50": 0.9,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 2,
+   "q50": 4,
+   "q90": 5
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69162",
+  "name": "Isles Armentier",
+  "lat": 48.99842,
+  "lon": 3.00795,
+  "ratio_to_normal": {
+   "q10": 0.35,
+   "q50": 0.79,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 0
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69237",
+  "name": "Lizy Sur Ourcq",
+  "lat": 49.02176,
+  "lon": 3.03176,
+  "ratio_to_normal": {
+   "q10": 0.3,
+   "q50": 0.67,
+   "q90": 0.96
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 0,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69254",
+  "name": "Dammartin",
+  "lat": 49.03228,
+  "lon": 2.69922,
+  "ratio_to_normal": {
+   "q10": 0.23,
+   "q50": 1.02,
+   "q90": 1.8
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69300",
+  "name": "Louvres",
+  "lat": 49.04933,
+  "lon": 2.50176,
+  "ratio_to_normal": {
+   "q10": 0.54,
+   "q50": 0.77,
+   "q90": 0.97
+  },
+  "entries_hour": {
+   "q10": 16,
+   "q50": 22,
+   "q90": 28
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69435",
+  "name": "Crouy Sur Ourcq",
+  "lat": 49.09188,
+  "lon": 3.06269,
+  "ratio_to_normal": {
+   "q10": 0.31,
+   "q50": 0.7,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69450",
+  "name": "Survilliers",
+  "lat": 49.09959,
+  "lon": 2.52553,
+  "ratio_to_normal": {
+   "q10": 0.57,
+   "q50": 0.8,
+   "q90": 0.98
+  },
+  "entries_hour": {
+   "q10": 17,
+   "q50": 24,
+   "q90": 29
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69487",
+  "name": "Chaville Velizy",
+  "lat": 48.79973,
+  "lon": 2.18368,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 1.07,
+   "q90": 1.25
+  },
+  "entries_hour": {
+   "q10": 25,
+   "q50": 33,
+   "q90": 38
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69503",
+  "name": "Chaville Rd",
+  "lat": 48.81257,
+  "lon": 2.18826,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.99,
+   "q90": 1.14
+  },
+  "entries_hour": {
+   "q10": 26,
+   "q50": 33,
+   "q90": 38
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69528",
+  "name": "Bellevue",
+  "lat": 48.81895,
+  "lon": 2.22981,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.96,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 13,
+   "q50": 17,
+   "q90": 19
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69554",
+  "name": "Ablon",
+  "lat": 48.72554,
+  "lon": 2.41957,
+  "ratio_to_normal": {
+   "q10": 0.5,
+   "q50": 0.84,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 8,
+   "q50": 13,
+   "q90": 18
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69568",
+  "name": "Villeneuve St G",
+  "lat": 48.73064,
+  "lon": 2.44623,
+  "ratio_to_normal": {
+   "q10": 0.41,
+   "q50": 0.55,
+   "q90": 0.74
+  },
+  "entries_hour": {
+   "q10": 106,
+   "q50": 140,
+   "q90": 190
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69622",
+  "name": "Les Baconnets",
+  "lat": 48.73968,
+  "lon": 2.28767,
+  "ratio_to_normal": {
+   "q10": 0.54,
+   "q50": 0.82,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 44,
+   "q50": 67,
+   "q90": 84
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69625",
+  "name": "Villeneuve Roi",
+  "lat": 48.73983,
+  "lon": 2.4264,
+  "ratio_to_normal": {
+   "q10": 0.42,
+   "q50": 0.77,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 5,
+   "q50": 10,
+   "q90": 14
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69633",
+  "name": "Rungis",
+  "lat": 48.74094,
+  "lon": 2.35221,
+  "ratio_to_normal": {
+   "q10": 0.63,
+   "q50": 1.2,
+   "q90": 1.72
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69639",
+  "name": "Orly Ville",
+  "lat": 48.74188,
+  "lon": 2.40291,
+  "ratio_to_normal": {
+   "q10": 0.52,
+   "q50": 0.91,
+   "q90": 1.25
+  },
+  "entries_hour": {
+   "q10": 4,
+   "q50": 6,
+   "q90": 9
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69647",
+  "name": "Fontaine-Mich.",
+  "lat": 48.74302,
+  "lon": 2.29592,
+  "ratio_to_normal": {
+   "q10": 0.48,
+   "q50": 0.77,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 18,
+   "q50": 29,
+   "q90": 39
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69662",
+  "name": "Saules",
+  "lat": 48.74601,
+  "lon": 2.41692,
+  "ratio_to_normal": {
+   "q10": 0.65,
+   "q50": 0.9,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 12,
+   "q50": 17,
+   "q90": 22
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69671",
+  "name": "Villeneuve Tria",
+  "lat": 48.7445,
+  "lon": 2.43867,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.96,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 6,
+   "q50": 7,
+   "q90": 8
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69677",
+  "name": "Thiais-Orly",
+  "lat": 48.74766,
+  "lon": 2.37298,
+  "ratio_to_normal": {
+   "q10": 0.93,
+   "q50": 1.39,
+   "q90": 2.12
+  },
+  "entries_hour": {
+   "q10": 113,
+   "q50": 168,
+   "q90": 257
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69682",
+  "name": "Chemin D Antony",
+  "lat": 48.74794,
+  "lon": 2.31271,
+  "ratio_to_normal": {
+   "q10": 0.62,
+   "q50": 1.74,
+   "q90": 2.45
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69759",
+  "name": "Antony",
+  "lat": 48.75495,
+  "lon": 2.30099,
+  "ratio_to_normal": {
+   "q10": 0.52,
+   "q50": 0.85,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 106,
+   "q50": 173,
+   "q90": 216
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69813",
+  "name": "La Croix-D-Ber",
+  "lat": 48.76233,
+  "lon": 2.30449,
+  "ratio_to_normal": {
+   "q10": 0.51,
+   "q50": 0.82,
+   "q90": 0.98
+  },
+  "entries_hour": {
+   "q10": 113,
+   "q50": 182,
+   "q90": 219
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69852",
+  "name": "Choisy Le Roi",
+  "lat": 48.76379,
+  "lon": 2.41139,
+  "ratio_to_normal": {
+   "q10": 0.61,
+   "q50": 0.86,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 94,
+   "q50": 133,
+   "q90": 158
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69884",
+  "name": "Creteil-P. Lac",
+  "lat": 48.76876,
+  "lon": 2.46442,
+  "ratio_to_normal": {
+   "q10": 0.75,
+   "q50": 0.93,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 161,
+   "q50": 198,
+   "q90": 236
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69906",
+  "name": "Parc De Sceaux",
+  "lat": 48.76956,
+  "lon": 2.30991,
+  "ratio_to_normal": {
+   "q10": 0.71,
+   "q50": 0.93,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 16,
+   "q50": 21,
+   "q90": 25
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69950",
+  "name": "Creteil",
+  "lat": 48.77127,
+  "lon": 2.43531,
+  "ratio_to_normal": {
+   "q10": 0.75,
+   "q50": 0.93,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 176,
+   "q50": 219,
+   "q90": 261
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "69974",
+  "name": "L'Hay-Les-Rose",
+  "lat": 48.77531,
+  "lon": 2.35436,
+  "ratio_to_normal": {
+   "q10": 0.9,
+   "q50": 1.04,
+   "q90": 1.14
+  },
+  "entries_hour": {
+   "q10": 172,
+   "q50": 197,
+   "q90": 216
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70021",
+  "name": "Creteil-Pref.",
+  "lat": 48.78,
+  "lon": 2.45936,
+  "ratio_to_normal": {
+   "q10": 0.98,
+   "q50": 1.1,
+   "q90": 1.18
+  },
+  "entries_hour": {
+   "q10": 314,
+   "q50": 351,
+   "q90": 376
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70033",
+  "name": "Bourg-La-Reine",
+  "lat": 48.78031,
+  "lon": 2.31231,
+  "ratio_to_normal": {
+   "q10": 0.52,
+   "q50": 0.91,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 116,
+   "q50": 204,
+   "q90": 256
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70064",
+  "name": "Ardoines",
+  "lat": 48.78223,
+  "lon": 2.40959,
+  "ratio_to_normal": {
+   "q10": 0.66,
+   "q50": 0.92,
+   "q90": 1.22
+  },
+  "entries_hour": {
+   "q10": 22,
+   "q50": 30,
+   "q90": 40
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70133",
+  "name": "Fontenay-Aux-R",
+  "lat": 48.78757,
+  "lon": 2.29299,
+  "ratio_to_normal": {
+   "q10": 0.54,
+   "q50": 0.83,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 35,
+   "q50": 53,
+   "q90": 65
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70143",
+  "name": "Villej.L.Arag.",
+  "lat": 48.78742,
+  "lon": 2.3674,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 0.92,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 161,
+   "q50": 184,
+   "q90": 205
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70172",
+  "name": "Creteil-Univ.",
+  "lat": 48.78992,
+  "lon": 2.45051,
+  "ratio_to_normal": {
+   "q10": 0.79,
+   "q50": 0.92,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 104,
+   "q50": 120,
+   "q90": 135
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70210",
+  "name": "Bagneux",
+  "lat": 48.79334,
+  "lon": 2.3222,
+  "ratio_to_normal": {
+   "q10": 0.37,
+   "q50": 0.8,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 40,
+   "q50": 87,
+   "q90": 110
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70248",
+  "name": "Villej.P.V.C",
+  "lat": 48.79648,
+  "lon": 2.36827,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 0.96,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 93,
+   "q50": 104,
+   "q90": 113
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70263",
+  "name": "Arcueil-Cachan",
+  "lat": 48.79889,
+  "lon": 2.32814,
+  "ratio_to_normal": {
+   "q10": 0.42,
+   "q50": 0.8,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 51,
+   "q50": 95,
+   "q90": 123
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70269",
+  "name": "Creteil-Echat",
+  "lat": 48.79668,
+  "lon": 2.44941,
+  "ratio_to_normal": {
+   "q10": 0.73,
+   "q50": 0.83,
+   "q90": 0.92
+  },
+  "entries_hour": {
+   "q10": 32,
+   "q50": 36,
+   "q90": 40
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70313",
+  "name": "Vitry Sur Seine",
+  "lat": 48.80021,
+  "lon": 2.40271,
+  "ratio_to_normal": {
+   "q10": 0.56,
+   "q50": 0.87,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 31,
+   "q50": 48,
+   "q90": 58
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70358",
+  "name": "Mais.Alf-Juil.",
+  "lat": 48.80336,
+  "lon": 2.44557,
+  "ratio_to_normal": {
+   "q10": 0.87,
+   "q50": 0.99,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 81,
+   "q50": 92,
+   "q90": 102
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70359",
+  "name": "Le Parc S.Maur",
+  "lat": 48.80538,
+  "lon": 2.48635,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 0.98,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 91,
+   "q50": 104,
+   "q90": 114
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70375",
+  "name": "Villej.L.Lagr.",
+  "lat": 48.80469,
+  "lon": 2.36395,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 0.93,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 117,
+   "q50": 130,
+   "q90": 141
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70393",
+  "name": "St-Maur-Cret.",
+  "lat": 48.8062,
+  "lon": 2.47272,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 0.91,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 130,
+   "q50": 149,
+   "q90": 164
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70412",
+  "name": "Meudon Val Fleu",
+  "lat": 48.80749,
+  "lon": 2.24088,
+  "ratio_to_normal": {
+   "q10": 0.17,
+   "q50": 0.77,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 7,
+   "q50": 34,
+   "q90": 52
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70426",
+  "name": "Mais.Alf-Stade",
+  "lat": 48.80914,
+  "lon": 2.43451,
+  "ratio_to_normal": {
+   "q10": 0.87,
+   "q50": 0.97,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 63,
+   "q50": 71,
+   "q90": 77
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70427",
+  "name": "Laplace",
+  "lat": 48.8083,
+  "lon": 2.33435,
+  "ratio_to_normal": {
+   "q10": 0.4,
+   "q50": 0.8,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 43,
+   "q50": 87,
+   "q90": 116
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70441",
+  "name": "Barbara",
+  "lat": 48.8097,
+  "lon": 2.31745,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.24,
+   "q90": 1.52
+  },
+  "entries_hour": {
+   "q10": 91,
+   "q50": 128,
+   "q90": 157
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70445",
+  "name": "Hop. Bicetre",
+  "lat": 48.80981,
+  "lon": 2.34975,
+  "ratio_to_normal": {
+   "q10": 0.87,
+   "q50": 1.06,
+   "q90": 1.23
+  },
+  "entries_hour": {
+   "q10": 141,
+   "q50": 171,
+   "q90": 199
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70452",
+  "name": "Kreml.Bicetre",
+  "lat": 48.81013,
+  "lon": 2.36226,
+  "ratio_to_normal": {
+   "q10": 0.9,
+   "q50": 1.01,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 151,
+   "q50": 169,
+   "q90": 181
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70488",
+  "name": "Mairie D'Ivry",
+  "lat": 48.81052,
+  "lon": 2.38429,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.98,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 134,
+   "q50": 169,
+   "q90": 202
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70505",
+  "name": "Clamart",
+  "lat": 48.81424,
+  "lon": 2.27449,
+  "ratio_to_normal": {
+   "q10": 0.74,
+   "q50": 0.95,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 25,
+   "q50": 32,
+   "q90": 37
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70515",
+  "name": "Meudon",
+  "lat": 48.81488,
+  "lon": 2.24092,
+  "ratio_to_normal": {
+   "q10": 0.6,
+   "q50": 1.21,
+   "q90": 1.7
+  },
+  "entries_hour": {
+   "q10": 8,
+   "q50": 16,
+   "q90": 22
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70522",
+  "name": "Alfort-Ecole V",
+  "lat": 48.8148,
+  "lon": 2.42238,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.95,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 125,
+   "q50": 144,
+   "q90": 160
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70537",
+  "name": "Pierre Curie",
+  "lat": 48.81593,
+  "lon": 2.37727,
+  "ratio_to_normal": {
+   "q10": 0.9,
+   "q50": 1.0,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 84,
+   "q50": 93,
+   "q90": 100
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70543",
+  "name": "Gentilly",
+  "lat": 48.81523,
+  "lon": 2.34089,
+  "ratio_to_normal": {
+   "q10": 0.42,
+   "q50": 0.82,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 40,
+   "q50": 79,
+   "q90": 104
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70562",
+  "name": "Malak.Et.Dolet",
+  "lat": 48.81531,
+  "lon": 2.29708,
+  "ratio_to_normal": {
+   "q10": 0.74,
+   "q50": 0.99,
+   "q90": 1.26
+  },
+  "entries_hour": {
+   "q10": 73,
+   "q50": 84,
+   "q90": 94
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "70584",
+  "name": "Vanves Malakoff",
+  "lat": 48.81839,
+  "lon": 2.29206,
+  "ratio_to_normal": {
+   "q10": 0.73,
+   "q50": 0.9,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 22,
+   "q50": 27,
+   "q90": 30
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70586",
+  "name": "M. Montrouge",
+  "lat": 48.81868,
+  "lon": 2.31974,
+  "ratio_to_normal": {
+   "q10": 0.87,
+   "q50": 1.01,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 221,
+   "q50": 256,
+   "q90": 287
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70596",
+  "name": "Porte D'Italie",
+  "lat": 48.81914,
+  "lon": 2.35992,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.98,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 100,
+   "q50": 121,
+   "q90": 137
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70604",
+  "name": "Pte De Choisy",
+  "lat": 48.8197,
+  "lon": 2.36458,
+  "ratio_to_normal": {
+   "q10": 0.89,
+   "q50": 0.99,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 231,
+   "q50": 255,
+   "q90": 277
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70612",
+  "name": "Issy Gare",
+  "lat": 48.81934,
+  "lon": 2.25789,
+  "ratio_to_normal": {
+   "q10": 0.18,
+   "q50": 0.53,
+   "q90": 0.85
+  },
+  "entries_hour": {
+   "q10": 4,
+   "q50": 13,
+   "q90": 21
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70623",
+  "name": "Cite Univ.",
+  "lat": 48.82072,
+  "lon": 2.33878,
+  "ratio_to_normal": {
+   "q10": 0.15,
+   "q50": 0.61,
+   "q90": 0.89
+  },
+  "entries_hour": {
+   "q10": 84,
+   "q50": 344,
+   "q90": 501
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70636",
+  "name": "Porte D'Ivry",
+  "lat": 48.82159,
+  "lon": 2.36967,
+  "ratio_to_normal": {
+   "q10": 0.79,
+   "q50": 0.91,
+   "q90": 1.0
+  },
+  "entries_hour": {
+   "q10": 82,
+   "q50": 95,
+   "q90": 105
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70640",
+  "name": "Joinville-Le-P",
+  "lat": 48.82104,
+  "lon": 2.46386,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.9,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 232,
+   "q50": 267,
+   "q90": 300
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70645",
+  "name": "Maison Blanche",
+  "lat": 48.8218,
+  "lon": 2.3588,
+  "ratio_to_normal": {
+   "q10": 0.93,
+   "q50": 1.06,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 942,
+   "q50": 1068,
+   "q90": 1165
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70648",
+  "name": "Charenton-Eco.",
+  "lat": 48.8219,
+  "lon": 2.41313,
+  "ratio_to_normal": {
+   "q10": 0.91,
+   "q50": 1.02,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 129,
+   "q50": 144,
+   "q90": 157
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70657",
+  "name": "Pte D'Orleans",
+  "lat": 48.82328,
+  "lon": 2.32554,
+  "ratio_to_normal": {
+   "q10": 0.79,
+   "q50": 1.07,
+   "q90": 1.37
+  },
+  "entries_hour": {
+   "q10": 370,
+   "q50": 502,
+   "q90": 645
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70671",
+  "name": "Mairie D'Issy",
+  "lat": 48.82431,
+  "lon": 2.27367,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 1.05,
+   "q90": 1.18
+  },
+  "entries_hour": {
+   "q10": 154,
+   "q50": 190,
+   "q90": 214
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70686",
+  "name": "Sevres Ville",
+  "lat": 48.82724,
+  "lon": 2.20072,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.94,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 16,
+   "q50": 21,
+   "q90": 24
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70698",
+  "name": "Pont De Sevres",
+  "lat": 48.82975,
+  "lon": 2.23103,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 0.99,
+   "q90": 1.14
+  },
+  "entries_hour": {
+   "q10": 362,
+   "q50": 424,
+   "q90": 491
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70705",
+  "name": "Vaucresson",
+  "lat": 48.83664,
+  "lon": 2.1527,
+  "ratio_to_normal": {
+   "q10": 0.73,
+   "q50": 0.94,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 13,
+   "q50": 17,
+   "q90": 20
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70713",
+  "name": "Garches Marnes",
+  "lat": 48.83828,
+  "lon": 2.18711,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 1.0,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 29,
+   "q50": 35,
+   "q90": 41
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70721",
+  "name": "Boulogne-St.Cl",
+  "lat": 48.84075,
+  "lon": 2.22854,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.93,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 132,
+   "q50": 162,
+   "q90": 186
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70829",
+  "name": "Suresnes",
+  "lat": 48.87171,
+  "lon": 2.22103,
+  "ratio_to_normal": {
+   "q10": 0.74,
+   "q50": 0.88,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 57,
+   "q50": 68,
+   "q90": 81
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70902",
+  "name": "Rueil-Malmais.",
+  "lat": 48.88757,
+  "lon": 2.17258,
+  "ratio_to_normal": {
+   "q10": 0.86,
+   "q50": 0.96,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 209,
+   "q50": 233,
+   "q90": 255
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70940",
+  "name": "Nanterre-Ville",
+  "lat": 48.89513,
+  "lon": 2.19536,
+  "ratio_to_normal": {
+   "q10": 0.87,
+   "q50": 0.98,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 185,
+   "q50": 209,
+   "q90": 227
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70945",
+  "name": "Nanterre-Pref.",
+  "lat": 48.89575,
+  "lon": 2.22321,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.92,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 251,
+   "q50": 305,
+   "q90": 359
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70956",
+  "name": "Nanterre-Univ.",
+  "lat": 48.90116,
+  "lon": 2.21343,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.87,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 282,
+   "q50": 348,
+   "q90": 408
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "70990",
+  "name": "Corent.Celton",
+  "lat": 48.82709,
+  "lon": 2.27941,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.96,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 121,
+   "q50": 150,
+   "q90": 171
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71001",
+  "name": "Tolbiac",
+  "lat": 48.82643,
+  "lon": 2.35725,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 0.97,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 163,
+   "q50": 189,
+   "q90": 208
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71006",
+  "name": "Porte D.Vanves",
+  "lat": 48.82761,
+  "lon": 2.30609,
+  "ratio_to_normal": {
+   "q10": 0.61,
+   "q50": 0.82,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 216,
+   "q50": 255,
+   "q90": 284
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "71013",
+  "name": "Corvisart",
+  "lat": 48.82979,
+  "lon": 2.35041,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.9,
+   "q90": 0.98
+  },
+  "entries_hour": {
+   "q10": 137,
+   "q50": 160,
+   "q90": 176
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71016",
+  "name": "Issy Val Sei",
+  "lat": 48.83024,
+  "lon": 2.26362,
+  "ratio_to_normal": {
+   "q10": 0.2,
+   "q50": 0.66,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 23,
+   "q50": 77,
+   "q90": 130
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71026",
+  "name": "Glaciere",
+  "lat": 48.83113,
+  "lon": 2.34351,
+  "ratio_to_normal": {
+   "q10": 0.83,
+   "q50": 0.93,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 199,
+   "q50": 224,
+   "q90": 242
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71030",
+  "name": "Alesia",
+  "lat": 48.82819,
+  "lon": 2.32716,
+  "ratio_to_normal": {
+   "q10": 0.94,
+   "q50": 1.04,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 349,
+   "q50": 388,
+   "q90": 413
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71033",
+  "name": "Place D'Italie",
+  "lat": 48.83111,
+  "lon": 2.35578,
+  "ratio_to_normal": {
+   "q10": 0.71,
+   "q50": 0.97,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 737,
+   "q50": 1004,
+   "q90": 1128
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71034",
+  "name": "Billancourt",
+  "lat": 48.83174,
+  "lon": 2.23744,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.92,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 97,
+   "q50": 114,
+   "q90": 129
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71039",
+  "name": "Plaisance",
+  "lat": 48.83183,
+  "lon": 2.31412,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.96,
+   "q90": 1.24
+  },
+  "entries_hour": {
+   "q10": 196,
+   "q50": 236,
+   "q90": 267
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "71041",
+  "name": "Saint-Jacques",
+  "lat": 48.8329,
+  "lon": 2.33714,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.9,
+   "q90": 0.99
+  },
+  "entries_hour": {
+   "q10": 96,
+   "q50": 111,
+   "q90": 122
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71043",
+  "name": "Nationale",
+  "lat": 48.83322,
+  "lon": 2.36286,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 0.91,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 112,
+   "q50": 143,
+   "q90": 162
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71045",
+  "name": "Porte D.Vers.",
+  "lat": 48.83233,
+  "lon": 2.28777,
+  "ratio_to_normal": {
+   "q10": 0.66,
+   "q50": 0.98,
+   "q90": 1.67
+  },
+  "entries_hour": {
+   "q10": 427,
+   "q50": 631,
+   "q90": 1078
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71054",
+  "name": "Marcel Sembat",
+  "lat": 48.83363,
+  "lon": 2.24358,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.95,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 350,
+   "q50": 409,
+   "q90": 456
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71056",
+  "name": "Denfert-Roch.",
+  "lat": 48.83361,
+  "lon": 2.3326,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.99,
+   "q90": 1.14
+  },
+  "entries_hour": {
+   "q10": 1135,
+   "q50": 1377,
+   "q90": 1581
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71063",
+  "name": "Campo-Formio",
+  "lat": 48.83515,
+  "lon": 2.35857,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.96,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 76,
+   "q50": 89,
+   "q90": 100
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71073",
+  "name": "Balard",
+  "lat": 48.83621,
+  "lon": 2.27822,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.93,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 258,
+   "q50": 292,
+   "q90": 325
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71075",
+  "name": "Convention",
+  "lat": 48.8371,
+  "lon": 2.29623,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 0.97,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 222,
+   "q50": 268,
+   "q90": 301
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71076",
+  "name": "Les Gobelins",
+  "lat": 48.83593,
+  "lon": 2.35254,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 0.98,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 232,
+   "q50": 266,
+   "q90": 292
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71084",
+  "name": "Pte St-Cloud",
+  "lat": 48.83796,
+  "lon": 2.25712,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 1.01,
+   "q90": 1.38
+  },
+  "entries_hour": {
+   "q10": 455,
+   "q50": 600,
+   "q90": 818
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71086",
+  "name": "Lourmel",
+  "lat": 48.83873,
+  "lon": 2.28214,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.92,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 101,
+   "q50": 115,
+   "q90": 127
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71088",
+  "name": "Raspail",
+  "lat": 48.83896,
+  "lon": 2.33075,
+  "ratio_to_normal": {
+   "q10": 0.65,
+   "q50": 0.83,
+   "q90": 0.97
+  },
+  "entries_hour": {
+   "q10": 117,
+   "q50": 151,
+   "q90": 176
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71091",
+  "name": "Vaugirard",
+  "lat": 48.83952,
+  "lon": 2.30111,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.96,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 152,
+   "q50": 182,
+   "q90": 203
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71092",
+  "name": "Saint-Marcel",
+  "lat": 48.83843,
+  "lon": 2.36097,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.89,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 106,
+   "q50": 123,
+   "q90": 140
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71100",
+  "name": "Censier Daub.",
+  "lat": 48.84023,
+  "lon": 2.35161,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.9,
+   "q90": 0.99
+  },
+  "entries_hour": {
+   "q10": 260,
+   "q50": 299,
+   "q90": 329
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71106",
+  "name": "Port-Royal",
+  "lat": 48.84003,
+  "lon": 2.3371,
+  "ratio_to_normal": {
+   "q10": 0.49,
+   "q50": 0.73,
+   "q90": 0.93
+  },
+  "entries_hour": {
+   "q10": 91,
+   "q50": 134,
+   "q90": 171
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71108",
+  "name": "Edgar Quinet",
+  "lat": 48.84066,
+  "lon": 2.32638,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.96,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 452,
+   "q50": 535,
+   "q90": 594
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71113",
+  "name": "Volontaires",
+  "lat": 48.84151,
+  "lon": 2.30795,
+  "ratio_to_normal": {
+   "q10": 0.86,
+   "q50": 0.99,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 112,
+   "q50": 129,
+   "q90": 143
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71117",
+  "name": "Vavin",
+  "lat": 48.84222,
+  "lon": 2.32901,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 1.02,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 289,
+   "q50": 351,
+   "q90": 398
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71124",
+  "name": "Exelmans",
+  "lat": 48.84241,
+  "lon": 2.25961,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 1.01,
+   "q90": 1.22
+  },
+  "entries_hour": {
+   "q10": 133,
+   "q50": 167,
+   "q90": 201
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71125",
+  "name": "Pasteur",
+  "lat": 48.84277,
+  "lon": 2.31263,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.9,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 169,
+   "q50": 220,
+   "q90": 251
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71132",
+  "name": "Commerce",
+  "lat": 48.84479,
+  "lon": 2.29395,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.01,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 190,
+   "q50": 218,
+   "q90": 237
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71133",
+  "name": "Place Monge",
+  "lat": 48.84287,
+  "lon": 2.35222,
+  "ratio_to_normal": {
+   "q10": 0.89,
+   "q50": 1.02,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 371,
+   "q50": 424,
+   "q90": 461
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71135",
+  "name": "Gare D'Auster.",
+  "lat": 48.84246,
+  "lon": 2.36541,
+  "ratio_to_normal": {
+   "q10": 1.07,
+   "q50": 1.41,
+   "q90": 1.63
+  },
+  "entries_hour": {
+   "q10": 2564,
+   "q50": 3384,
+   "q90": 3921
+  },
+  "drivers": [
+   "Concert ending at Accor Arena at 22:45 (x1.49, measured on 3 past exceptional days)"
+  ]
+ },
+ {
+  "station_id": "71137",
+  "name": "Felix Faure",
+  "lat": 48.84275,
+  "lon": 2.29191,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.95,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 93,
+   "q50": 108,
+   "q90": 118
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71138",
+  "name": "N.D.Des-Champs",
+  "lat": 48.84494,
+  "lon": 2.32878,
+  "ratio_to_normal": {
+   "q10": 0.62,
+   "q50": 0.79,
+   "q90": 0.91
+  },
+  "entries_hour": {
+   "q10": 99,
+   "q50": 125,
+   "q90": 145
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71139",
+  "name": "Montparnasse",
+  "lat": 48.84222,
+  "lon": 2.32179,
+  "ratio_to_normal": {
+   "q10": 0.79,
+   "q50": 1.04,
+   "q90": 1.33
+  },
+  "entries_hour": {
+   "q10": 8477,
+   "q50": 9650,
+   "q90": 10716
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "71141",
+  "name": "Chardon-Lagach",
+  "lat": 48.8452,
+  "lon": 2.26644,
+  "ratio_to_normal": {
+   "q10": 0.68,
+   "q50": 0.93,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 42,
+   "q50": 57,
+   "q90": 71
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71144",
+  "name": "Sevres-Lecour.",
+  "lat": 48.84563,
+  "lon": 2.30953,
+  "ratio_to_normal": {
+   "q10": 0.59,
+   "q50": 0.81,
+   "q90": 0.96
+  },
+  "entries_hour": {
+   "q10": 89,
+   "q50": 123,
+   "q90": 145
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71147",
+  "name": "Boulogne-J.J.",
+  "lat": 48.84201,
+  "lon": 2.23889,
+  "ratio_to_normal": {
+   "q10": 0.79,
+   "q50": 0.98,
+   "q90": 1.14
+  },
+  "entries_hour": {
+   "q10": 192,
+   "q50": 239,
+   "q90": 278
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71148",
+  "name": "Jussieu",
+  "lat": 48.84605,
+  "lon": 2.35498,
+  "ratio_to_normal": {
+   "q10": 0.71,
+   "q50": 0.84,
+   "q90": 0.96
+  },
+  "entries_hour": {
+   "q10": 276,
+   "q50": 328,
+   "q90": 373
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71150",
+  "name": "Javel",
+  "lat": 48.84666,
+  "lon": 2.27822,
+  "ratio_to_normal": {
+   "q10": 0.58,
+   "q50": 0.89,
+   "q90": 1.2
+  },
+  "entries_hour": {
+   "q10": 300,
+   "q50": 463,
+   "q90": 624
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71153",
+  "name": "Card.Lemoine",
+  "lat": 48.84666,
+  "lon": 2.35162,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 0.94,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 205,
+   "q50": 242,
+   "q90": 273
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71156",
+  "name": "Charl.Michels",
+  "lat": 48.84653,
+  "lon": 2.286,
+  "ratio_to_normal": {
+   "q10": 0.97,
+   "q50": 1.07,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 377,
+   "q50": 417,
+   "q90": 441
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71157",
+  "name": "Segur",
+  "lat": 48.84707,
+  "lon": 2.3074,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.03,
+   "q90": 1.14
+  },
+  "entries_hour": {
+   "q10": 90,
+   "q50": 105,
+   "q90": 116
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71158",
+  "name": "Av.Emile Zola",
+  "lat": 48.847,
+  "lon": 2.29502,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.98,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 84,
+   "q50": 100,
+   "q90": 114
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71159",
+  "name": "Duroc",
+  "lat": 48.84702,
+  "lon": 2.31671,
+  "ratio_to_normal": {
+   "q10": 0.66,
+   "q50": 0.93,
+   "q90": 1.23
+  },
+  "entries_hour": {
+   "q10": 212,
+   "q50": 258,
+   "q90": 298
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "71161",
+  "name": "Luxembourg",
+  "lat": 48.84543,
+  "lon": 2.33976,
+  "ratio_to_normal": {
+   "q10": 0.55,
+   "q50": 0.77,
+   "q90": 0.93
+  },
+  "entries_hour": {
+   "q10": 383,
+   "q50": 540,
+   "q90": 652
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71162",
+  "name": "Mirabeau",
+  "lat": 48.84713,
+  "lon": 2.27276,
+  "ratio_to_normal": {
+   "q10": 0.87,
+   "q50": 1.04,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 111,
+   "q50": 132,
+   "q90": 148
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71166",
+  "name": "Egli.D'Auteuil",
+  "lat": 48.84715,
+  "lon": 2.26914,
+  "ratio_to_normal": {
+   "q10": 0.67,
+   "q50": 1.01,
+   "q90": 1.48
+  },
+  "entries_hour": {
+   "q10": 10,
+   "q50": 14,
+   "q90": 21
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71167",
+  "name": "Cambronne",
+  "lat": 48.84751,
+  "lon": 2.30297,
+  "ratio_to_normal": {
+   "q10": 0.71,
+   "q50": 0.9,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 112,
+   "q50": 143,
+   "q90": 165
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71169",
+  "name": "Pte D'Auteuil",
+  "lat": 48.84797,
+  "lon": 2.25774,
+  "ratio_to_normal": {
+   "q10": 0.38,
+   "q50": 0.54,
+   "q90": 0.75
+  },
+  "entries_hour": {
+   "q10": 46,
+   "q50": 66,
+   "q90": 91
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71170",
+  "name": "Vaneau",
+  "lat": 48.84882,
+  "lon": 2.32126,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.97,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 50,
+   "q50": 60,
+   "q90": 66
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71184",
+  "name": "Saint-Placide",
+  "lat": 48.84688,
+  "lon": 2.32679,
+  "ratio_to_normal": {
+   "q10": 0.86,
+   "q50": 1.02,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 170,
+   "q50": 202,
+   "q90": 225
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71190",
+  "name": "Maubert-Mutua.",
+  "lat": 48.85009,
+  "lon": 2.34821,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 0.93,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 219,
+   "q50": 254,
+   "q90": 282
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71197",
+  "name": "Dupleix",
+  "lat": 48.85043,
+  "lon": 2.29361,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 0.9,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 227,
+   "q50": 285,
+   "q90": 330
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71199",
+  "name": "La Motte-Picq.",
+  "lat": 48.8493,
+  "lon": 2.29873,
+  "ratio_to_normal": {
+   "q10": 0.97,
+   "q50": 1.13,
+   "q90": 1.25
+  },
+  "entries_hour": {
+   "q10": 971,
+   "q50": 1130,
+   "q90": 1252
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71201",
+  "name": "Sully-Morland",
+  "lat": 48.85162,
+  "lon": 2.36152,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.89,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 205,
+   "q50": 258,
+   "q90": 310
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71202",
+  "name": "Saint-Sulpice",
+  "lat": 48.85107,
+  "lon": 2.3307,
+  "ratio_to_normal": {
+   "q10": 0.9,
+   "q50": 1.06,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 249,
+   "q50": 291,
+   "q90": 319
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71203",
+  "name": "Sevres-Babyl.",
+  "lat": 48.8514,
+  "lon": 2.32646,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.04,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 331,
+   "q50": 391,
+   "q90": 426
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71204",
+  "name": "St-Fran.Xavier",
+  "lat": 48.85144,
+  "lon": 2.31441,
+  "ratio_to_normal": {
+   "q10": 0.68,
+   "q50": 0.99,
+   "q90": 1.38
+  },
+  "entries_hour": {
+   "q10": 87,
+   "q50": 111,
+   "q90": 134
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "71206",
+  "name": "M.Ange-Auteuil",
+  "lat": 48.84792,
+  "lon": 2.26415,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 1.0,
+   "q90": 1.19
+  },
+  "entries_hour": {
+   "q10": 140,
+   "q50": 172,
+   "q90": 205
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71212",
+  "name": "Avenue Du President Kennedy",
+  "lat": 48.85365,
+  "lon": 2.27949,
+  "ratio_to_normal": {
+   "q10": 0.65,
+   "q50": 0.99,
+   "q90": 1.46
+  },
+  "entries_hour": {
+   "q10": 26,
+   "q50": 40,
+   "q90": 60
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71216",
+  "name": "St-Germ.D.Pres",
+  "lat": 48.85372,
+  "lon": 2.33378,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.98,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 363,
+   "q50": 437,
+   "q90": 485
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71217",
+  "name": "Pont Marie",
+  "lat": 48.85358,
+  "lon": 2.35716,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.9,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 283,
+   "q50": 332,
+   "q90": 374
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71222",
+  "name": "Saint-Paul",
+  "lat": 48.85524,
+  "lon": 2.36096,
+  "ratio_to_normal": {
+   "q10": 0.9,
+   "q50": 1.01,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 743,
+   "q50": 835,
+   "q90": 896
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71223",
+  "name": "Cite",
+  "lat": 48.85494,
+  "lon": 2.34732,
+  "ratio_to_normal": {
+   "q10": 0.74,
+   "q50": 0.89,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 313,
+   "q50": 378,
+   "q90": 434
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71224",
+  "name": "Ec.Militaire",
+  "lat": 48.85489,
+  "lon": 2.3064,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.92,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 761,
+   "q50": 898,
+   "q90": 1016
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71227",
+  "name": "Rue Du Bac",
+  "lat": 48.8552,
+  "lon": 2.32582,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 1.01,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 151,
+   "q50": 186,
+   "q90": 215
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71229",
+  "name": "Boulainvilliers",
+  "lat": 48.85697,
+  "lon": 2.27479,
+  "ratio_to_normal": {
+   "q10": 0.64,
+   "q50": 0.93,
+   "q90": 1.22
+  },
+  "entries_hour": {
+   "q10": 25,
+   "q50": 36,
+   "q90": 47
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71232",
+  "name": "Varenne",
+  "lat": 48.85687,
+  "lon": 2.31506,
+  "ratio_to_normal": {
+   "q10": 0.54,
+   "q50": 0.81,
+   "q90": 1.24
+  },
+  "entries_hour": {
+   "q10": 94,
+   "q50": 123,
+   "q90": 163
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "71237",
+  "name": "Passy",
+  "lat": 48.85745,
+  "lon": 2.28581,
+  "ratio_to_normal": {
+   "q10": 0.67,
+   "q50": 0.86,
+   "q90": 0.99
+  },
+  "entries_hour": {
+   "q10": 362,
+   "q50": 464,
+   "q90": 537
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71242",
+  "name": "Latour-Maub.",
+  "lat": 48.85773,
+  "lon": 2.31057,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 0.99,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 193,
+   "q50": 226,
+   "q90": 254
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71243",
+  "name": "Ranelagh",
+  "lat": 48.85549,
+  "lon": 2.27011,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 1.0,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 118,
+   "q50": 146,
+   "q90": 165
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71253",
+  "name": "Pont-Neuf",
+  "lat": 48.85855,
+  "lon": 2.34223,
+  "ratio_to_normal": {
+   "q10": 0.59,
+   "q50": 0.86,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 327,
+   "q50": 478,
+   "q90": 646
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71264",
+  "name": "Chatelet",
+  "lat": 48.85863,
+  "lon": 2.34705,
+  "ratio_to_normal": {
+   "q10": 0.83,
+   "q50": 1.0,
+   "q90": 1.14
+  },
+  "entries_hour": {
+   "q10": 16162,
+   "q50": 19430,
+   "q90": 22133
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71269",
+  "name": "Musee D'Orsay",
+  "lat": 48.86035,
+  "lon": 2.32676,
+  "ratio_to_normal": {
+   "q10": 0.6,
+   "q50": 0.83,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 138,
+   "q50": 191,
+   "q90": 234
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71270",
+  "name": "Solferino",
+  "lat": 48.8585,
+  "lon": 2.32317,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.91,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 114,
+   "q50": 136,
+   "q90": 158
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71273",
+  "name": "Rambuteau",
+  "lat": 48.8612,
+  "lon": 2.3535,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.02,
+   "q90": 1.14
+  },
+  "entries_hour": {
+   "q10": 347,
+   "q50": 402,
+   "q90": 450
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71274",
+  "name": "Invalides",
+  "lat": 48.8611,
+  "lon": 2.31377,
+  "ratio_to_normal": {
+   "q10": 0.61,
+   "q50": 0.9,
+   "q90": 1.27
+  },
+  "entries_hour": {
+   "q10": 1229,
+   "q50": 1576,
+   "q90": 1925
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "71277",
+  "name": "Filles Du Calv",
+  "lat": 48.86326,
+  "lon": 2.36666,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 1.03,
+   "q90": 1.21
+  },
+  "entries_hour": {
+   "q10": 217,
+   "q50": 271,
+   "q90": 320
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71284",
+  "name": "Tuileries",
+  "lat": 48.86434,
+  "lon": 2.33013,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 1.02,
+   "q90": 1.2
+  },
+  "entries_hour": {
+   "q10": 284,
+   "q50": 379,
+   "q90": 445
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71285",
+  "name": "Trocadero",
+  "lat": 48.86334,
+  "lon": 2.28691,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.94,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 2662,
+   "q50": 3052,
+   "q90": 3461
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71286",
+  "name": "Avenue Henri Martin",
+  "lat": 48.86546,
+  "lon": 2.27216,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.92,
+   "q90": 1.14
+  },
+  "entries_hour": {
+   "q10": 17,
+   "q50": 23,
+   "q90": 29
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71290",
+  "name": "Alma-Marceau",
+  "lat": 48.86477,
+  "lon": 2.30099,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.95,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 982,
+   "q50": 1206,
+   "q90": 1407
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71292",
+  "name": "Rue D.La Pompe",
+  "lat": 48.86394,
+  "lon": 2.27844,
+  "ratio_to_normal": {
+   "q10": 0.71,
+   "q50": 0.96,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 114,
+   "q50": 154,
+   "q90": 181
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71293",
+  "name": "Arts.Metiers",
+  "lat": 48.86545,
+  "lon": 2.35673,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 1.0,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 505,
+   "q50": 600,
+   "q90": 679
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71294",
+  "name": "Iena",
+  "lat": 48.86479,
+  "lon": 2.29416,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 0.98,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 485,
+   "q50": 596,
+   "q90": 704
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71296",
+  "name": "Temple",
+  "lat": 48.86651,
+  "lon": 2.3608,
+  "ratio_to_normal": {
+   "q10": 0.79,
+   "q50": 0.98,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 124,
+   "q50": 154,
+   "q90": 177
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71297",
+  "name": "Palais-Royal",
+  "lat": 48.86259,
+  "lon": 2.33669,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.92,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 1082,
+   "q50": 1267,
+   "q90": 1450
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71298",
+  "name": "Concorde",
+  "lat": 48.86642,
+  "lon": 2.32273,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.98,
+   "q90": 1.14
+  },
+  "entries_hour": {
+   "q10": 731,
+   "q50": 873,
+   "q90": 1012
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71301",
+  "name": "Boissiere",
+  "lat": 48.86698,
+  "lon": 2.29006,
+  "ratio_to_normal": {
+   "q10": 0.67,
+   "q50": 0.83,
+   "q90": 0.97
+  },
+  "entries_hour": {
+   "q10": 110,
+   "q50": 137,
+   "q90": 160
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71305",
+  "name": "Champs-Elysees",
+  "lat": 48.86775,
+  "lon": 2.31372,
+  "ratio_to_normal": {
+   "q10": 0.65,
+   "q50": 0.97,
+   "q90": 1.43
+  },
+  "entries_hour": {
+   "q10": 669,
+   "q50": 861,
+   "q90": 1105
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "71311",
+  "name": "Republique",
+  "lat": 48.86765,
+  "lon": 2.36375,
+  "ratio_to_normal": {
+   "q10": 0.89,
+   "q50": 1.01,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 2519,
+   "q50": 2845,
+   "q90": 3043
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71313",
+  "name": "Quatre-Septemb",
+  "lat": 48.86964,
+  "lon": 2.33623,
+  "ratio_to_normal": {
+   "q10": 0.94,
+   "q50": 1.08,
+   "q90": 1.21
+  },
+  "entries_hour": {
+   "q10": 227,
+   "q50": 261,
+   "q90": 292
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71315",
+  "name": "Victor Hugo",
+  "lat": 48.8698,
+  "lon": 2.28534,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.96,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 204,
+   "q50": 242,
+   "q90": 291
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71318",
+  "name": "F.D.Roosevelt",
+  "lat": 48.86907,
+  "lon": 2.30906,
+  "ratio_to_normal": {
+   "q10": 0.75,
+   "q50": 1.0,
+   "q90": 1.24
+  },
+  "entries_hour": {
+   "q10": 823,
+   "q50": 1097,
+   "q90": 1366
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71320",
+  "name": "Bonne Nouvelle",
+  "lat": 48.87059,
+  "lon": 2.34849,
+  "ratio_to_normal": {
+   "q10": 0.95,
+   "q50": 1.13,
+   "q90": 1.26
+  },
+  "entries_hour": {
+   "q10": 742,
+   "q50": 883,
+   "q90": 986
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71321",
+  "name": "Avenue Foch",
+  "lat": 48.86983,
+  "lon": 2.27481,
+  "ratio_to_normal": {
+   "q10": 0.58,
+   "q50": 0.88,
+   "q90": 1.37
+  },
+  "entries_hour": {
+   "q10": 19,
+   "q50": 29,
+   "q90": 44
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71322",
+  "name": "J.Bonsergent",
+  "lat": 48.8704,
+  "lon": 2.3614,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 0.97,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 316,
+   "q50": 361,
+   "q90": 390
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71324",
+  "name": "Madeleine",
+  "lat": 48.87018,
+  "lon": 2.32573,
+  "ratio_to_normal": {
+   "q10": 0.92,
+   "q50": 1.07,
+   "q90": 1.23
+  },
+  "entries_hour": {
+   "q10": 845,
+   "q50": 978,
+   "q90": 1124
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71326",
+  "name": "Gds Boulevards",
+  "lat": 48.87126,
+  "lon": 2.34456,
+  "ratio_to_normal": {
+   "q10": 0.87,
+   "q50": 1.04,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 972,
+   "q50": 1162,
+   "q90": 1308
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71328",
+  "name": "George V",
+  "lat": 48.87202,
+  "lon": 2.30056,
+  "ratio_to_normal": {
+   "q10": 0.53,
+   "q50": 0.85,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 332,
+   "q50": 533,
+   "q90": 711
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71330",
+  "name": "Richelieu-Dr.",
+  "lat": 48.87194,
+  "lon": 2.33866,
+  "ratio_to_normal": {
+   "q10": 0.92,
+   "q50": 1.06,
+   "q90": 1.19
+  },
+  "entries_hour": {
+   "q10": 585,
+   "q50": 673,
+   "q90": 752
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71333",
+  "name": "Chateau D'Eau",
+  "lat": 48.87262,
+  "lon": 2.35615,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.01,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 449,
+   "q50": 516,
+   "q90": 557
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71334",
+  "name": "St-Ph.Du-Roule",
+  "lat": 48.87205,
+  "lon": 2.31002,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 1.01,
+   "q90": 1.28
+  },
+  "entries_hour": {
+   "q10": 147,
+   "q50": 191,
+   "q90": 242
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71337",
+  "name": "Opera",
+  "lat": 48.87058,
+  "lon": 2.33176,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 1.02,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 1555,
+   "q50": 1870,
+   "q90": 2109
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71346",
+  "name": "Miromesnil",
+  "lat": 48.87375,
+  "lon": 2.3146,
+  "ratio_to_normal": {
+   "q10": 0.66,
+   "q50": 0.92,
+   "q90": 1.27
+  },
+  "entries_hour": {
+   "q10": 332,
+   "q50": 401,
+   "q90": 483
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "71347",
+  "name": "Ch.D.G.Etoile",
+  "lat": 48.87473,
+  "lon": 2.29551,
+  "ratio_to_normal": {
+   "q10": 0.59,
+   "q50": 0.96,
+   "q90": 1.32
+  },
+  "entries_hour": {
+   "q10": 2121,
+   "q50": 3449,
+   "q90": 4744
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71348",
+  "name": "Argentine",
+  "lat": 48.87534,
+  "lon": 2.29013,
+  "ratio_to_normal": {
+   "q10": 0.51,
+   "q50": 0.83,
+   "q90": 1.18
+  },
+  "entries_hour": {
+   "q10": 60,
+   "q50": 96,
+   "q90": 138
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71350",
+  "name": "N.D.De-Lorette",
+  "lat": 48.87605,
+  "lon": 2.3375,
+  "ratio_to_normal": {
+   "q10": 0.73,
+   "q50": 0.94,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 218,
+   "q50": 282,
+   "q90": 326
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71351",
+  "name": "Cadet",
+  "lat": 48.87601,
+  "lon": 2.34457,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 0.97,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 292,
+   "q50": 332,
+   "q90": 365
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71355",
+  "name": "Trinite",
+  "lat": 48.87633,
+  "lon": 2.33311,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.04,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 183,
+   "q50": 214,
+   "q90": 243
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71359",
+  "name": "Gare De L'Est",
+  "lat": 48.87663,
+  "lon": 2.35858,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.92,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 4399,
+   "q50": 5292,
+   "q90": 6305
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71363",
+  "name": "Poissonniere",
+  "lat": 48.8771,
+  "lon": 2.34878,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.92,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 195,
+   "q50": 237,
+   "q90": 264
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71366",
+  "name": "Saint-Georges",
+  "lat": 48.87817,
+  "lon": 2.33786,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 1.0,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 181,
+   "q50": 221,
+   "q90": 253
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71367",
+  "name": "Ternes",
+  "lat": 48.87797,
+  "lon": 2.29831,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 1.06,
+   "q90": 1.37
+  },
+  "entries_hour": {
+   "q10": 252,
+   "q50": 350,
+   "q90": 451
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71370",
+  "name": "Saint-Lazare",
+  "lat": 48.87616,
+  "lon": 2.32511,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.97,
+   "q90": 1.2
+  },
+  "entries_hour": {
+   "q10": 13676,
+   "q50": 15216,
+   "q90": 16407
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "71376",
+  "name": "Courcelles",
+  "lat": 48.87933,
+  "lon": 2.30407,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 0.87,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 117,
+   "q50": 141,
+   "q90": 169
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71379",
+  "name": "Porte Maillot",
+  "lat": 48.87789,
+  "lon": 2.28367,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.06,
+   "q90": 1.33
+  },
+  "entries_hour": {
+   "q10": 3270,
+   "q50": 3956,
+   "q90": 4957
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71382",
+  "name": "Liege",
+  "lat": 48.87963,
+  "lon": 2.32702,
+  "ratio_to_normal": {
+   "q10": 0.66,
+   "q50": 0.94,
+   "q90": 1.26
+  },
+  "entries_hour": {
+   "q10": 131,
+   "q50": 163,
+   "q90": 190
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "71403",
+  "name": "Villiers",
+  "lat": 48.88109,
+  "lon": 2.31472,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 0.98,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 308,
+   "q50": 363,
+   "q90": 404
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71407",
+  "name": "Louis Blanc",
+  "lat": 48.88107,
+  "lon": 2.36469,
+  "ratio_to_normal": {
+   "q10": 0.86,
+   "q50": 0.98,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 178,
+   "q50": 203,
+   "q90": 223
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71408",
+  "name": "Rome",
+  "lat": 48.88233,
+  "lon": 2.3218,
+  "ratio_to_normal": {
+   "q10": 0.74,
+   "q50": 0.89,
+   "q90": 1.0
+  },
+  "entries_hour": {
+   "q10": 167,
+   "q50": 201,
+   "q90": 226
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71409",
+  "name": "Pigalle",
+  "lat": 48.88224,
+  "lon": 2.3377,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.92,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 890,
+   "q50": 1047,
+   "q90": 1173
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71410",
+  "name": "Gare Du Nord",
+  "lat": 48.8809,
+  "lon": 2.35669,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 0.97,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 9762,
+   "q50": 11328,
+   "q90": 13083
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71416",
+  "name": "Malesherbes",
+  "lat": 48.88289,
+  "lon": 2.30905,
+  "ratio_to_normal": {
+   "q10": 0.66,
+   "q50": 0.88,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 55,
+   "q50": 73,
+   "q90": 94
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71419",
+  "name": "Anvers",
+  "lat": 48.88297,
+  "lon": 2.34467,
+  "ratio_to_normal": {
+   "q10": 0.75,
+   "q50": 0.92,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 508,
+   "q50": 628,
+   "q90": 754
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71420",
+  "name": "Blanche",
+  "lat": 48.88356,
+  "lon": 2.33338,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.92,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 657,
+   "q50": 744,
+   "q90": 836
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71422",
+  "name": "Puteaux",
+  "lat": 48.88337,
+  "lon": 2.23375,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.92,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 53,
+   "q50": 63,
+   "q90": 70
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71423",
+  "name": "Wagram",
+  "lat": 48.88381,
+  "lon": 2.30467,
+  "ratio_to_normal": {
+   "q10": 0.86,
+   "q50": 1.02,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 86,
+   "q50": 101,
+   "q90": 116
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71426",
+  "name": "Barbes-Roch.",
+  "lat": 48.88361,
+  "lon": 2.35014,
+  "ratio_to_normal": {
+   "q10": 0.73,
+   "q50": 0.91,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 612,
+   "q50": 755,
+   "q90": 867
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71432",
+  "name": "Abbesses",
+  "lat": 48.88459,
+  "lon": 2.33795,
+  "ratio_to_normal": {
+   "q10": 0.79,
+   "q50": 0.96,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 302,
+   "q50": 365,
+   "q90": 428
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71434",
+  "name": "La Chapelle",
+  "lat": 48.8844,
+  "lon": 2.3604,
+  "ratio_to_normal": {
+   "q10": 0.9,
+   "q50": 0.99,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 656,
+   "q50": 722,
+   "q90": 769
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71435",
+  "name": "Place Clichy",
+  "lat": 48.8839,
+  "lon": 2.32789,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 1.03,
+   "q90": 1.3
+  },
+  "entries_hour": {
+   "q10": 817,
+   "q50": 936,
+   "q90": 1029
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "71442",
+  "name": "Pont D.Neuilly",
+  "lat": 48.88471,
+  "lon": 2.26052,
+  "ratio_to_normal": {
+   "q10": 0.83,
+   "q50": 0.93,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 235,
+   "q50": 265,
+   "q90": 294
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71450",
+  "name": "Pte Champerret",
+  "lat": 48.88578,
+  "lon": 2.29246,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 1.03,
+   "q90": 1.22
+  },
+  "entries_hour": {
+   "q10": 121,
+   "q50": 156,
+   "q90": 185
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71453",
+  "name": "Pereire",
+  "lat": 48.88547,
+  "lon": 2.2985,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 1.04,
+   "q90": 1.21
+  },
+  "entries_hour": {
+   "q10": 289,
+   "q50": 352,
+   "q90": 410
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71469",
+  "name": "Chateau Rouge",
+  "lat": 48.88671,
+  "lon": 2.34956,
+  "ratio_to_normal": {
+   "q10": 0.86,
+   "q50": 0.99,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 538,
+   "q50": 621,
+   "q90": 682
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71474",
+  "name": "La Fourche",
+  "lat": 48.88718,
+  "lon": 2.32578,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 1.03,
+   "q90": 1.33
+  },
+  "entries_hour": {
+   "q10": 124,
+   "q50": 155,
+   "q90": 174
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "71475",
+  "name": "Pont-Cardinet",
+  "lat": 48.88889,
+  "lon": 2.31445,
+  "ratio_to_normal": {
+   "q10": 0.86,
+   "q50": 0.98,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 1521,
+   "q50": 1724,
+   "q90": 1884
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71485",
+  "name": "Esplanade Def.",
+  "lat": 48.88814,
+  "lon": 2.24979,
+  "ratio_to_normal": {
+   "q10": 0.79,
+   "q50": 0.9,
+   "q90": 1.0
+  },
+  "entries_hour": {
+   "q10": 259,
+   "q50": 293,
+   "q90": 324
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71492",
+  "name": "Lamarck-Caul.",
+  "lat": 48.88967,
+  "lon": 2.33876,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.01,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 200,
+   "q50": 230,
+   "q90": 248
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71510",
+  "name": "Marx Dormoy",
+  "lat": 48.89049,
+  "lon": 2.36,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.93,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 186,
+   "q50": 213,
+   "q90": 232
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71511",
+  "name": "Marcadet-Pois.",
+  "lat": 48.89145,
+  "lon": 2.34972,
+  "ratio_to_normal": {
+   "q10": 0.93,
+   "q50": 1.03,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 473,
+   "q50": 524,
+   "q90": 554
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71517",
+  "name": "La Defense",
+  "lat": 48.89221,
+  "lon": 2.23774,
+  "ratio_to_normal": {
+   "q10": 0.91,
+   "q50": 1.05,
+   "q90": 1.18
+  },
+  "entries_hour": {
+   "q10": 11226,
+   "q50": 13035,
+   "q90": 14635
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71519",
+  "name": "Anatole France",
+  "lat": 48.89208,
+  "lon": 2.28501,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.95,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 96,
+   "q50": 111,
+   "q90": 124
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71521",
+  "name": "Jules Joffrin",
+  "lat": 48.89242,
+  "lon": 2.34476,
+  "ratio_to_normal": {
+   "q10": 0.86,
+   "q50": 1.03,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 220,
+   "q50": 264,
+   "q90": 301
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71528",
+  "name": "Guy Moquet",
+  "lat": 48.89221,
+  "lon": 2.32722,
+  "ratio_to_normal": {
+   "q10": 0.73,
+   "q50": 0.99,
+   "q90": 1.25
+  },
+  "entries_hour": {
+   "q10": 234,
+   "q50": 277,
+   "q90": 304
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "71545",
+  "name": "Pte De Clichy",
+  "lat": 48.89451,
+  "lon": 2.3141,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.92,
+   "q90": 1.2
+  },
+  "entries_hour": {
+   "q10": 1139,
+   "q50": 1322,
+   "q90": 1492
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "71556",
+  "name": "Simplon",
+  "lat": 48.89434,
+  "lon": 2.34743,
+  "ratio_to_normal": {
+   "q10": 0.92,
+   "q50": 1.05,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 229,
+   "q50": 260,
+   "q90": 278
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71557",
+  "name": "Olympiades",
+  "lat": 48.82716,
+  "lon": 2.36717,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 1.0,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 382,
+   "q50": 450,
+   "q90": 496
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71558",
+  "name": "Liberte",
+  "lat": 48.82662,
+  "lon": 2.40585,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 0.96,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 98,
+   "q50": 118,
+   "q90": 142
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71572",
+  "name": "Bibliotheque Francois Mitterrand",
+  "lat": 48.82939,
+  "lon": 2.37718,
+  "ratio_to_normal": {
+   "q10": 0.86,
+   "q50": 0.99,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 2154,
+   "q50": 2479,
+   "q90": 2728
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71576",
+  "name": "Cour St-Emili.",
+  "lat": 48.83334,
+  "lon": 2.38663,
+  "ratio_to_normal": {
+   "q10": 0.83,
+   "q50": 1.06,
+   "q90": 1.24
+  },
+  "entries_hour": {
+   "q10": 652,
+   "q50": 833,
+   "q90": 970
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71579",
+  "name": "Pte Charenton",
+  "lat": 48.83236,
+  "lon": 2.39933,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.02,
+   "q90": 1.14
+  },
+  "entries_hour": {
+   "q10": 229,
+   "q50": 263,
+   "q90": 294
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71590",
+  "name": "Nogent-S-Marne",
+  "lat": 48.83429,
+  "lon": 2.47168,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.91,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 122,
+   "q50": 142,
+   "q90": 157
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71591",
+  "name": "Porte Doree",
+  "lat": 48.83515,
+  "lon": 2.40602,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.8,
+   "q90": 0.92
+  },
+  "entries_hour": {
+   "q10": 300,
+   "q50": 348,
+   "q90": 402
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71595",
+  "name": "Michel Bizot",
+  "lat": 48.83712,
+  "lon": 2.40233,
+  "ratio_to_normal": {
+   "q10": 0.92,
+   "q50": 1.04,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 98,
+   "q50": 111,
+   "q90": 121
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71597",
+  "name": "Quai D.La Gare",
+  "lat": 48.83705,
+  "lon": 2.37283,
+  "ratio_to_normal": {
+   "q10": 0.71,
+   "q50": 0.9,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 297,
+   "q50": 374,
+   "q90": 436
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71606",
+  "name": "Dugommier",
+  "lat": 48.83904,
+  "lon": 2.38962,
+  "ratio_to_normal": {
+   "q10": 0.83,
+   "q50": 0.99,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 142,
+   "q50": 167,
+   "q90": 189
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71607",
+  "name": "Bercy",
+  "lat": 48.83964,
+  "lon": 2.38138,
+  "ratio_to_normal": {
+   "q10": 1.22,
+   "q50": 1.52,
+   "q90": 1.88
+  },
+  "entries_hour": {
+   "q10": 1938,
+   "q50": 2424,
+   "q90": 2996
+  },
+  "drivers": [
+   "Concert ending at Accor Arena at 22:45 (x1.44, measured on 5 past exceptional days)"
+  ]
+ },
+ {
+  "station_id": "71609",
+  "name": "Nogent Le Per",
+  "lat": 48.83934,
+  "lon": 2.49419,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.99,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 47,
+   "q50": 60,
+   "q90": 71
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71614",
+  "name": "Daumesnil",
+  "lat": 48.8395,
+  "lon": 2.39594,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 0.98,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 289,
+   "q50": 337,
+   "q90": 374
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71630",
+  "name": "Fontenay-S-B.",
+  "lat": 48.84379,
+  "lon": 2.4635,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.95,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 140,
+   "q50": 174,
+   "q90": 199
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71631",
+  "name": "Montgallet",
+  "lat": 48.84407,
+  "lon": 2.39048,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.92,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 69,
+   "q50": 91,
+   "q90": 107
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71634",
+  "name": "Ch.D.Vincennes",
+  "lat": 48.84446,
+  "lon": 2.44044,
+  "ratio_to_normal": {
+   "q10": 0.66,
+   "q50": 0.86,
+   "q90": 1.2
+  },
+  "entries_hour": {
+   "q10": 293,
+   "q50": 379,
+   "q90": 531
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71637",
+  "name": "Quai.La Rapee",
+  "lat": 48.84648,
+  "lon": 2.36591,
+  "ratio_to_normal": {
+   "q10": 1.31,
+   "q50": 1.57,
+   "q90": 1.84
+  },
+  "entries_hour": {
+   "q10": 248,
+   "q50": 295,
+   "q90": 347
+  },
+  "drivers": [
+   "Concert ending at Accor Arena at 22:45 (x1.59, measured on 5 past exceptional days)"
+  ]
+ },
+ {
+  "station_id": "71639",
+  "name": "Picpus",
+  "lat": 48.84506,
+  "lon": 2.40129,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.9,
+   "q90": 1.0
+  },
+  "entries_hour": {
+   "q10": 43,
+   "q50": 50,
+   "q90": 56
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71647",
+  "name": "St-Mande Tour.",
+  "lat": 48.84642,
+  "lon": 2.41876,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.92,
+   "q90": 1.0
+  },
+  "entries_hour": {
+   "q10": 230,
+   "q50": 262,
+   "q90": 285
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71650",
+  "name": "Berault",
+  "lat": 48.84547,
+  "lon": 2.42921,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 1.05,
+   "q90": 1.41
+  },
+  "entries_hour": {
+   "q10": 109,
+   "q50": 140,
+   "q90": 188
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71651",
+  "name": "Vincennes",
+  "lat": 48.84734,
+  "lon": 2.43243,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.97,
+   "q90": 1.28
+  },
+  "entries_hour": {
+   "q10": 410,
+   "q50": 522,
+   "q90": 689
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71654",
+  "name": "Reuilly-Did.",
+  "lat": 48.84715,
+  "lon": 2.38613,
+  "ratio_to_normal": {
+   "q10": 0.9,
+   "q50": 1.02,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 441,
+   "q50": 499,
+   "q90": 537
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71663",
+  "name": "Pte D. Vincenn",
+  "lat": 48.84723,
+  "lon": 2.4091,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.02,
+   "q90": 1.14
+  },
+  "entries_hour": {
+   "q10": 348,
+   "q50": 407,
+   "q90": 455
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71673",
+  "name": "Nation",
+  "lat": 48.84812,
+  "lon": 2.39556,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 0.86,
+   "q90": 0.98
+  },
+  "entries_hour": {
+   "q10": 1574,
+   "q50": 1878,
+   "q90": 2126
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71693",
+  "name": "Ledru-Rollin",
+  "lat": 48.85152,
+  "lon": 2.3751,
+  "ratio_to_normal": {
+   "q10": 1.27,
+   "q50": 1.54,
+   "q90": 1.74
+  },
+  "entries_hour": {
+   "q10": 584,
+   "q50": 707,
+   "q90": 799
+  },
+  "drivers": [
+   "Concert ending at Accor Arena at 22:45 (x1.51, measured on 3 past exceptional days)"
+  ]
+ },
+ {
+  "station_id": "71694",
+  "name": "Boulets-Montr.",
+  "lat": 48.85217,
+  "lon": 2.38963,
+  "ratio_to_normal": {
+   "q10": 0.79,
+   "q50": 0.94,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 110,
+   "q50": 130,
+   "q90": 146
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71697",
+  "name": "Avron",
+  "lat": 48.85191,
+  "lon": 2.398,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.03,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 125,
+   "q50": 146,
+   "q90": 159
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71703",
+  "name": "Maraichers",
+  "lat": 48.85273,
+  "lon": 2.40609,
+  "ratio_to_normal": {
+   "q10": 0.79,
+   "q50": 0.9,
+   "q90": 0.98
+  },
+  "entries_hour": {
+   "q10": 137,
+   "q50": 156,
+   "q90": 171
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71710",
+  "name": "Pte Montreuil",
+  "lat": 48.85338,
+  "lon": 2.41132,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.89,
+   "q90": 0.99
+  },
+  "entries_hour": {
+   "q10": 176,
+   "q50": 205,
+   "q90": 228
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71718",
+  "name": "Val D.Fontenay",
+  "lat": 48.85418,
+  "lon": 2.48893,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.92,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 221,
+   "q50": 251,
+   "q90": 278
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71725",
+  "name": "Robespierre",
+  "lat": 48.85573,
+  "lon": 2.42298,
+  "ratio_to_normal": {
+   "q10": 0.75,
+   "q50": 0.9,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 212,
+   "q50": 255,
+   "q90": 295
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71728",
+  "name": "Alexandr.Dumas",
+  "lat": 48.85623,
+  "lon": 2.39468,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 0.98,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 238,
+   "q50": 266,
+   "q90": 288
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71750",
+  "name": "Voltaire",
+  "lat": 48.85788,
+  "lon": 2.38002,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 1.03,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 388,
+   "q50": 484,
+   "q90": 547
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71751",
+  "name": "Phil.Auguste",
+  "lat": 48.85806,
+  "lon": 2.39086,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.96,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 130,
+   "q50": 152,
+   "q90": 168
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71756",
+  "name": "Crx.De Chavaux",
+  "lat": 48.85778,
+  "lon": 2.43454,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.95,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 282,
+   "q50": 325,
+   "q90": 355
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71777",
+  "name": "St-Sebastien.F",
+  "lat": 48.86117,
+  "lon": 2.36721,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 1.01,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 162,
+   "q50": 191,
+   "q90": 218
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71781",
+  "name": "Saint-Ambroise",
+  "lat": 48.86148,
+  "lon": 2.37394,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.95,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 259,
+   "q50": 316,
+   "q90": 359
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71785",
+  "name": "Mairie D.Mont",
+  "lat": 48.8623,
+  "lon": 2.44152,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.9,
+   "q90": 1.0
+  },
+  "entries_hour": {
+   "q10": 337,
+   "q50": 400,
+   "q90": 444
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71787",
+  "name": "Pere-Lachaise",
+  "lat": 48.86265,
+  "lon": 2.38686,
+  "ratio_to_normal": {
+   "q10": 0.86,
+   "q50": 0.97,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 321,
+   "q50": 362,
+   "q90": 393
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71795",
+  "name": "Saint-Maur",
+  "lat": 48.86429,
+  "lon": 2.37974,
+  "ratio_to_normal": {
+   "q10": 0.95,
+   "q50": 1.1,
+   "q90": 1.23
+  },
+  "entries_hour": {
+   "q10": 229,
+   "q50": 267,
+   "q90": 297
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71799",
+  "name": "Pte D.Bagnolet",
+  "lat": 48.86402,
+  "lon": 2.40843,
+  "ratio_to_normal": {
+   "q10": 0.86,
+   "q50": 0.98,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 168,
+   "q50": 191,
+   "q90": 210
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71801",
+  "name": "Parmentier",
+  "lat": 48.86525,
+  "lon": 2.37458,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 1.02,
+   "q90": 1.2
+  },
+  "entries_hour": {
+   "q10": 283,
+   "q50": 356,
+   "q90": 417
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71803",
+  "name": "Oberkampf",
+  "lat": 48.86499,
+  "lon": 2.36796,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.98,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 750,
+   "q50": 910,
+   "q90": 1032
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71808",
+  "name": "Gambetta",
+  "lat": 48.86507,
+  "lon": 2.39783,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.02,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 404,
+   "q50": 469,
+   "q90": 520
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71815",
+  "name": "Menilmontant",
+  "lat": 48.86645,
+  "lon": 2.3836,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.93,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 414,
+   "q50": 510,
+   "q90": 577
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71817",
+  "name": "Gallieni",
+  "lat": 48.86534,
+  "lon": 2.4167,
+  "ratio_to_normal": {
+   "q10": 0.92,
+   "q50": 1.02,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 224,
+   "q50": 250,
+   "q90": 272
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71828",
+  "name": "Pelleport",
+  "lat": 48.86844,
+  "lon": 2.40156,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 1.0,
+   "q90": 1.23
+  },
+  "entries_hour": {
+   "q10": 12,
+   "q50": 15,
+   "q90": 19
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71834",
+  "name": "Couronnes",
+  "lat": 48.86909,
+  "lon": 2.38054,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 0.99,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 234,
+   "q50": 262,
+   "q90": 287
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71840",
+  "name": "Goncourt",
+  "lat": 48.86996,
+  "lon": 2.37109,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.0,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 309,
+   "q50": 350,
+   "q90": 378
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71853",
+  "name": "Belleville",
+  "lat": 48.87207,
+  "lon": 2.37666,
+  "ratio_to_normal": {
+   "q10": 0.94,
+   "q50": 1.05,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 1118,
+   "q50": 1242,
+   "q90": 1332
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71864",
+  "name": "Pyrenees",
+  "lat": 48.87388,
+  "lon": 2.38532,
+  "ratio_to_normal": {
+   "q10": 0.87,
+   "q50": 0.99,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 252,
+   "q50": 286,
+   "q90": 309
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71868",
+  "name": "Jourdain",
+  "lat": 48.87511,
+  "lon": 2.38942,
+  "ratio_to_normal": {
+   "q10": 0.9,
+   "q50": 1.0,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 182,
+   "q50": 201,
+   "q90": 216
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71870",
+  "name": "Telegraphe",
+  "lat": 48.87547,
+  "lon": 2.39887,
+  "ratio_to_normal": {
+   "q10": 0.89,
+   "q50": 1.0,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 124,
+   "q50": 138,
+   "q90": 149
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71885",
+  "name": "Place D. Fetes",
+  "lat": 48.87688,
+  "lon": 2.39302,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.94,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 118,
+   "q50": 137,
+   "q90": 150
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71889",
+  "name": "Porte D.Lilas",
+  "lat": 48.87697,
+  "lon": 2.40674,
+  "ratio_to_normal": {
+   "q10": 0.86,
+   "q50": 0.96,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 274,
+   "q50": 305,
+   "q90": 335
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71893",
+  "name": "Colonel Fabien",
+  "lat": 48.87761,
+  "lon": 2.37081,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.9,
+   "q90": 0.99
+  },
+  "entries_hour": {
+   "q10": 265,
+   "q50": 307,
+   "q90": 340
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71897",
+  "name": "Montreuil Hop.",
+  "lat": 48.87834,
+  "lon": 2.45471,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 0.98,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 101,
+   "q50": 113,
+   "q90": 121
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71900",
+  "name": "Buttes-Chaum.",
+  "lat": 48.87851,
+  "lon": 2.38161,
+  "ratio_to_normal": {
+   "q10": 0.64,
+   "q50": 0.89,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 12,
+   "q50": 17,
+   "q90": 21
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71906",
+  "name": "Botzaris",
+  "lat": 48.87949,
+  "lon": 2.38857,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 0.96,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 47,
+   "q50": 56,
+   "q90": 63
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71909",
+  "name": "Mairie D.Lilas",
+  "lat": 48.87976,
+  "lon": 2.41648,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 0.99,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 154,
+   "q50": 172,
+   "q90": 186
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71911",
+  "name": "Pre-St-Gervais",
+  "lat": 48.88027,
+  "lon": 2.39847,
+  "ratio_to_normal": {
+   "q10": 0.86,
+   "q50": 1.01,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 11,
+   "q50": 13,
+   "q90": 14
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71920",
+  "name": "Bolivar",
+  "lat": 48.88067,
+  "lon": 2.3745,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 1.02,
+   "q90": 1.22
+  },
+  "entries_hour": {
+   "q10": 20,
+   "q50": 26,
+   "q90": 31
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71930",
+  "name": "Danube",
+  "lat": 48.88182,
+  "lon": 2.39401,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.92,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 10,
+   "q50": 13,
+   "q90": 16
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71935",
+  "name": "Rosny Ss Bois",
+  "lat": 48.86991,
+  "lon": 2.48576,
+  "ratio_to_normal": {
+   "q10": 0.75,
+   "q50": 0.93,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 61,
+   "q50": 75,
+   "q90": 87
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71940",
+  "name": "Jaures",
+  "lat": 48.88243,
+  "lon": 2.37078,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 0.97,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 655,
+   "q50": 748,
+   "q90": 827
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71947",
+  "name": "Romainv.Carnot",
+  "lat": 48.88314,
+  "lon": 2.44082,
+  "ratio_to_normal": {
+   "q10": 0.91,
+   "q50": 1.01,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 108,
+   "q50": 120,
+   "q90": 129
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71957",
+  "name": "Laumiere",
+  "lat": 48.88497,
+  "lon": 2.37872,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.91,
+   "q90": 0.99
+  },
+  "entries_hour": {
+   "q10": 338,
+   "q50": 396,
+   "q90": 428
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71961",
+  "name": "Stalingrad",
+  "lat": 48.88447,
+  "lon": 2.36759,
+  "ratio_to_normal": {
+   "q10": 0.89,
+   "q50": 1.01,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 489,
+   "q50": 554,
+   "q90": 598
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71972",
+  "name": "Ourcq",
+  "lat": 48.88686,
+  "lon": 2.38591,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.89,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 199,
+   "q50": 232,
+   "q90": 261
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71977",
+  "name": "Riquet",
+  "lat": 48.88797,
+  "lon": 2.37346,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 0.98,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 116,
+   "q50": 129,
+   "q90": 140
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "71989",
+  "name": "Pte De Pantin",
+  "lat": 48.88871,
+  "lon": 2.39373,
+  "ratio_to_normal": {
+   "q10": 0.68,
+   "q50": 0.85,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 802,
+   "q50": 1006,
+   "q90": 1219
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72004",
+  "name": "Hoche",
+  "lat": 48.89123,
+  "lon": 2.40235,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 0.98,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 204,
+   "q50": 228,
+   "q90": 246
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72013",
+  "name": "Crimee",
+  "lat": 48.89091,
+  "lon": 2.37709,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 0.96,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 264,
+   "q50": 289,
+   "q90": 311
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72024",
+  "name": "Egli.De Pantin",
+  "lat": 48.89315,
+  "lon": 2.41276,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 0.86,
+   "q90": 1.0
+  },
+  "entries_hour": {
+   "q10": 206,
+   "q50": 248,
+   "q90": 286
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72031",
+  "name": "Corent.Cariou",
+  "lat": 48.89466,
+  "lon": 2.38216,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 0.88,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 139,
+   "q50": 169,
+   "q90": 194
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72037",
+  "name": "Bondy Gare",
+  "lat": 48.89388,
+  "lon": 2.48112,
+  "ratio_to_normal": {
+   "q10": 0.6,
+   "q50": 0.77,
+   "q90": 0.93
+  },
+  "entries_hour": {
+   "q10": 86,
+   "q50": 111,
+   "q90": 134
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72039",
+  "name": "Bob.R.Queneau",
+  "lat": 48.89545,
+  "lon": 2.42533,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.94,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 265,
+   "q50": 307,
+   "q90": 340
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72041",
+  "name": "Noisy Le Sec",
+  "lat": 48.89628,
+  "lon": 2.45935,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.89,
+   "q90": 0.98
+  },
+  "entries_hour": {
+   "q10": 182,
+   "q50": 208,
+   "q90": 230
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72057",
+  "name": "Pont Levallois",
+  "lat": 48.89715,
+  "lon": 2.28041,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 0.93,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 107,
+   "q50": 124,
+   "q90": 138
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72064",
+  "name": "Pte D.Chapelle",
+  "lat": 48.89782,
+  "lon": 2.35894,
+  "ratio_to_normal": {
+   "q10": 0.71,
+   "q50": 0.89,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 222,
+   "q50": 278,
+   "q90": 336
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72073",
+  "name": "Clichy Levalloi",
+  "lat": 48.89764,
+  "lon": 2.29742,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.89,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 145,
+   "q50": 169,
+   "q90": 192
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72078",
+  "name": "Pte D.St-Ouen",
+  "lat": 48.89752,
+  "lon": 2.32939,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.93,
+   "q90": 1.2
+  },
+  "entries_hour": {
+   "q10": 185,
+   "q50": 214,
+   "q90": 239
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "72118",
+  "name": "Mairie Clichy",
+  "lat": 48.90323,
+  "lon": 2.30601,
+  "ratio_to_normal": {
+   "q10": 0.63,
+   "q50": 0.9,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 203,
+   "q50": 254,
+   "q90": 285
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "72124",
+  "name": "Becon",
+  "lat": 48.90576,
+  "lon": 2.26996,
+  "ratio_to_normal": {
+   "q10": 0.86,
+   "q50": 0.98,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 78,
+   "q50": 89,
+   "q90": 97
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72126",
+  "name": "Clichy St-Ouen",
+  "lat": 48.90453,
+  "lon": 2.32218,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.94,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 644,
+   "q50": 745,
+   "q90": 863
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72128",
+  "name": "Garibaldi",
+  "lat": 48.90609,
+  "lon": 2.33183,
+  "ratio_to_normal": {
+   "q10": 0.67,
+   "q50": 0.92,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 128,
+   "q50": 154,
+   "q90": 168
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "72132",
+  "name": "Asnieres Sur S",
+  "lat": 48.9059,
+  "lon": 2.28311,
+  "ratio_to_normal": {
+   "q10": 0.89,
+   "q50": 1.0,
+   "q90": 1.09
+  },
+  "entries_hour": {
+   "q10": 96,
+   "q50": 108,
+   "q90": 117
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72148",
+  "name": "Garenne Colombe",
+  "lat": 48.90963,
+  "lon": 2.23968,
+  "ratio_to_normal": {
+   "q10": 0.71,
+   "q50": 0.89,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 54,
+   "q50": 67,
+   "q90": 77
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72168",
+  "name": "Mairie St-Ouen",
+  "lat": 48.91258,
+  "lon": 2.33429,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.97,
+   "q90": 1.2
+  },
+  "entries_hour": {
+   "q10": 1004,
+   "q50": 1108,
+   "q90": 1196
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "72177",
+  "name": "Vallees",
+  "lat": 48.91364,
+  "lon": 2.25733,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 0.92,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 63,
+   "q50": 81,
+   "q90": 93
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72179",
+  "name": "Bois Colombes",
+  "lat": 48.91425,
+  "lon": 2.2716,
+  "ratio_to_normal": {
+   "q10": 0.92,
+   "q50": 1.06,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 106,
+   "q50": 122,
+   "q90": 132
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72203",
+  "name": "Gabriel Peri",
+  "lat": 48.91638,
+  "lon": 2.29469,
+  "ratio_to_normal": {
+   "q10": 0.63,
+   "q50": 0.93,
+   "q90": 1.2
+  },
+  "entries_hour": {
+   "q10": 171,
+   "q50": 221,
+   "q90": 248
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "72206",
+  "name": "Stade De France",
+  "lat": 48.91757,
+  "lon": 2.35039,
+  "ratio_to_normal": {
+   "q10": 0.27,
+   "q50": 0.63,
+   "q90": 1.24
+  },
+  "entries_hour": {
+   "q10": 38,
+   "q50": 89,
+   "q90": 174
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72211",
+  "name": "Plaine Stade De",
+  "lat": 48.91801,
+  "lon": 2.36247,
+  "ratio_to_normal": {
+   "q10": 0.27,
+   "q50": 0.51,
+   "q90": 0.89
+  },
+  "entries_hour": {
+   "q10": 245,
+   "q50": 459,
+   "q90": 801
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72217",
+  "name": "Carref.Pleyel",
+  "lat": 48.91901,
+  "lon": 2.34261,
+  "ratio_to_normal": {
+   "q10": 0.61,
+   "q50": 0.85,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 73,
+   "q50": 88,
+   "q90": 105
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "72225",
+  "name": "Gresillons",
+  "lat": 48.92087,
+  "lon": 2.31384,
+  "ratio_to_normal": {
+   "q10": 0.63,
+   "q50": 0.9,
+   "q90": 1.18
+  },
+  "entries_hour": {
+   "q10": 39,
+   "q50": 56,
+   "q90": 73
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72240",
+  "name": "Les Agnettes",
+  "lat": 48.9231,
+  "lon": 2.28628,
+  "ratio_to_normal": {
+   "q10": 0.64,
+   "q50": 0.97,
+   "q90": 1.3
+  },
+  "entries_hour": {
+   "q10": 105,
+   "q50": 138,
+   "q90": 160
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "72244",
+  "name": "Colombes",
+  "lat": 48.92392,
+  "lon": 2.25935,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.04,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 110,
+   "q50": 131,
+   "q90": 144
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72285",
+  "name": "St-Denis-Pte P",
+  "lat": 48.92988,
+  "lon": 2.35666,
+  "ratio_to_normal": {
+   "q10": 0.31,
+   "q50": 0.53,
+   "q90": 1.19
+  },
+  "entries_hour": {
+   "q10": 253,
+   "q50": 382,
+   "q90": 741
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "72286",
+  "name": "Les Courtilles",
+  "lat": 48.93049,
+  "lon": 2.28395,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.95,
+   "q90": 1.22
+  },
+  "entries_hour": {
+   "q10": 150,
+   "q50": 181,
+   "q90": 201
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "72287",
+  "name": "Stade",
+  "lat": 48.9319,
+  "lon": 2.26097,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 0.94,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 55,
+   "q50": 62,
+   "q90": 68
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72303",
+  "name": "Gennevilliers",
+  "lat": 48.93317,
+  "lon": 2.30752,
+  "ratio_to_normal": {
+   "q10": 0.64,
+   "q50": 0.83,
+   "q90": 1.0
+  },
+  "entries_hour": {
+   "q10": 18,
+   "q50": 24,
+   "q90": 28
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72323",
+  "name": "St Denis",
+  "lat": 48.93508,
+  "lon": 2.34639,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 1.0,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 556,
+   "q50": 659,
+   "q90": 738
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72326",
+  "name": "St-Denis-Basil",
+  "lat": 48.93742,
+  "lon": 2.36008,
+  "ratio_to_normal": {
+   "q10": 0.73,
+   "q50": 0.98,
+   "q90": 1.27
+  },
+  "entries_hour": {
+   "q10": 240,
+   "q50": 281,
+   "q90": 315
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "72358",
+  "name": "St-Denis-Univ.",
+  "lat": 48.94587,
+  "lon": 2.36464,
+  "ratio_to_normal": {
+   "q10": 0.61,
+   "q50": 0.87,
+   "q90": 1.18
+  },
+  "entries_hour": {
+   "q10": 154,
+   "q50": 191,
+   "q90": 225
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "72383",
+  "name": "Epinay Sur St11",
+  "lat": 48.95463,
+  "lon": 2.30221,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.9,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 136,
+   "q50": 175,
+   "q90": 209
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72396",
+  "name": "Villetaneuse U",
+  "lat": 48.95966,
+  "lon": 2.34221,
+  "ratio_to_normal": {
+   "q10": 0.48,
+   "q50": 0.79,
+   "q90": 1.14
+  },
+  "entries_hour": {
+   "q10": 14,
+   "q50": 24,
+   "q90": 34
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72421",
+  "name": "Pantin",
+  "lat": 48.89811,
+  "lon": 2.40036,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.96,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 280,
+   "q50": 332,
+   "q90": 380
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72430",
+  "name": "Pte D.Villette",
+  "lat": 48.89741,
+  "lon": 2.38604,
+  "ratio_to_normal": {
+   "q10": 0.89,
+   "q50": 0.99,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 425,
+   "q50": 471,
+   "q90": 531
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72460",
+  "name": "Auberv.4 Chem.",
+  "lat": 48.90378,
+  "lon": 2.39222,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 0.98,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 342,
+   "q50": 381,
+   "q90": 408
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72486",
+  "name": "Bob.P.Picasso",
+  "lat": 48.90646,
+  "lon": 2.4496,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.95,
+   "q90": 1.19
+  },
+  "entries_hour": {
+   "q10": 291,
+   "q50": 361,
+   "q90": 455
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72491",
+  "name": "Aime Cesaire",
+  "lat": 48.90808,
+  "lon": 2.37774,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 0.98,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 82,
+   "q50": 96,
+   "q90": 106
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72524",
+  "name": "Mairie D'Aubervilliers",
+  "lat": 48.91371,
+  "lon": 2.38074,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.96,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 135,
+   "q50": 160,
+   "q90": 183
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72598",
+  "name": "Courneuve",
+  "lat": 48.92435,
+  "lon": 2.38639,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 1.0,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 219,
+   "q50": 304,
+   "q90": 350
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72641",
+  "name": "Bourget",
+  "lat": 48.93051,
+  "lon": 2.42459,
+  "ratio_to_normal": {
+   "q10": 0.67,
+   "q50": 0.94,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 547,
+   "q50": 762,
+   "q90": 875
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72646",
+  "name": "Aulnay Ss Bois",
+  "lat": 48.93212,
+  "lon": 2.49605,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.91,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 208,
+   "q50": 272,
+   "q90": 335
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72648",
+  "name": "Blanc Mesnil",
+  "lat": 48.93231,
+  "lon": 2.47567,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 1.0,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 49,
+   "q50": 61,
+   "q90": 69
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72652",
+  "name": "Drancy",
+  "lat": 48.93271,
+  "lon": 2.45477,
+  "ratio_to_normal": {
+   "q10": 0.65,
+   "q50": 0.95,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 75,
+   "q50": 109,
+   "q90": 128
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72787",
+  "name": "Pierrefitte Sta",
+  "lat": 48.96194,
+  "lon": 2.36968,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.93,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 336,
+   "q50": 402,
+   "q90": 448
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72881",
+  "name": "Boissy-St-Leg.",
+  "lat": 48.75219,
+  "lon": 2.50456,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.93,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 87,
+   "q50": 100,
+   "q90": 112
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72929",
+  "name": "Sucy-Bonneuil",
+  "lat": 48.77171,
+  "lon": 2.50748,
+  "ratio_to_normal": {
+   "q10": 0.83,
+   "q50": 0.94,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 92,
+   "q50": 103,
+   "q90": 113
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "72998",
+  "name": "La Varenne-Ch.",
+  "lat": 48.79538,
+  "lon": 2.51342,
+  "ratio_to_normal": {
+   "q10": 0.65,
+   "q50": 0.88,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 78,
+   "q50": 105,
+   "q90": 127
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73042",
+  "name": "Champigny",
+  "lat": 48.80699,
+  "lon": 2.51031,
+  "ratio_to_normal": {
+   "q10": 0.59,
+   "q50": 0.76,
+   "q90": 0.89
+  },
+  "entries_hour": {
+   "q10": 104,
+   "q50": 134,
+   "q90": 156
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73096",
+  "name": "Yvris Noisy Gd",
+  "lat": 48.82315,
+  "lon": 2.57984,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 0.88,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 5,
+   "q50": 6,
+   "q90": 7
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73097",
+  "name": "Villiers Sur M",
+  "lat": 48.82327,
+  "lon": 2.54268,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.92,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 75,
+   "q50": 91,
+   "q90": 103
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73098",
+  "name": "Boullereaux",
+  "lat": 48.82485,
+  "lon": 2.51186,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 1.0,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 32,
+   "q50": 39,
+   "q90": 45
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73163",
+  "name": "Noisy-Champs",
+  "lat": 48.84288,
+  "lon": 2.58009,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 0.93,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 191,
+   "q50": 222,
+   "q90": 251
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73166",
+  "name": "Bry-Sur-Marne",
+  "lat": 48.84519,
+  "lon": 2.52562,
+  "ratio_to_normal": {
+   "q10": 0.83,
+   "q50": 0.93,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 97,
+   "q50": 109,
+   "q90": 120
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73190",
+  "name": "Neuilly-Plais.",
+  "lat": 48.85291,
+  "lon": 2.51431,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 0.94,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 238,
+   "q50": 267,
+   "q90": 292
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73266",
+  "name": "Chenay Gagny",
+  "lat": 48.87716,
+  "lon": 2.55288,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.89,
+   "q90": 0.98
+  },
+  "entries_hour": {
+   "q10": 38,
+   "q50": 43,
+   "q90": 47
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73278",
+  "name": "Gagny Gare",
+  "lat": 48.88373,
+  "lon": 2.52543,
+  "ratio_to_normal": {
+   "q10": 0.79,
+   "q50": 0.9,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 69,
+   "q50": 79,
+   "q90": 88
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73297",
+  "name": "Raincy",
+  "lat": 48.88887,
+  "lon": 2.51316,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.93,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 77,
+   "q50": 93,
+   "q90": 108
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73439",
+  "name": "Sevran Livry",
+  "lat": 48.93628,
+  "lon": 2.53471,
+  "ratio_to_normal": {
+   "q10": 0.69,
+   "q50": 1.03,
+   "q90": 1.21
+  },
+  "entries_hour": {
+   "q10": 46,
+   "q50": 69,
+   "q90": 81
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73482",
+  "name": "Vert Galant",
+  "lat": 48.94418,
+  "lon": 2.56645,
+  "ratio_to_normal": {
+   "q10": 0.58,
+   "q50": 0.98,
+   "q90": 1.22
+  },
+  "entries_hour": {
+   "q10": 24,
+   "q50": 40,
+   "q90": 50
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73491",
+  "name": "Sevran Beaudott",
+  "lat": 48.94689,
+  "lon": 2.52478,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 0.92,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 98,
+   "q50": 125,
+   "q90": 147
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73547",
+  "name": "Villepinte",
+  "lat": 48.96271,
+  "lon": 2.51264,
+  "ratio_to_normal": {
+   "q10": 0.64,
+   "q50": 0.94,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 21,
+   "q50": 31,
+   "q90": 37
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73568",
+  "name": "Parc Des Expo",
+  "lat": 48.97342,
+  "lon": 2.51436,
+  "ratio_to_normal": {
+   "q10": 0.49,
+   "q50": 0.98,
+   "q90": 2.21
+  },
+  "entries_hour": {
+   "q10": 21,
+   "q50": 41,
+   "q90": 94
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73596",
+  "name": "Aeroport Cdg1",
+  "lat": 49.00988,
+  "lon": 2.5609,
+  "ratio_to_normal": {
+   "q10": 0.79,
+   "q50": 0.97,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 231,
+   "q50": 285,
+   "q90": 328
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73603",
+  "name": "Etang La Ville",
+  "lat": 48.86806,
+  "lon": 2.07672,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.99,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 4,
+   "q50": 5,
+   "q90": 6
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73604",
+  "name": "Acheres Ville",
+  "lat": 48.97067,
+  "lon": 2.07773,
+  "ratio_to_normal": {
+   "q10": 0.0,
+   "q50": 0.48,
+   "q90": 0.88
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 10,
+   "q90": 18
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73605",
+  "name": "Conflans Fo",
+  "lat": 48.99087,
+  "lon": 2.07443,
+  "ratio_to_normal": {
+   "q10": 0.0,
+   "q50": 0.43,
+   "q90": 0.85
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 24,
+   "q90": 47
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73614",
+  "name": "Courbevoie",
+  "lat": 48.89862,
+  "lon": 2.2492,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.02,
+   "q90": 1.13
+  },
+  "entries_hour": {
+   "q10": 44,
+   "q50": 51,
+   "q90": 56
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73617",
+  "name": "Europe",
+  "lat": 48.87877,
+  "lon": 2.32227,
+  "ratio_to_normal": {
+   "q10": 0.73,
+   "q50": 0.9,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 77,
+   "q50": 94,
+   "q90": 110
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73618",
+  "name": "Odeon",
+  "lat": 48.85212,
+  "lon": 2.34017,
+  "ratio_to_normal": {
+   "q10": 0.9,
+   "q50": 1.05,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 1165,
+   "q50": 1359,
+   "q90": 1498
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73620",
+  "name": "Saint-Michel",
+  "lat": 48.85294,
+  "lon": 2.3442,
+  "ratio_to_normal": {
+   "q10": 0.76,
+   "q50": 0.96,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 6711,
+   "q50": 8493,
+   "q90": 9692
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73621",
+  "name": "Breguet-Sabin",
+  "lat": 48.85614,
+  "lon": 2.37021,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.97,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 246,
+   "q50": 293,
+   "q90": 335
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73622",
+  "name": "Chemin-Vert",
+  "lat": 48.8571,
+  "lon": 2.36818,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 1.01,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 176,
+   "q50": 213,
+   "q90": 243
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73624",
+  "name": "Vert De Maisons",
+  "lat": 48.78847,
+  "lon": 2.43224,
+  "ratio_to_normal": {
+   "q10": 0.65,
+   "q50": 0.85,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 33,
+   "q50": 44,
+   "q90": 53
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73625",
+  "name": "Maisons Alfort",
+  "lat": 48.80205,
+  "lon": 2.42648,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.94,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 199,
+   "q50": 231,
+   "q90": 256
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73626",
+  "name": "Gare De Lyon",
+  "lat": 48.84446,
+  "lon": 2.37368,
+  "ratio_to_normal": {
+   "q10": 1.31,
+   "q50": 1.44,
+   "q90": 1.75
+  },
+  "entries_hour": {
+   "q10": 17616,
+   "q50": 19284,
+   "q90": 23444
+  },
+  "drivers": [
+   "Concert ending at Accor Arena at 22:45 (x1.41, measured on 3 past exceptional days)"
+  ]
+ },
+ {
+  "station_id": "73627",
+  "name": "Grand Bourg",
+  "lat": 48.64849,
+  "lon": 2.43533,
+  "ratio_to_normal": {
+   "q10": 0.55,
+   "q50": 0.76,
+   "q90": 0.92
+  },
+  "entries_hour": {
+   "q10": 1,
+   "q50": 1,
+   "q90": 1
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73630",
+  "name": "Louvre",
+  "lat": 48.86081,
+  "lon": 2.34111,
+  "ratio_to_normal": {
+   "q10": 0.89,
+   "q50": 1.04,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 530,
+   "q50": 621,
+   "q90": 694
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73633",
+  "name": "Stras.St-Denis",
+  "lat": 48.86948,
+  "lon": 2.35404,
+  "ratio_to_normal": {
+   "q10": 0.17,
+   "q50": 0.48,
+   "q90": 0.9
+  },
+  "entries_hour": {
+   "q10": 72,
+   "q50": 198,
+   "q90": 370
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73634",
+  "name": "Sentier",
+  "lat": 48.86751,
+  "lon": 2.34655,
+  "ratio_to_normal": {
+   "q10": 0.89,
+   "q50": 1.06,
+   "q90": 1.19
+  },
+  "entries_hour": {
+   "q10": 365,
+   "q50": 435,
+   "q90": 490
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73635",
+  "name": "Bourse",
+  "lat": 48.86865,
+  "lon": 2.34138,
+  "ratio_to_normal": {
+   "q10": 0.88,
+   "q50": 1.03,
+   "q90": 1.18
+  },
+  "entries_hour": {
+   "q10": 241,
+   "q50": 283,
+   "q90": 324
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73636",
+  "name": "Reaumur-Seb.",
+  "lat": 48.86661,
+  "lon": 2.35209,
+  "ratio_to_normal": {
+   "q10": 0.86,
+   "q50": 0.99,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 606,
+   "q50": 702,
+   "q90": 779
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73639",
+  "name": "Mabillon",
+  "lat": 48.85302,
+  "lon": 2.3355,
+  "ratio_to_normal": {
+   "q10": 0.87,
+   "q50": 1.04,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 276,
+   "q50": 330,
+   "q90": 370
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73640",
+  "name": "Rennes",
+  "lat": 48.84846,
+  "lon": 2.32778,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 1.02,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 58,
+   "q50": 73,
+   "q90": 84
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73641",
+  "name": "Falguiere",
+  "lat": 48.84447,
+  "lon": 2.31785,
+  "ratio_to_normal": {
+   "q10": 0.74,
+   "q50": 0.94,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 51,
+   "q50": 65,
+   "q90": 76
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73642",
+  "name": "Assemblee Nat.",
+  "lat": 48.86079,
+  "lon": 2.321,
+  "ratio_to_normal": {
+   "q10": 0.81,
+   "q50": 0.98,
+   "q90": 1.16
+  },
+  "entries_hour": {
+   "q10": 142,
+   "q50": 173,
+   "q90": 205
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73647",
+  "name": "Charonne",
+  "lat": 48.85509,
+  "lon": 2.3847,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.97,
+   "q90": 1.08
+  },
+  "entries_hour": {
+   "q10": 276,
+   "q50": 325,
+   "q90": 362
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73648",
+  "name": "Richard Lenoir",
+  "lat": 48.85987,
+  "lon": 2.37191,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 0.95,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 186,
+   "q50": 217,
+   "q90": 242
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73650",
+  "name": "Bel Air",
+  "lat": 48.84134,
+  "lon": 2.40092,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 0.94,
+   "q90": 1.05
+  },
+  "entries_hour": {
+   "q10": 78,
+   "q50": 88,
+   "q90": 98
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73651",
+  "name": "Chevaleret",
+  "lat": 48.83495,
+  "lon": 2.36813,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.91,
+   "q90": 1.03
+  },
+  "entries_hour": {
+   "q10": 158,
+   "q50": 184,
+   "q90": 209
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73653",
+  "name": "Mouton-Duvern.",
+  "lat": 48.83111,
+  "lon": 2.32971,
+  "ratio_to_normal": {
+   "q10": 0.89,
+   "q50": 1.03,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 129,
+   "q50": 149,
+   "q90": 158
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73656",
+  "name": "Kleber",
+  "lat": 48.87126,
+  "lon": 2.29324,
+  "ratio_to_normal": {
+   "q10": 0.62,
+   "q50": 0.83,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 72,
+   "q50": 97,
+   "q90": 137
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73657",
+  "name": "Jasmin",
+  "lat": 48.8525,
+  "lon": 2.26818,
+  "ratio_to_normal": {
+   "q10": 0.83,
+   "q50": 1.0,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 99,
+   "q50": 119,
+   "q90": 133
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73658",
+  "name": "M.Ange-Molitor",
+  "lat": 48.84515,
+  "lon": 2.26168,
+  "ratio_to_normal": {
+   "q10": 0.73,
+   "q50": 0.94,
+   "q90": 1.19
+  },
+  "entries_hour": {
+   "q10": 198,
+   "q50": 256,
+   "q90": 325
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73661",
+  "name": "Brochant",
+  "lat": 48.89059,
+  "lon": 2.32017,
+  "ratio_to_normal": {
+   "q10": 0.72,
+   "q50": 0.98,
+   "q90": 1.25
+  },
+  "entries_hour": {
+   "q10": 151,
+   "q50": 178,
+   "q90": 197
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "73667",
+  "name": "Louise Michel",
+  "lat": 48.88871,
+  "lon": 2.28808,
+  "ratio_to_normal": {
+   "q10": 0.83,
+   "q50": 0.98,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 134,
+   "q50": 158,
+   "q90": 178
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73671",
+  "name": "Monceau",
+  "lat": 48.88033,
+  "lon": 2.30877,
+  "ratio_to_normal": {
+   "q10": 0.65,
+   "q50": 0.85,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 52,
+   "q50": 68,
+   "q90": 86
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73675",
+  "name": "Gaite",
+  "lat": 48.83863,
+  "lon": 2.32249,
+  "ratio_to_normal": {
+   "q10": 0.82,
+   "q50": 1.07,
+   "q90": 1.32
+  },
+  "entries_hour": {
+   "q10": 339,
+   "q50": 381,
+   "q90": 411
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "73688",
+  "name": "Haussmann-Saint-Lazare",
+  "lat": 48.87503,
+  "lon": 2.32672,
+  "ratio_to_normal": {
+   "q10": 0.79,
+   "q50": 0.96,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 1125,
+   "q50": 1361,
+   "q90": 1600
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73689",
+  "name": "Chauss.D'Antin",
+  "lat": 48.87303,
+  "lon": 2.3342,
+  "ratio_to_normal": {
+   "q10": 0.96,
+   "q50": 1.06,
+   "q90": 1.15
+  },
+  "entries_hour": {
+   "q10": 508,
+   "q50": 564,
+   "q90": 613
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73690",
+  "name": "Saint-Augustin",
+  "lat": 48.87448,
+  "lon": 2.322,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 1.01,
+   "q90": 1.21
+  },
+  "entries_hour": {
+   "q10": 115,
+   "q50": 138,
+   "q90": 166
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73695",
+  "name": "Fort D'Auberv.",
+  "lat": 48.91495,
+  "lon": 2.40441,
+  "ratio_to_normal": {
+   "q10": 0.84,
+   "q50": 0.98,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 216,
+   "q50": 254,
+   "q90": 286
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73696",
+  "name": "La Courneuve",
+  "lat": 48.92079,
+  "lon": 2.4106,
+  "ratio_to_normal": {
+   "q10": 0.78,
+   "q50": 0.93,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 250,
+   "q50": 297,
+   "q90": 354
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73699",
+  "name": "Aeroport Cdg2",
+  "lat": 49.00471,
+  "lon": 2.57094,
+  "ratio_to_normal": {
+   "q10": 0.85,
+   "q50": 1.04,
+   "q90": 1.17
+  },
+  "entries_hour": {
+   "q10": 350,
+   "q50": 429,
+   "q90": 482
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73718",
+  "name": "Chaville Rg",
+  "lat": 48.8052,
+  "lon": 2.18928,
+  "ratio_to_normal": {
+   "q10": 0.59,
+   "q50": 0.91,
+   "q90": 1.2
+  },
+  "entries_hour": {
+   "q10": 13,
+   "q50": 19,
+   "q90": 26
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73721",
+  "name": "Versailles Rg",
+  "lat": 48.80022,
+  "lon": 2.12904,
+  "ratio_to_normal": {
+   "q10": 0.0,
+   "q50": 0.65,
+   "q90": 1.02
+  },
+  "entries_hour": {
+   "q10": 0,
+   "q50": 114,
+   "q90": 178
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73731",
+  "name": "St Cyr",
+  "lat": 48.79878,
+  "lon": 2.07257,
+  "ratio_to_normal": {
+   "q10": 0.61,
+   "q50": 0.83,
+   "q90": 1.1
+  },
+  "entries_hour": {
+   "q10": 24,
+   "q50": 28,
+   "q90": 32
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "73749",
+  "name": "St Cloud",
+  "lat": 48.8461,
+  "lon": 2.21762,
+  "ratio_to_normal": {
+   "q10": 0.67,
+   "q50": 0.88,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 76,
+   "q50": 99,
+   "q90": 118
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73753",
+  "name": "Chevilly-Larue",
+  "lat": 48.75956,
+  "lon": 2.36644,
+  "ratio_to_normal": {
+   "q10": 0.93,
+   "q50": 1.1,
+   "q90": 1.25
+  },
+  "entries_hour": {
+   "q10": 229,
+   "q50": 271,
+   "q90": 307
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73766",
+  "name": "Malak-P.Vanves",
+  "lat": 48.82258,
+  "lon": 2.29846,
+  "ratio_to_normal": {
+   "q10": 0.7,
+   "q50": 0.96,
+   "q90": 1.23
+  },
+  "entries_hour": {
+   "q10": 136,
+   "q50": 162,
+   "q90": 181
+  },
+  "drivers": [
+   "Line 13 disruption: load redistributed to lines within 600 m, range widened"
+  ]
+ },
+ {
+  "station_id": "73788",
+  "name": "Pyramides",
+  "lat": 48.86582,
+  "lon": 2.33431,
+  "ratio_to_normal": {
+   "q10": 0.83,
+   "q50": 0.98,
+   "q90": 1.11
+  },
+  "entries_hour": {
+   "q10": 875,
+   "q50": 1035,
+   "q90": 1171
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73794",
+  "name": "Les Halles",
+  "lat": 48.86252,
+  "lon": 2.34579,
+  "ratio_to_normal": {
+   "q10": 0.91,
+   "q50": 1.07,
+   "q90": 1.23
+  },
+  "entries_hour": {
+   "q10": 1627,
+   "q50": 1907,
+   "q90": 2192
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73798",
+  "name": "Rosa Parks",
+  "lat": 48.89707,
+  "lon": 2.3736,
+  "ratio_to_normal": {
+   "q10": 0.8,
+   "q50": 0.94,
+   "q90": 1.06
+  },
+  "entries_hour": {
+   "q10": 292,
+   "q50": 341,
+   "q90": 385
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73844",
+  "name": "Champ De Mars-Tour Eiffel",
+  "lat": 48.85646,
+  "lon": 2.2898,
+  "ratio_to_normal": {
+   "q10": 0.44,
+   "q50": 0.72,
+   "q90": 1.01
+  },
+  "entries_hour": {
+   "q10": 399,
+   "q50": 652,
+   "q90": 913
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "73848",
+  "name": "Funiculaire",
+  "lat": 48.88566,
+  "lon": 2.34255,
+  "ratio_to_normal": {
+   "q10": 0.97,
+   "q50": 1.21,
+   "q90": 1.37
+  },
+  "entries_hour": {
+   "q10": 399,
+   "q50": 495,
+   "q90": 560
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "74001",
+  "name": "Faidherbe-Cha.",
+  "lat": 48.85018,
+  "lon": 2.38409,
+  "ratio_to_normal": {
+   "q10": 0.87,
+   "q50": 1.05,
+   "q90": 1.18
+  },
+  "entries_hour": {
+   "q10": 245,
+   "q50": 295,
+   "q90": 330
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "74002",
+  "name": "Boulevard Victor",
+  "lat": 48.83858,
+  "lon": 2.27082,
+  "ratio_to_normal": {
+   "q10": 0.49,
+   "q50": 0.82,
+   "q90": 1.12
+  },
+  "entries_hour": {
+   "q10": 57,
+   "q50": 96,
+   "q90": 131
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "74041",
+  "name": "Fr. Populaire",
+  "lat": 48.90657,
+  "lon": 2.36592,
+  "ratio_to_normal": {
+   "q10": 0.77,
+   "q50": 0.91,
+   "q90": 1.07
+  },
+  "entries_hour": {
+   "q10": 92,
+   "q50": 110,
+   "q90": 128
+  },
+  "drivers": []
+ },
+ {
+  "station_id": "74265",
+  "name": "Sceaux",
+  "lat": 48.78136,
+  "lon": 2.29765,
+  "ratio_to_normal": {
+   "q10": 0.57,
+   "q50": 0.85,
+   "q90": 1.04
+  },
+  "entries_hour": {
+   "q10": 21,
+   "q50": 32,
+   "q90": 39
+  },
+  "drivers": []
+ }
+]
