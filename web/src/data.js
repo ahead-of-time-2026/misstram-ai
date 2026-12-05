@@ -105,7 +105,7 @@ const ELISIONS = new Set(["d", "l", "j", "qu", "n", "s", "m", "t"]);
 const ACCENTS = { chatelet: "Châtelet", defense: "Défense", etoile: "Étoile", opera: "Opéra", republique: "République", odeon: "Odéon", elysees: "Élysées", gaite: "Gaîté" };
 const majuscule = (m) => ACCENTS[m] || m.charAt(0).toUpperCase() + m.slice(1);
 /* IDFM abbreviations written out, as a traveler reads them. */
-const ABREGES = [[/\bPte\b\.?/gi, "Porte"], [/\bPicq\.?(?=\s|$)/gi, "Picquet"], [/\bPref\.?(?=\s|$)/gi, "Préfecture"], [/\bSt\b\.?/gi, "Saint"], [/\bSte\b\.?/gi, "Sainte"]];
+const ABREGES = [[/\bStras\.\s*St-/gi, "Strasbourg-Saint-"], [/\bVal Sei\b/gi, "Val de Seine"], [/\bPte\b\.?/gi, "Porte"], [/\bPicq\.?(?=\s|$)/gi, "Picquet"], [/\bPref\.?(?=\s|$)/gi, "Préfecture"], [/\bSt\b\.?/gi, "Saint"], [/\bSte\b\.?/gi, "Sainte"]];
 export function pretty(nom = "") {
   return pretty0(ABREGES.reduce((x, [re, to]) => x.replace(re, to), String(nom)));
 }

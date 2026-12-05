@@ -50,6 +50,7 @@ function Phone({ lang, setLang }) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(0);
   const [followed, setFollowed] = useState(null);
+  const [snap, setSnap] = useState(null); // the followed route as chosen, kept even when it drops out of the ranking
   const [notice, setNotice] = useState(null); // MissTram's alert while a route is followed
   const [log, setLog] = useState([]);
   const sceneKey = JSON.stringify([sc.venue, sc.outage, sc.weather?.pluie, sc.weather?.ferie]);
@@ -103,7 +104,7 @@ function Phone({ lang, setLang }) {
     const src = apiRoute || (mockFits ? routeMock : null);
     if (src) {
       const t0 = apiRoute ? start : minutesOf("22:50"); // the team's sample is timed for a 22:50 exit
-      list = src.itineraries.map((it) => {
+      list = src.itineraries.filter((it) => it.legs?.length && norm(it.legs[0].from) === norm(trip.from) && norm(it.legs.at(-1).to) === norm(trip.to)).map((it) => {
         const arrival = it.arrival_scheduled || it.arrival?.q50;
         let d = minutesOf(arrival) - t0; if (d < 0) d += 1440; // an arrival after midnight
         const english = fromApi(it.explanation, lang) === it.explanation && lang === "fr";
@@ -117,7 +118,8 @@ function Phone({ lang, setLang }) {
           }),
         };
       });
-    } else {
+    }
+    if (!list?.length) {
       list = candidates(data.stations, a, b).map((c) => ({
         title: c.legs.map((l) => `${l.line.mode === "RER" ? "RER" : l.line.mode === "TRAMWAY" ? "Tram" : t("Ligne", "Line")} ${l.line.short}`).join(t(" puis ", " then ")),
         estimate: true, minutes: c.minutes,
@@ -146,13 +148,22 @@ function Phone({ lang, setLang }) {
     if (lastScene.current === sceneKey) return;
     lastScene.current = sceneKey;
     if (followed == null || !options.length) return;
-    const mine = options.find((o) => o.title === followed) || options[0];
+    const mine = options.find((o) => o.title === followed) || snap || options[0];
     const hit = sc.outage && mine.legs.some((l) => l.line?.short === sc.outage);
     const alt = options.find((o) => !o.blocked && o.title !== mine.title);
     const what = sc.outage ? { fr: `${sc.outage === "A" ? "RER A" : `Ligne ${sc.outage}`} interrompue`, en: `${sc.outage === "A" ? "RER A" : `Line ${sc.outage}`} down` }
       : sc.venue ? { fr: "Événement annoncé près de votre trajet", en: "Event announced near your route" } : { fr: "La situation a changé", en: "The situation has changed" };
+    /* No route avoids the closed line (the destination is only on it): the nearest open station, and the walk. */
+    const dest = st(trip.to);
+    const near = hit && !alt && dest ? data.stations.filter((x) => x.id !== dest.id && !x.lines.some((l) => l.short === sc.outage) && x.lines.some((l) => l.short && RAIL.has(l.mode)))
+      .map((x) => ({ x, m: metres(x, dest) })).filter((z) => z.m <= 1500).sort((p, q) => p.m - q.m)[0] : null;
+    const walkMin = near ? Math.max(1, Math.round((near.m * 1.3) / 80)) : 0;
     const n = hit && alt
       ? { fr: `${what.fr}. Votre trajet l'utilise : prenez plutôt ${alt.title}.`, en: `${what.en}. Your route uses it: take ${alt.title} instead.`, alt: alt.title, tone: "alerte" }
+      : hit && near
+      ? { fr: `${what.fr}. Votre trajet l'utilise et aucun ne l'évite : descendez à ${pretty(near.x.name)}, puis environ ${walkMin} min à pied.`, en: `${what.en}. Your route uses it and none avoids it: get off at ${pretty(near.x.name)}, then about ${walkMin} min on foot.`, to: near.x.name, tone: "alerte" }
+      : hit
+      ? { fr: `${what.fr}. Votre trajet l'utilise : prévoyez du retard.`, en: `${what.en}. Your route uses it: expect delays.`, tone: "alerte" }
       : { fr: `${what.fr}. Votre trajet n'est pas touché, l'affluence est recalculée.`, en: `${what.en}. Your route is not affected; the crowd is recomputed.`, tone: "" };
     setNotice({ ...n, id: Date.now() }); setLog((l) => [{ ...n, at: new Date() }, ...l].slice(0, 5));
   }, [sceneKey, options]);
@@ -189,12 +200,13 @@ function Phone({ lang, setLang }) {
             <MissTram size={28} talking={1} />
             <p><b>MissTram</b>{lang === "en" ? notice.en : notice.fr}</p>
             <div>
-              {notice.alt && <button type="button" onClick={() => { setFollowed(notice.alt); setTab("suivi"); setNotice(null); }}>{t("Suivre ce trajet", "Follow it")}</button>}
+              {notice.to && <button type="button" onClick={() => { setTrip((x) => ({ ...x, to: notice.to })); setFollowed(null); setSnap(null); setTab("trajet"); setNotice(null); }}>{t(`Itinéraire vers ${pretty(notice.to)}`, `Route to ${pretty(notice.to)}`)}</button>}
+              {notice.alt && <button type="button" onClick={() => { setFollowed(notice.alt); setSnap(options.find((x) => x.title === notice.alt) || null); setTab("suivi"); setNotice(null); }}>{t("Suivre ce trajet", "Follow it")}</button>}
               <button type="button" aria-label={t("Fermer", "Close")} onClick={() => setNotice(null)}>{t("OK", "OK")}</button>
             </div>
           </div>
         )}
-        {tab === "suivi" && followed != null && options.find((x) => x.title === followed) ? <Suivi o={options.find((x) => x.title === followed)} crowd={crowd} sc={sc} clock={clock} drivers={drivers} log={log} lang={lang} onClose={() => { setFollowed(null); setTab("trajet"); }} /> : (
+        {tab === "suivi" && followed != null && (options.find((x) => x.title === followed) || snap) ? <Suivi o={options.find((x) => x.title === followed) || { ...snap, blocked: !!sc.outage && snap.legs.some((l) => l.line?.short === sc.outage) }} crowd={crowd} sc={sc} clock={clock} drivers={drivers} log={log} lang={lang} onClose={() => { setFollowed(null); setSnap(null); setTab("trajet"); }} /> : (
         <div className="v-corps">
           {tab === "trajet" && (
             <>
@@ -266,7 +278,7 @@ function Phone({ lang, setLang }) {
                           </ol>
                           <Pourquoi o={o} crowd={crowd} sc={sc} />
                           {(o.blocked || o.explanation) && <p className="v-pourquoi">{o.blocked ? t("Ce trajet utilise une ligne interrompue.", "This route uses a line that is down.") : o.explanation}</p>}
-                          {!o.blocked && <button type="button" className="suivre" onClick={() => { setFollowed(o.title); setTab("suivi"); document.querySelector(".ecran")?.scrollTo(0, 0); }}>{followed === o.title ? t("Revoir le suivi", "Back to the route") : t("Suivre ce trajet", "Follow this route")}</button>}
+                          {!o.blocked && <button type="button" className="suivre" onClick={() => { setFollowed(o.title); setSnap(o); setTab("suivi"); document.querySelector(".ecran")?.scrollTo(0, 0); }}>{followed === o.title ? t("Revoir le suivi", "Back to the route") : t("Suivre ce trajet", "Follow this route")}</button>}
                         </div>
                       )}
                     </li>
