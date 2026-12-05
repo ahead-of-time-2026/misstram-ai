@@ -1,4 +1,4 @@
-.PHONY: ingest covariates forecast backtest api demo evals
+.PHONY: ingest covariates forecast backtest api web demo evals
 
 ingest:
 	uv run python -m ingest.run
@@ -19,8 +19,13 @@ backtest:
 api:
 	uv run uvicorn api.main:app --reload --port 8000
 
+web:
+	cd web && npm install --silent && MISSTRAM_API=http://localhost:8000 npm run dev
+
+ARGS ?=
+
 demo:
-	uv run python -m scripts.demo
+	uv run python -m scripts.demo $(ARGS)
 
 evals:
 	uv run python -m evals.run

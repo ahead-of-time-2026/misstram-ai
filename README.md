@@ -8,7 +8,8 @@ out until a human approves it.
 Built at the "Ahead of Time" hackathon (Mistral AI x ClickHouse, Paris, 5 December 2026) by Guillaume, Greg, Lenny,
 Derek and Noah.
 
-Demo video: _to be added at submission_ · Langfuse project: [cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb](https://cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb)
+Demo video: _to be added at submission_ · Langfuse project: [cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb](https://cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb) ·
+Example run: [operator run with line 9 closed](https://cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb/traces/382c8da7cf4cc402be67c9da8eeb649e)
 
 ## How it works
 
@@ -68,21 +69,24 @@ misses): [`backtest/results.md`](backtest/results.md).
 
 | All station-days (n = 993) | MAE | WAPE % | q10-q90 coverage % |
 |---|---:|---:|---:|
-| Timestral, all covariates | 2,224 | 8.3 | 83.3 |
+| Timestral, all covariates | 2,215 | 8.3 | 83.7 |
 | Timestral, no covariates | 2,965 | 11.1 | 82.3 |
 | Seasonal naive (same weekday last week) | 4,221 | 15.7 | - |
 
-| Event days only (n = 9) | MAE | WAPE % | q10-q90 coverage % |
+| Event days only (n = 12) | MAE | WAPE % | q10-q90 coverage % |
 |---|---:|---:|---:|
-| Timestral, all covariates | 728 | 7.2 | 100 |
-| Timestral, no covariates | 3,523 | 34.7 | 33 |
-| Seasonal naive | 3,807 | 37.5 | - |
+| Timestral, all covariates | 877 | 8.2 | 100 |
+| Timestral, no covariates | 3,655 | 34.4 | 25 |
+| Seasonal naive | 3,886 | 36.6 | - |
 
-Only 9 station-days carry an event flag in this window, so the event rows are an anecdote, not a statistic. Among the
-covariates, holidays matter most overall (removing them takes WAPE from 8.3 to 10.8); removing weather or events does
+Only 12 station-days carry an event flag in this window, so the event rows are an anecdote, not a statistic. Among the
+covariates, holidays matter most overall (removing them takes WAPE from 8.3 to 10.7); removing weather or events does
 not change the overall score.
 
-![PSG - Liverpool, 8 April 2026](backtest/match_day.png)
+![PSG match days at Porte de Saint-Cloud, April 2026](backtest/match_day.png)
+
+Dashed lines are the matches the model was told about (3, 8 and 19 April). The PSG - Nantes match of 22 April is
+deliberately left out of the event list: without it, the forecast stays at a normal day and misses the spike.
 
 ### Disruption impact on real closures
 No open dataset of incidents exists, so we measured six sourced planned closures (five on line 14, one on RER B)
@@ -105,8 +109,8 @@ Ten scenarios (match or not, rain, holiday, disruption; traveler and operator si
 | Cost per run | about 0.005-0.010 USD (0.0734 USD for the 10 runs, agents only) |
 | Latency per run | 26-56 s |
 
-Demo scenario (`make demo`): after a line 9 incident is injected, the line 9 routes are rejected and the ranking moves
-to line 10 alternatives; the operator gets proposals with an option sized for the q90 and one at the median.
+Demo scenario (`make demo`): after a line 9 incident is injected, the operator gets proposals with an option sized for
+the q90 and one at the median. With `make demo ARGS="--side traveler"`, the routes avoid the closed section.
 
 ### ClickHouse scale
 All data lives in ClickHouse, and SQL does the aggregation, the hourly split and the nearby-station search
@@ -145,7 +149,8 @@ make covariates    # build weather, holiday, strike and event covariates
 make forecast      # run Timestral forecasts
 make backtest START=2026-04-01 END=2026-06-30   # Timestral-209M by default
 make api           # FastAPI on http://localhost:8000
-make demo          # scripted demo scenario
+make demo          # one live run: incident, plan, decision, Langfuse trace (waits for Enter)
+make web           # web app on http://localhost:5181, connected to the API
 make evals         # scenario evaluations, scored in Langfuse
 ```
 
@@ -192,7 +197,7 @@ their sources in `backtest/disruption_impact.md`. Details of each source: [`docs
   600 m), checked on 6 planned closures, 5 of them on the same line. Sudden incidents may behave differently.
 - The "Waze effect" (too many travelers sent to the same alternative) is simulated, not measured.
 - The backtest uses observed weather for the target day (archived forecasts do not exist), which flatters the
-  covariate variants slightly. The q10-q90 band covers 83 % of days, close to its nominal 80 %, but only 9 event
+  covariate variants slightly. The q10-q90 band covers 83 % of days, close to its nominal 80 %, but only 12 event
   station-days fall in the window. The worst misses are La Défense on bank holidays and unlogged closures.
 - An agent run takes about 25 to 55 seconds, mostly Mistral Large 4 reasoning on the plan, forecast choice and critic.
 - The evaluation judge is a small model and tends to be lenient.

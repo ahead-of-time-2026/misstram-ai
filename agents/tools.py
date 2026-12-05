@@ -221,9 +221,9 @@ def disruption_area(recorder: RunRecorder, disruptions: list[Disruption]) -> tup
                 box = {"line_label": label, "lat_lo": coords.lat.min(), "lat_hi": coords.lat.max(),
                        "lon_lo": coords.lon.min(), "lon_hi": coords.lon.max()}
                 df = recorder.run_sql(record, AREA_SQL, {**box, "radius_m": disruption_module.RADIUS_M})
-                found += df.station_id.tolist()
+                found += df["station_id"].tolist() if "station_id" in df else []
                 segment = recorder.run_sql(record, CLOSED_SQL, box)
-                closed += segment.station_id.tolist()
+                closed += segment["station_id"].tolist() if "station_id" in segment else []
             except Exception as error:
                 log.warning("Disruption area failed: %s", str(error)[:200])
         record.args["stations"] = len(set(found))

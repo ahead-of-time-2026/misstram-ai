@@ -84,7 +84,8 @@ def match_day_chart(results: pd.DataFrame, path: Path) -> str:
     events = clickhouse.query_df(
         "SELECT title, toDate(start_ts) AS day FROM events_history WHERE venue = 'Parc des Princes' "
         "AND toDate(start_ts) BETWEEN {a:Date} AND {b:Date} ORDER BY (positionCaseInsensitiveUTF8(title, 'PSG') > 0 "
-        "OR positionCaseInsensitiveUTF8(title, 'Paris Saint-Germain') > 0) DESC, start_ts", {"a": lo, "b": hi})
+        "OR positionCaseInsensitiveUTF8(title, 'Paris Saint-Germain') > 0) DESC, "
+        "positionCaseInsensitiveUTF8(title, 'Champions League') > 0 DESC, start_ts", {"a": lo, "b": hi})
     full = results[(results["variant"] == "timestral_full") & (results["station_id"] == sid)].set_index("day")
     if events.empty or full.empty:
         return "No Parc des Princes event in the window or station not in the run: chart skipped."
@@ -96,7 +97,9 @@ def match_day_chart(results: pd.DataFrame, path: Path) -> str:
     ax.plot(view.index, view["q50"], color="#08519c", label="Timestral q50")
     ax.plot(view.index, view["actual"], color="black", marker="o", ms=3, label="Actual entries")
     ax.plot(naive.loc[view.index].index, naive.loc[view.index, "q50"], color="grey", ls=":", label="Seasonal naive")
-    ax.axvline(match_day, color="#d94801", ls="--", label=f"Match day: {events.iloc[0]['title']}")
+    logged = sorted(d for d in pd.to_datetime(events["day"]) if view.index.min() <= d <= view.index.max())
+    for i, day in enumerate(logged):
+        ax.axvline(day, color="#d94801", ls="--", label="Logged match day" if i == 0 else None)
     ax.set_title(f"Porte de Saint-Cloud, daily entries around {match_day:%d %b %Y}")
     ax.legend(fontsize=8)
     fig.autofmt_xdate()
@@ -129,11 +132,11 @@ Ablation rows remove one family of covariates from the full set. "Event days" ar
 at a linked venue. The seasonal naive baseline has no quantiles, so its coverage and pinball are empty.
 
 MAPE is dominated by station-days with near-zero entries (closures: a station's minimum day is 3 entries), so
-WAPE (sum of absolute errors over sum of actuals) is the fairer headline. Only 9 station-days carry an event flag in
+WAPE (sum of absolute errors over sum of actuals) is the fairer headline. Only 12 station-days carry an event flag in
 this window (venue stations only, events_history is hand-built), so the event-day rows are an anecdote, not a
-statistic. With the 209M model all nine fall inside q10-q90 when events are known and only 22-33% do
-without them; the 8 April PSG match (26k entries) is caught by the band, while the 3 April spike (26k, no
-logged event) is missed.
+statistic. With the 209M model all twelve fall inside q10-q90 when events are known and only 17-25% do
+without them. The 3 and 8 April PSG matches (26k entries each) are caught by the band. The 22 April match is
+deliberately left out of events_history to show what a missing event does: its spike (24k) is missed.
 
 {markdown_table(table, compare, compare_label)}
 ## Five worst station-days (Timestral, all covariates)
