@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import MissTram from "./MissTram.jsx";
 import Tram, { Rame } from "./Tram.jsx";
 import { Badge, Carreaux, Causes, Walk } from "./parts.jsx";
@@ -50,6 +50,11 @@ function Phone({ lang, setLang }) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(0);
   const [followed, setFollowed] = useState(null);
+  const [tracking, setTracking] = useState(false);
+  const [notice, setNotice] = useState(null); // MissTram's alert while a route is followed
+  const [log, setLog] = useState([]);
+  const sceneKey = JSON.stringify([sc.venue, sc.outage, sc.weather?.pluie, sc.weather?.ferie]);
+  const lastScene = useRef(sceneKey);
   const [apiRoute, setApiRoute] = useState(null);
   const [pref, setPref] = useState(null); // null until chosen: "calme" | "rapide"
   const [ask, setAsk] = useState("");
@@ -139,6 +144,25 @@ function Phone({ lang, setLang }) {
   const close = !pref && open2.length > 1 && Math.abs(open2[0].worst - open2[1].worst) < 0.25 && open2[0].minutes !== open2[1].minutes;
   const question = apiRoute?.uncertain ? fromApi(apiRoute.question, lang) : close ? t("Le plus rapide, ou le moins bondé ?", "Fastest, or least crowded?") : null;
 
+  /* Following a route: when the scene changes (an incident, an event, rain), MissTram says whether this route is hit
+     and, if so, which way to take instead. The scene is shared with the operator's screen, so an incident injected
+     there reaches this phone at once. In-app only: no push notification is sent. */
+  useEffect(() => {
+    if (lastScene.current === sceneKey) return;
+    lastScene.current = sceneKey;
+    if (followed == null || !options.length) return;
+    const mine = options.find((o) => o.title === followed) || options[0];
+    const hit = sc.outage && mine.legs.some((l) => l.line?.short === sc.outage);
+    const alt = options.find((o) => !o.blocked && o.title !== mine.title);
+    const what = sc.outage ? { fr: `${sc.outage === "A" ? "RER A" : `Ligne ${sc.outage}`} interrompue`, en: `${sc.outage === "A" ? "RER A" : `Line ${sc.outage}`} down` }
+      : sc.venue ? { fr: "Événement annoncé près de votre trajet", en: "Event announced near your route" } : { fr: "La situation a changé", en: "The situation has changed" };
+    const n = hit && alt
+      ? { fr: `${what.fr}. Votre trajet l'utilise : prenez plutôt ${alt.title}.`, en: `${what.en}. Your route uses it: take ${alt.title} instead.`, alt: alt.title, tone: "alerte" }
+      : { fr: `${what.fr}. Votre trajet n'est pas touché, l'affluence est recalculée.`, en: `${what.en}. Your route is not affected; the crowd is recomputed.`, tone: "" };
+    setNotice({ ...n, id: Date.now() }); setLog((l) => [{ ...n, at: new Date() }, ...l].slice(0, 5));
+  }, [sceneKey, options]);
+  useEffect(() => { if (!notice) return; const id = setTimeout(() => setNotice(null), 9000); return () => clearTimeout(id); }, [notice?.id]);
+
   if (!data || !crowd) return <div className="telephone"><div className="ecran attente"><MissTram size={72} /></div></div>;
   const lineName = (id) => (id === "A" ? "RER A" : t(`Ligne ${id}`, `Line ${id}`));
   const venueNow = crowd.venue;
@@ -201,6 +225,17 @@ function Phone({ lang, setLang }) {
           <LangSwitch lang={lang} setLang={setLang} />
         </header>
 
+        {notice && (
+          <div className={`alerte-mt ${notice.tone}`} role="alert" key={notice.id}>
+            <MissTram size={28} talking={1} />
+            <p><b>MissTram</b>{lang === "en" ? notice.en : notice.fr}</p>
+            <div>
+              {notice.alt && <button type="button" onClick={() => { setFollowed(notice.alt); setTracking(true); setTab("trajet"); setNotice(null); }}>{t("Suivre ce trajet", "Follow it")}</button>}
+              <button type="button" aria-label={t("Fermer", "Close")} onClick={() => setNotice(null)}>{t("OK", "OK")}</button>
+            </div>
+          </div>
+        )}
+        {tracking && followed != null && options.find((x) => x.title === followed) ? <Suivi o={options.find((x) => x.title === followed)} crowd={crowd} sc={sc} clock={clock} drivers={drivers} log={log} lang={lang} onClose={() => setTracking(false)} /> : (
         <div className="v-corps">
           {tab === "trajet" && (
             <>
@@ -272,9 +307,7 @@ function Phone({ lang, setLang }) {
                           </ol>
                           <Pourquoi o={o} crowd={crowd} sc={sc} />
                           {(o.blocked || o.explanation) && <p className="v-pourquoi">{o.blocked ? t("Ce trajet utilise une ligne interrompue.", "This route uses a line that is down.") : o.explanation}</p>}
-                          {!o.blocked && (followed === i
-                            ? <p className="suivi"><i className="carre" aria-hidden="true" />{t("Trajet suivi sur cet écran. Démo : aucune alerte n'est envoyée.", "Route followed on this screen. Demo: no alert is sent.")}</p>
-                            : <button type="button" className="suivre" onClick={() => setFollowed(i)}>{t("Suivre ce trajet", "Follow this route")}</button>)}
+                          {!o.blocked && <button type="button" className="suivre" onClick={() => { setFollowed(o.title); setTracking(true); document.querySelector(".ecran")?.scrollTo(0, 0); }}>{followed === o.title ? t("Revoir le suivi", "Back to the route") : t("Suivre ce trajet", "Follow this route")}</button>}
                         </div>
                       )}
                     </li>
@@ -347,6 +380,7 @@ function Phone({ lang, setLang }) {
             </section>
           )}
         </div>
+        )}
 
         <nav className="onglets-bas" aria-label={t("Sections", "Sections")}>
           {[["trajet", t("Trajet", "Route")], ["misstram", "MissTram"], ["soir", t("Ce soir", "Tonight")]].map(([id, label]) => (
@@ -398,6 +432,71 @@ function Phone({ lang, setLang }) {
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+/* Following a route: every stop and every leg on one vertical line, with its time and its crowd, MissTram riding
+   along it. Times split the route's duration in proportion to each leg's distance (an estimate the planner replaces);
+   nothing is sent: the screen says what MissTram watches. */
+function Suivi({ o, crowd, sc, clock, onClose, drivers, log = [], lang }) {
+  const { t } = useT();
+  const legs = o.legs.map((l) => {
+    const d = l.from?.lat && l.to?.lat ? metres(l.from, l.to) * (l.line ? 1 : 1.3) : 0;
+    return { ...l, d };
+  });
+  const walkMin = legs.filter((l) => !l.line).map((l) => walk(l).minutes || 0).reduce((a, b) => a + b, 0);
+  const rideD = legs.filter((l) => l.line).reduce((a, l) => a + l.d, 0) || 1;
+  const ride = Math.max(1, o.minutes - walkMin);
+  let at = o.leave;
+  const steps = legs.map((l) => {
+    const min = l.line ? Math.max(1, Math.round((ride * l.d) / rideD)) : (walk(l).minutes || 1);
+    const s = { ...l, start: at, min };
+    at += min;
+    return s;
+  });
+  const stop = (s) => crowd.rows.get(s?.id);
+  const watch = [...drivers, ...(o.blocked ? [t("Ce trajet utilise une ligne interrompue", "This route uses a line that is down")] : [])];
+  return (
+    <div className="suivi-page" role="dialog" aria-label={t("Trajet suivi", "Route followed")}>
+      <header className="suivi-tete">
+        <button type="button" className="retour-suivi" onClick={onClose}>{t("Retour", "Back")}</button>
+        <div>
+          <p className="micro">{t("Trajet suivi", "Route followed")}</p>
+          <h2>{pretty(o.legs.at(-1).to.name)}</h2>
+          <p className="suivi-heure"><b>{clock(o.arrive)}</b> {t("arrivée", "arrival")} · {o.minutes} min{o.estimate && <Estime />}</p>
+        </div>
+      </header>
+      <ol className="frise">
+        {steps.map((l, i) => (
+          <li key={i} className="frise-etape" style={{ animationDelay: `${i * 90}ms` }}>
+            <div className="gare-ligne">
+              <span className="heure">{clock(l.start)}</span>
+              <span className="noeud" aria-hidden="true" />
+              <span className="nom"><b>{pretty(l.from.name)}</b>{stop(l.from) && <Carreaux ratio={stop(l.from).q90 / stop(l.from).u} />}</span>
+            </div>
+            <div className="troncon" style={{ "--c": l.line?.colour || "var(--pale)" }}>
+              <span className="heure" />
+              <span className={`trait${l.line ? "" : " pied"}`} aria-hidden="true">{i === 0 && <span className="mt-roule"><MissTram size={22} /></span>}</span>
+              <span className="quoi">{l.line ? <><Badge line={l.line} /> {t(`direction ${pretty(l.to.name)}`, `towards ${pretty(l.to.name)}`)}</> : <Walk {...walk(l)} />}<small>{l.min} min</small></span>
+            </div>
+          </li>
+        ))}
+        <li className="frise-etape fin" style={{ animationDelay: `${steps.length * 90}ms` }}>
+          <div className="gare-ligne">
+            <span className="heure">{clock(o.arrive)}</span>
+            <span className="noeud plein" aria-hidden="true" />
+            <span className="nom"><b>{pretty(o.legs.at(-1).to.name)}</b>{stop(o.legs.at(-1).to) && <Carreaux ratio={stop(o.legs.at(-1).to).q90 / stop(o.legs.at(-1).to).u} />}</span>
+          </div>
+        </li>
+      </ol>
+      <section className="veille">
+        <p className="micro">{t("MissTram surveille", "MissTram watches")}</p>
+        {watch.length ? <ul>{watch.map((w) => <li key={w}><i aria-hidden="true" />{w}</li>)}</ul> : <p>{t("Rien d'annoncé sur ce trajet.", "Nothing announced on this route.")}</p>}
+        {log.length > 0 && <ul className="journal">{log.map((x, k) => <li key={k} className={x.tone}><small>{x.at.toLocaleTimeString(lang === "en" ? "en-GB" : "fr-FR", { hour: "2-digit", minute: "2-digit" })}</small>{lang === "en" ? x.en : x.fr}</li>)}</ul>}
+        <p className="source">{t("MissTram vous prévient ici dès que la situation change : incident, événement, météo. Heures de passage estimées d'après la distance. Démo : alerte dans l'app, pas de notification push.", "MissTram tells you here as soon as things change: incident, event, weather. Passing times estimated from distance. Demo: in-app alert, no push notification.")}</p>
+      </section>
+      <button type="button" className="arreter" onClick={onClose}>{t("Arrêter le suivi", "Stop following")}</button>
     </div>
   );
 }

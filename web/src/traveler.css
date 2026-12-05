@@ -174,3 +174,54 @@
 .telephone .pq-gares { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .telephone .pq-gares button { flex: none; height: 28px; padding: 0 9px; font-size: 12px; font-weight: 600; white-space: nowrap; color: var(--gris); border: 1px solid var(--trait-fort); }
 .telephone .pq-gares button[aria-pressed="true"] { background: var(--encre); color: var(--blanc); border-color: var(--encre); }
+
+/* --- following a route: a full page, one vertical line of stops and legs, MissTram riding down it ---------------- */
+.telephone .suivi-page { flex: 1; display: flex; flex-direction: column; gap: 14px; background: var(--blanc); animation: monte .3s var(--ressort) both; }
+.telephone .suivi-tete { display: grid; gap: 10px; }
+.telephone .retour-suivi { justify-self: start; height: 30px; font-size: 13px; font-weight: 650; color: var(--bleu); }
+.telephone .suivi-tete .micro, .telephone .veille .micro { font-size: 10.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); }
+.telephone .suivi-tete h2 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+.telephone .suivi-heure { font-size: 14px; color: var(--gris); display: flex; align-items: center; gap: 6px; }
+.telephone .suivi-heure b { font-size: 18px; color: var(--encre); font-variant-numeric: tabular-nums; }
+.telephone .frise { list-style: none; margin: 0; padding: 0; }
+.telephone .frise-etape { animation: monte .35s var(--ressort) both; }
+.telephone .gare-ligne, .telephone .troncon { display: grid; grid-template-columns: 46px 18px 1fr; align-items: center; column-gap: 10px; }
+.telephone .gare-ligne { min-height: 34px; }
+.telephone .frise .heure { font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--encre); text-align: right; }
+.telephone .noeud { width: 12px; height: 12px; justify-self: center; border: 2px solid var(--encre); background: var(--blanc); }
+.telephone .noeud.plein { background: var(--encre); }
+.telephone .gare-ligne .nom { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; }
+.telephone .troncon { min-height: 54px; }
+.telephone .troncon .trait { position: relative; justify-self: center; width: 4px; height: 100%; min-height: 54px; background: var(--c); }
+.telephone .troncon .trait.pied { width: 0; border-left: 3px dotted var(--pale); background: none; }
+.telephone .troncon .quoi { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--gris); }
+.telephone .troncon .quoi small { margin-left: auto; font-size: 12px; font-variant-numeric: tabular-nums; }
+/* MissTram rides the first leg down, then stays put: once, about two seconds */
+.telephone .mt-roule { position: absolute; left: 50%; top: 0; transform: translate(-50%, -4px); animation: descend 2.2s cubic-bezier(.45, 0, .3, 1) .4s both; }
+.telephone .mt-roule canvas { display: block; }
+@keyframes descend { from { top: 0; } to { top: calc(100% - 22px); } }
+.telephone .veille { display: grid; gap: 6px; padding: 12px; background: var(--papier); }
+.telephone .veille ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.telephone .veille li { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; }
+.telephone .veille li i { width: 8px; height: 8px; background: var(--encre); flex: none; }
+.telephone .veille p { font-size: 13px; color: var(--gris); }
+.telephone .arreter { height: 44px; font-size: 14px; font-weight: 650; border: 1.5px solid var(--encre); color: var(--encre); background: var(--blanc); margin-top: auto; }
+@media (prefers-reduced-motion: reduce) { .telephone .suivi-page, .telephone .frise-etape, .telephone .mt-roule { animation: none; } }
+/* MissTram's alert while a route is followed: one line, at the top of the screen, gone after 9 s */
+.telephone .ecran { position: relative; }
+.telephone .alerte-mt { position: sticky; top: 0; z-index: 30; display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 12px; background: var(--encre); color: var(--blanc); animation: tombe .35s var(--ressort) both; }
+.telephone .alerte-mt.alerte { box-shadow: inset 0 -3px 0 var(--charge); }
+.telephone .alerte-mt p { font-size: 13.5px; line-height: 1.4; }
+.telephone .alerte-mt p b { display: block; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.telephone .alerte-mt div { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 6px; }
+.telephone .alerte-mt button { height: 32px; padding: 0 12px; font-size: 13px; font-weight: 650; color: var(--blanc); border: 1px solid rgb(255 255 255 / .4); }
+.telephone .alerte-mt button:first-child:not(:last-child) { background: var(--blanc); color: var(--encre); border-color: var(--blanc); }
+@keyframes tombe { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+.telephone .journal { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.telephone .journal li { position: relative; font-size: 13px; color: var(--encre); padding-left: 14px; }
+.telephone .journal li::before { content: ""; position: absolute; left: 0; top: 4px; width: 6px; height: 6px; background: var(--pale); }
+.telephone .journal li.alerte { font-weight: 600; }
+.telephone .journal li.alerte::before { background: var(--encre); }
+.telephone .journal small { display: block; font-size: 11px; color: var(--gris); }
+@media (prefers-reduced-motion: reduce) { .telephone .alerte-mt { animation: none; } }
+.telephone .veille .journal li { display: block; }
