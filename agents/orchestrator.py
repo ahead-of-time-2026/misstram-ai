@@ -100,14 +100,30 @@ def _apply_stub_redistribution(crowd: dict[str, StationForecast], adjustments: l
             station.source = "disruption"
 
 
-def _forecast_and_redistribute(recorder, at, candidate_ids, context, disruption):
-    area_ids = tools.disruption_area(recorder, disruption.active) if disruption.redistribute else []
+def _relevant(disruption: DisruptionReport) -> list:
+    """Active disruptions on the lines the disruption agent flagged (live PRIM lists every line of the network).
+
+    Guardrail: a flagged line is always redistributed, even when the agent did not ask for it.
+    """
+    flagged = {subagents.normalize_line(line) for line in disruption.affected_lines}
+    if flagged:
+        disruption.redistribute = True
+    return [item for item in disruption.active if subagents.normalize_line(item.line) in flagged]
+
+
+def _forecast_and_redistribute(recorder, at, candidate_ids, context, disruption, area_ids=None):
+    if area_ids is None:
+        relevant = _relevant(disruption)
+        area_ids = tools.disruption_area(recorder, relevant)[0] if relevant else []
     request = decide_forecast(recorder, at, candidate_ids, context, disruption, area_ids)
     forecast_run_id = tools.run_forecast(recorder, request)
     adjustments = []
-    if disruption.redistribute:
-        for item in disruption.active:
+    for item in _relevant(disruption):
+        try:
             adjustments += tools.redistribute(recorder, item, at, forecast_run_id)
+        except Exception as error:  # e.g. a live message naming a station we cannot place
+            recorder.output("tool.redistribution_error", {"disruption": item.model_dump(mode="json"),
+                                                          "error": str(error)[:300]})
     crowd = tools.crowd_numbers(recorder, forecast_run_id, request.station_ids, at,
                                 context.covariates.school_holiday)
     _apply_stub_redistribution(crowd, adjustments)
@@ -129,10 +145,20 @@ def run_traveler(request: RouteRequest) -> RouteResponse:
         context = subagents.context_agent(recorder, at, raw)
         run_lines = sorted({leg["line"] for c in candidates for leg in c["legs"]})
         disruption = subagents.disruption_agent(recorder, tools.list_disruptions(recorder, at), run_lines)
+        relevant = _relevant(disruption)
+        area_ids, closed_ids = tools.disruption_area(recorder, relevant) if relevant else ([], [])
+        if closed_ids:  # ask the planner for journeys that avoid the closed stations
+            known = {c["summary"] for c in candidates}
+            for extra in tools.itineraries_avoiding(recorder, request.from_, request.to, at, closed_ids):
+                if extra["summary"] not in known:
+                    candidates.append(extra)
+                    known.add(extra["summary"])
+        candidates = [c for c in candidates if all(leg["from_station_id"] and leg["to_station_id"]
+                                                   for leg in c["legs"])]
 
         leg_ids = list(dict.fromkeys(sid for c in candidates for leg in c["legs"]
                                      for sid in (leg["from_station_id"], leg["to_station_id"])))
-        crowd, _ = _forecast_and_redistribute(recorder, at, leg_ids, context, disruption)
+        crowd, _ = _forecast_and_redistribute(recorder, at, leg_ids, context, disruption, area_ids)
 
         scored = _score_candidates(candidates, crowd,
                                    {subagents.normalize_line(line) for line in disruption.affected_lines})
@@ -217,14 +243,16 @@ def run_operator(trigger) -> list[Proposal]:
 
         raw = tools.gather_context(recorder, at.date())
         context = subagents.context_agent(recorder, at, raw)
-        disruption = subagents.disruption_agent(recorder, tools.list_disruptions(recorder, at), [])
+        active = tools.list_disruptions(recorder, at)
+        injected = [item for item in active if item.source == "injected"]
+        disruption = subagents.disruption_agent(recorder, injected or active, [])
         crowd, adjustments = _forecast_and_redistribute(recorder, at, [], context, disruption)
 
         redirected = _redirected_per_station(adjustments, crowd)
-        alternatives = _alternative_lines(adjustments, crowd, disruption.affected_lines)
         watched = _stations_to_act_on(crowd, redirected, context.event_station_ids)
         facts = [subagents.operator_facts(crowd[sid], _normal_hour(crowd[sid]), redirected.get(sid, 0), window,
-                                          disruption.affected_lines, alternatives)
+                                          disruption.affected_lines,
+                                          _alternative_lines(sid, adjustments, crowd, disruption.affected_lines))
                  for sid in watched]
         verdict = subagents.critic_agent(recorder, {"side": "operator", "stations": facts,
                                                     "disrupted_lines": disruption.affected_lines}, [])
@@ -255,12 +283,15 @@ def _stations_to_act_on(crowd: dict[str, StationForecast], redirected: dict[str,
     return keep[:MAX_PROPOSALS]
 
 
-def _alternative_lines(adjustments: list[dict], crowd: dict[str, StationForecast], disrupted) -> list[str]:
-    """Lines serving the stations that receive the redistributed load, without the disrupted ones."""
+def _alternative_lines(station_id: str, adjustments: list[dict], crowd: dict[str, StationForecast],
+                       disrupted) -> list[str]:
+    """Open lines for one station: its own lines, plus the lines of the stations that take its load when closed."""
     closed = {subagents.normalize_line(line) for line in disrupted}
+    related = {station_id} | {str(item["station_id"]) for item in adjustments
+                              if station_id in item.get("from_stations", [])}
     lines = set()
-    for item in adjustments:
-        station = crowd.get(str(item.get("station_id")))
+    for sid in related:
+        station = crowd.get(sid)
         for label in (station.lines if station else []):
             if subagents.normalize_line(label) not in closed:
                 lines.add(subagents.normalize_line(label).upper())

@@ -7,6 +7,7 @@ import hashlib
 import logging
 from datetime import date, datetime
 
+import httpx
 import pandas as pd
 
 from common import clickhouse, config
@@ -114,6 +115,26 @@ def candidate_itineraries(recorder: RunRecorder, origin, destination, depart_at:
     return candidates
 
 
+def itineraries_avoiding(recorder: RunRecorder, origin, destination, depart_at: datetime,
+                         closed_station_ids: list[str]) -> list[dict]:
+    """Ask the journey planner again, forbidding the closed stations of a disrupted segment."""
+    (olat, olon), (dlat, dlon) = itineraries_source._coords(origin), itineraries_source._coords(destination)
+    params = {"from": f"{olon};{olat}", "to": f"{dlon};{dlat}", "datetime": depart_at.strftime("%Y%m%dT%H%M%S"),
+              "count": 3, "forbidden_uris[]": [f"stop_area:IDFM:{sid}" for sid in closed_station_ids]}
+    candidates: list[dict] = []
+    with recorder.step("itinerary", "navitia.journeys_avoiding_closed_stations", params) as record:
+        try:
+            response = httpx.get(itineraries_source.NAVITIA_URL, params=params,
+                                 headers={"apikey": config.PRIM_API_KEY}, timeout=15)
+            response.raise_for_status()
+            candidates = itineraries_source.parse_journeys(response.json())[:3]
+        except Exception as error:
+            log.warning("Alternative journeys unavailable: %s", str(error)[:200])
+        record.args["found"] = len(candidates)
+    recorder.output("tool.itineraries_avoiding", candidates)
+    return candidates
+
+
 def run_forecast(recorder: RunRecorder, request: ForecastRequest) -> str:
     """Timestral call chosen by the orchestrator. Returns the forecast run id."""
     args = request.model_dump(mode="json")
@@ -146,13 +167,22 @@ GROUP BY n.station_id
 """.strip()
 
 
-def disruption_area(recorder: RunRecorder, disruptions: list[Disruption]) -> list[str]:
+CLOSED_SQL = """
+SELECT toString(station_id) AS station_id FROM stations
+WHERE has(lines, {line_label:String})
+  AND lat BETWEEN {lat_lo:Float64} - 0.002 AND {lat_hi:Float64} + 0.002
+  AND lon BETWEEN {lon_lo:Float64} - 0.002 AND {lon_hi:Float64} + 0.002
+""".strip()
+
+
+def disruption_area(recorder: RunRecorder, disruptions: list[Disruption]) -> tuple[list[str], list[str]]:
     """Stations of a disrupted segment and every station within the redistribution radius.
 
     The redistribution can only move load onto stations Timestral forecast in the same run, so these stations are
-    offered to the orchestrator's forecast choice.
+    offered to the orchestrator's forecast choice. Returns (area station ids, closed station ids).
     """
     found: list[str] = []
+    closed: list[str] = []
     payload = [d.model_dump(mode="json") for d in disruptions]
     with recorder.step("disruption", "disruption_area", {"disruptions": payload}) as record:
         for item in disruptions:
@@ -165,15 +195,17 @@ def disruption_area(recorder: RunRecorder, disruptions: list[Disruption]) -> lis
                                           "{ids:Array(UInt32)}", {"ids": [e for e in ends if e]})
                 if coords.empty:
                     continue
-                df = recorder.run_sql(record, AREA_SQL, {
-                    "line_label": label, "lat_lo": coords.lat.min(), "lat_hi": coords.lat.max(),
-                    "lon_lo": coords.lon.min(), "lon_hi": coords.lon.max(),
-                    "radius_m": disruption_module.RADIUS_M})
+                box = {"line_label": label, "lat_lo": coords.lat.min(), "lat_hi": coords.lat.max(),
+                       "lon_lo": coords.lon.min(), "lon_hi": coords.lon.max()}
+                df = recorder.run_sql(record, AREA_SQL, {**box, "radius_m": disruption_module.RADIUS_M})
                 found += df.station_id.tolist()
+                segment = recorder.run_sql(record, CLOSED_SQL, box)
+                closed += segment.station_id.tolist()
             except Exception as error:
                 log.warning("Disruption area failed: %s", str(error)[:200])
         record.args["stations"] = len(set(found))
-    return list(dict.fromkeys(found))
+        record.args["closed"] = sorted(set(closed))
+    return list(dict.fromkeys(found)), list(dict.fromkeys(closed))
 
 
 CROWD_SQL = """
