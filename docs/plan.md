@@ -29,11 +29,5 @@ proposal and approves it, then we show the Langfuse trace and the backtest table
 - [ ] Langfuse: project shared with judges, Mistral pricing declared.
 - [ ] README section "What we built during the event".
 
-## Suggested split (4–5 people)
-| Who | Owns |
-|---|---|
-| P1 | ClickHouse ingest (IDFM zips + quarters, profiles, Vélib snapshots), SQL views |
-| P2 | Timestral wrapper, batch forecasts, backtest vs baseline, scores to Langfuse |
-| P3 | Orchestrator + agents, typed handoffs, Langfuse tracing and cost |
-| P4 | events_history, events agent, operator/traveler UI (plain), sandbox |
-| P5 | Pitch, video, README, PRIM token |
+## Team split
+See `docs/team.md`.

@@ -5,9 +5,12 @@ Read this file first. Details live in `docs/`:
 - `docs/data-sources.md` — every data source, verified endpoints, what exists and what does not
 - `docs/timestral.md` — Timestral API (covariates, quantiles, limits)
 - `docs/architecture.md` — agents, handoffs, ClickHouse tables, Langfuse evals
-- `docs/plan.md` — scope, cuts, checkpoints, open questions, task split
+- `docs/plan.md` — scope, cuts, checkpoints, open questions
+- `docs/team.md` — deliverables, who owns which folder, timeline (**only edit the folders you own**)
+- `docs/contracts.md` — API shapes and module interfaces between folders
 
 ## The project in three lines
+App name: **MissTram** (mobile-first web app: traveler view + operator dashboard).
 Before a concert or a match, our agents forecast how crowded each Paris metro/RER station will be,
 using ten years of ridership data and the event calendar. They suggest the fastest, least crowded route
 to travelers, and draft crowd-control actions for operators, with the forecast range alongside — nothing
