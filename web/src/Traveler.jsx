@@ -53,7 +53,7 @@ function Phone({ lang, setLang }) {
   const [snap, setSnap] = useState(null); // the followed route as chosen, kept even when it drops out of the ranking
   const [notice, setNotice] = useState(null); // MissTram's alert while a route is followed
   const [log, setLog] = useState([]);
-  const sceneKey = JSON.stringify([sc.venue, sc.outage, sc.weather?.pluie, sc.weather?.ferie]);
+  const sceneKey = JSON.stringify([sc.venue, sc.outage, sc.closed?.id, sc.closed?.kind, sc.weather?.pluie, sc.weather?.ferie]);
   const lastScene = useRef(sceneKey);
   const [apiRoute, setApiRoute] = useState(null);
   const [pref, setPref] = useState(null); // null until chosen: "calme" | "rapide"
@@ -128,13 +128,13 @@ function Phone({ lang, setLang }) {
       }));
     }
     return list.map((o) => {
-      const blocked = o.legs.some((l) => l.line && shut(l.line.short));
+      const blocked = o.legs.some((l) => l.line && shut(l.line.short)) || (sc.closed?.kind === "fermee" && o.legs.some((l) => String(l.from?.id) === String(sc.closed.id) || String(l.to?.id) === String(sc.closed.id)));
       const worst = Math.max(...o.legs.filter((l) => l.line).map((l) => l.load || 0), 0);
       /* Leave at: arrival = start + duration. Arrive by: departure = target - duration. */
       const leave = when.mode === "partir" ? start : start - o.minutes, arrive = leave + o.minutes;
       return { ...o, blocked, worst, leave, arrive };
     }).sort((x, y) => (x.blocked - y.blocked) || (pref === "rapide" ? x.minutes - y.minutes : x.worst - y.worst)).slice(0, 3);
-  }, [crowd, apiRoute, trip.from, trip.to, sc.outage, pref, when.mode, when.hhmm, lang]);
+  }, [crowd, apiRoute, trip.from, trip.to, sc.outage, sc.closed, pref, when.mode, when.hhmm, lang]);
 
   /* The agents ask "fastest or least crowded?" only when the two best ways are close in crowd but not in time. */
   const open2 = options.filter((o) => !o.blocked);
@@ -149,9 +149,9 @@ function Phone({ lang, setLang }) {
     lastScene.current = sceneKey;
     if (followed == null || !options.length) return;
     const mine = options.find((o) => o.title === followed) || snap || options[0];
-    const hit = sc.outage && mine.legs.some((l) => l.line?.short === sc.outage);
+    const hit = (sc.outage && mine.legs.some((l) => l.line?.short === sc.outage)) || (sc.closed?.kind === "fermee" && mine.legs.some((l) => String(l.from?.id) === String(sc.closed.id) || String(l.to?.id) === String(sc.closed.id)));
     const alt = options.find((o) => !o.blocked && o.title !== mine.title);
-    const what = sc.outage ? { fr: `${sc.outage === "A" ? "RER A" : `Ligne ${sc.outage}`} interrompue`, en: `${sc.outage === "A" ? "RER A" : `Line ${sc.outage}`} down` }
+    const what = sc.closed && !sc.outage ? { fr: `Incident à ${sc.closed.name} (${sc.closed.kind === "fermee" ? "gare fermée" : "accès réduit"})`, en: `Incident at ${sc.closed.name} (${sc.closed.kind === "fermee" ? "station closed" : "reduced access"})` } : sc.outage ? { fr: `${sc.outage === "A" ? "RER A" : `Ligne ${sc.outage}`} interrompue`, en: `${sc.outage === "A" ? "RER A" : `Line ${sc.outage}`} down` }
       : sc.venue ? { fr: "Événement annoncé près de votre trajet", en: "Event announced near your route" } : { fr: "La situation a changé", en: "The situation has changed" };
     /* No route avoids the closed line (the destination is only on it): the nearest open station, and the walk. */
     const dest = st(trip.to);
@@ -173,7 +173,7 @@ function Phone({ lang, setLang }) {
   const lineName = (id) => (id === "A" ? "RER A" : t(`Ligne ${id}`, `Line ${id}`));
   const venueNow = crowd.venue;
   const drivers = [venueNow && t(`${eventName(venueNow, "fr")} à ${venueNow.name}`, `${eventName(venueNow, "en")} at ${venueNow.name}`),
-    sc.outage && t(`${lineName(sc.outage)} interrompue`, `${lineName(sc.outage)} down`), sc.weather?.pluie && t("Pluie", "Rain"), sc.weather?.ferie && t("Jour férié", "Bank holiday")].filter(Boolean);
+    sc.outage && t(`${lineName(sc.outage)} interrompue`, `${lineName(sc.outage)} down`), sc.closed && t(`Incident à ${sc.closed.name}`, `Incident at ${sc.closed.name}`), sc.weather?.pluie && t("Pluie", "Rain"), sc.weather?.ferie && t("Jour férié", "Bank holiday")].filter(Boolean);
   const found = query.length > 1 ? data.stations.filter((s) => norm(s.name).includes(norm(query))).slice(0, 7) : [];
   const choose = (s) => {
     if (assign) { setFavs({ ...favs, [assign]: s.name }); setAssign(null); setQuery(""); return; }

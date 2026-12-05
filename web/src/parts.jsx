@@ -153,7 +153,7 @@ export function Causes({ r, sc, venue }) {
   if (r.boost && r.boost !== 1 && venue) { const add = run * (r.boost - 1); parts.push({ id: "evt", label: t(`${eventName(venue, "fr")} à ${venue.name}`, `${eventName(venue, "en")} at ${venue.name}`), add }); run += add; }
   const weather = (r.q50 - r.extra) - run;
   if (Math.abs(weather) >= 1) { parts.push({ id: "meteo", label: [sc?.weather?.pluie && t("Pluie", "Rain"), sc?.weather?.ferie && t("Jour férié", "Bank holiday")].filter(Boolean).join(" · ") || t("Météo", "Weather"), add: weather }); run += weather; }
-  if (r.extra) { parts.push({ id: "panne", label: t(`Report de la ${sc?.outage === "A" ? "RER A" : `ligne ${sc?.outage}`} coupée`, `Load from closed ${sc?.outage === "A" ? "RER A" : `line ${sc?.outage}`}`), add: r.extra }); run += r.extra; }
+  if (r.extra) { parts.push({ id: "panne", label: sc?.outage ? t(`Report de la ${sc.outage === "A" ? "RER A" : `ligne ${sc.outage}`} coupée`, `Load from closed ${sc.outage === "A" ? "RER A" : `line ${sc.outage}`}`) : t(`Report de ${sc?.closed?.name || "la gare"} (incident)`, `Load from ${sc?.closed?.name || "the station"} (incident)`), add: r.extra }); run += r.extra; }
   const top = Math.max(r.q90, r.u, run) * 1.04, at = (v) => `${(Math.max(0, v) / top) * 100}%`;
   let x = base;
   const causes = parts.filter((p) => p.add > 0).length;
@@ -176,7 +176,8 @@ export function Causes({ r, sc, venue }) {
         <li><i className="c-q90" /><span>{t("Cas haut (q90)", "High case (q90)")}</span><b>{k(r.q90)}</b></li>
         <li><i className="c-hab" /><span>{t("Habitude du même jour", "Usual same weekday")}</span><b>{k(r.u)}</b></li>
       </ul>
-      {r.down && <p className="causes-note">{t(`La ${sc?.outage === "A" ? "RER A" : `ligne ${sc?.outage}`} est coupée ici : une partie de ses voyageurs se reporte sur les gares à moins de 600 m.`, `${sc?.outage === "A" ? "RER A" : `Line ${sc?.outage}`} is closed here: part of its travelers move to stations within 600 m.`)} <em className="estime">{t("estimé", "estimate")}</em></p>}
+      {r.closed && <p className="causes-note">{r.closed === "fermee" ? t("Gare fermée : tous ses voyageurs se reportent sur les gares à moins de 600 m.", "Station closed: all its travelers move to stations within 600 m.") : t("Accès réduit : la moitié de ses voyageurs se reporte sur les gares à moins de 600 m.", "Reduced access: half of its travelers move to stations within 600 m.")} <em className="estime">{t("estimé", "estimate")}</em></p>}
+      {r.down && !r.closed && <p className="causes-note">{t(`La ${sc?.outage === "A" ? "RER A" : `ligne ${sc?.outage}`} est coupée ici : une partie de ses voyageurs se reporte sur les gares à moins de 600 m.`, `${sc?.outage === "A" ? "RER A" : `Line ${sc?.outage}`} is closed here: part of its travelers move to stations within 600 m.`)} <em className="estime">{t("estimé", "estimate")}</em></p>}
     </figure>
   );
 }

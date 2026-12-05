@@ -35,7 +35,8 @@ function Desk({ lang, setLang }) {
   const [intro, setIntro] = useState(() => !sessionStorage.getItem("misstram-intro"));
   const seen = useRef(null);
   const [focus, setFocus] = useState(null);
-  const [addEvt, setAddEvt] = useState(false); // the "declare an event anywhere" panel // a station the operator prepares ahead of its peak
+  const [addEvt, setAddEvt] = useState(false); // the "declare an event anywhere" panel
+  const [addInc, setAddInc] = useState(false); // the "incident at a station" panel // a station the operator prepares ahead of its peak
   const notify = (text, tone = "") => setInbox((x) => [{ id: Date.now() + Math.random(), text, tone, at: new Date(), read: false }, ...x].slice(0, 20));
 
   /* First visit: the team's demo scenario (concert at Accor Arena on the Saturday) so the map tells a story at once. */
@@ -213,6 +214,8 @@ function Desk({ lang, setLang }) {
         <Chip on={!!sc.weather?.pluie} onClick={() => toggle({ weather: { ...sc.weather, pluie: !sc.weather?.pluie } }, t(`Pluie : ${pct(summary.factors.pluie.network - 1)} sur le réseau, mesuré sur ${summary.factors.pluie.days} jours`, `Rain: ${pct(summary.factors.pluie.network - 1)} on the network, measured on ${summary.factors.pluie.days} days`))}>{t("Pluie", "Rain")}</Chip>
         <Chip on={!!sc.weather?.ferie} onClick={() => toggle({ weather: { ...sc.weather, ferie: !sc.weather?.ferie } }, t(`Jour férié : ${pct(summary.factors.ferie.network - 1)} sur le réseau, mesuré sur ${summary.factors.ferie.days} fériés`, `Bank holiday: ${pct(summary.factors.ferie.network - 1)} on the network, measured on ${summary.factors.ferie.days} holidays`))}>{t("Férié", "Holiday")}</Chip>
         <span className="sep" />
+        {sc.closed && <Chip on alert onClick={() => toggle({ closed: null }, t("Incident levé", "Incident cleared"))}>{sc.closed.kind === "fermee" ? t("Fermée", "Closed") : t("Accès réduit", "Reduced access")} · {sc.closed.name}</Chip>}
+        <button type="button" className="puce autre" aria-expanded={addInc} onClick={() => { setAddInc(!addInc); setAddEvt(false); }}>{t("+ Incident en gare", "+ Station incident")}</button>
         <span className="titre-facteurs petit">{t("Panne", "Disruption")}</span>
         {OUTAGES.map((id) => (
           <Chip key={id} on={sc.outage === id} alert onClick={() => { if (sc.outage !== id) runAgents(`Line ${id} disrupted`, crowd.date, id); toggle({ outage: sc.outage === id ? null : id }, sc.outage === id ? t("Trafic rétabli", "Service restored") : t(`${lineName(id, t)} interrompue : sa charge passe sur les lignes voisines`, `${lineName(id, t)} down: its load moves to nearby lines`)); }}>{id === "A" ? "RER A" : id}</Chip>
@@ -223,6 +226,11 @@ function Desk({ lang, setLang }) {
         setAddEvt(false); setFocus(null);
         toggle({ venue: `st:${st.id}`, kind }, t(`Événement déclaré : ${eventName({ kind }, "fr").toLowerCase()} à ${pretty(st.name)}. Les gares à moins de 1,5 km sont recalculées`, `${eventName({ kind }, "en")} declared at ${pretty(st.name)}: stations within 1.5 km are recomputed`));
         runAgents(`${eventName({ kind }, "en")} at ${st.name}`, crowd.date);
+      }} />}
+      {addInc && <IncidentGare stations={stations} onCancel={() => setAddInc(false)} onPick={(st, kind) => {
+        setAddInc(false); setFocus(null);
+        toggle({ closed: { id: st.id, name: pretty(st.name), kind } }, kind === "fermee" ? t(`${pretty(st.name)} fermée : ses voyageurs se reportent sur les gares voisines`, `${pretty(st.name)} closed: its travelers move to nearby stations`) : t(`Accès réduit à ${pretty(st.name)} : la moitié de ses voyageurs se reporte`, `Reduced access at ${pretty(st.name)}: half of its travelers move`));
+        runAgents(`Station incident at ${st.name}`, crowd.date);
       }} />}
       <main className="plan">
         <MapView stations={stations} lines={lines} venues={summary.venues} rows={rows} selected={selected} onSelect={setSelected}
@@ -493,6 +501,28 @@ function NouvelEvenement({ stations, onPick, onCancel }) {
   );
 }
 
+/* An incident at one station: closed, or reduced access. Its travelers move to the stations within 600 m. */
+function IncidentGare({ stations, onPick, onCancel }) {
+  const { t } = useT();
+  const [kind, setKind] = useState("fermee");
+  const [q, setQ] = useState("");
+  const norm = (x) => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const found = q.trim().length > 1 ? stations.filter((s) => norm(s.name).includes(norm(q.trim()))).sort((a, b) => b.normal - a.normal).slice(0, 6) : [];
+  return (
+    <div className="nouvel-evt" role="dialog" aria-label={t("Incident en gare", "Station incident")}>
+      <p className="micro">{t("Incident en gare", "Station incident")}</p>
+      <div className="segment-evt deux" role="group">
+        <button type="button" aria-pressed={kind === "fermee"} onClick={() => setKind("fermee")}>{t("Gare fermée", "Station closed")}</button>
+        <button type="button" aria-pressed={kind === "reduit"} onClick={() => setKind("reduit")}>{t("Accès réduit", "Reduced access")}</button>
+      </div>
+      <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Quelle gare ? Par exemple Châtelet", "Which station? For example Châtelet")} />
+      <ul>{found.map((s) => <li key={s.id}><button type="button" onClick={() => onPick(s, kind)}><b>{pretty(s.name)}</b><small>{s.district || s.town} · {n(s.normal)} {t("entrées par jour", "entries a day")}</small></button></li>)}</ul>
+      <p className="source">{t("Gare fermée : tous ses voyageurs se reportent sur les gares à moins de 600 m ; accès réduit : la moitié. Estimation.", "Closed: all its travelers move to stations within 600 m; reduced access: half. An estimate.")}</p>
+      <button type="button" className="annuler" onClick={onCancel}>{t("Annuler", "Cancel")}</button>
+    </div>
+  );
+}
+
 function Cloche() {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true" focusable="false" fill="currentColor">
@@ -530,7 +560,7 @@ function localRun(sc, crowd, summary, t) {
   const v = crowd.venue;
   const trigger = [v && t(`${eventName(v, "fr")} à ${v.name}`, `${eventName(v, "en")} at ${v.name}`),
     sc.weather?.pluie && t("pluie", "rain"), sc.weather?.ferie && t("jour férié", "bank holiday"),
-    sc.outage && t(`${lineName(sc.outage, t)} interrompue`, `${lineName(sc.outage, t)} down`)].filter(Boolean).join(" · ") || t("Journée ordinaire", "Ordinary day");
+    sc.outage && t(`${lineName(sc.outage, t)} interrompue`, `${lineName(sc.outage, t)} down`), sc.closed && t(`Incident à ${sc.closed.name}`, `Incident at ${sc.closed.name}`)].filter(Boolean).join(" · ") || t("Journée ordinaire", "Ordinary day");
   const plan = [
     { step: 1, agent: "context", goal: t("Événements, météo et calendrier du jour", "Events, weather and calendar for the day") },
     { step: 2, agent: "forecast", goal: t(`Entrées des ${summary.data.stations} gares, avec leur fourchette`, `Entries at the ${summary.data.stations} stations, with their range`) },

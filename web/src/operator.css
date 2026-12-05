@@ -144,3 +144,4 @@
 .nouvel-evt li b { font-size: 14px; }
 .nouvel-evt li small { font-size: 12px; color: var(--gris); }
 .nouvel-evt .annuler { justify-self: end; height: 32px; padding: 0 12px; font-size: 13px; font-weight: 650; color: var(--bleu); }
+.segment-evt.deux { grid-template-columns: 1fr 1fr; }

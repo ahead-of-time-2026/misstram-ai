@@ -74,11 +74,14 @@ export function useCrowd(data, sc) {
       rows.set(s.id, r);
       byName.set(s.name.toLowerCase(), r);
     }
-    if (sc.outage) {
+    /* A station incident: closed, all its travellers move; reduced access, half of them. Same spread as a line cut. */
+    const shut = sc.closed ? rows.get(sc.closed.id) || [...rows.values()].find((r) => String(r.s.id) === String(sc.closed.id)) : null;
+    if (shut) { shut.down = true; shut.closed = sc.closed.kind || "fermee"; }
+    if (sc.outage || shut) {
       const cut = [...rows.values()].filter((r) => r.down);
       for (const c of cut) {
         const lines = c.s.lines.filter((l) => l.short && l.short !== sc.outage).length;
-        const moved = c.q50 * (lines ? 0.35 : 0.6); // the share of the station's travellers who used the closed line
+        const moved = c.closed ? c.q50 * (c.closed === "fermee" ? 1 : 0.5) : c.q50 * (lines ? 0.35 : 0.6); // the share of the station's travellers who must go elsewhere
         const around = [...rows.values()].filter((r) => !r.down && metres(r.s, c.s) <= 600);
         const total = around.reduce((a, r) => a + r.s.normal, 0) || 1;
         for (const r of around) { r.extra += (moved * r.s.normal) / total; r.widen = 1.15; }
