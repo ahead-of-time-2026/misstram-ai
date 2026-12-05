@@ -146,8 +146,8 @@ def forecast_station_days(station_ids: list[str], start: date, horizon_days: int
         frames = [forecast_frame(ids, start, horizon_days, with_events, model, run_id)]
         if with_events:
             end = start + timedelta(days=horizon_days - 1)
-            flagged = clickhouse.query_df(
-                EVENT_STATIONS_SQL, {"stations": ids, "start": start, "end": end})["station_id"].tolist()
+            found = clickhouse.query_df(EVENT_STATIONS_SQL, {"stations": ids, "start": start, "end": end})
+            flagged = found["station_id"].tolist() if "station_id" in found else []  # empty result has no columns
             if flagged:
                 frames.append(forecast_frame(flagged, start, horizon_days, False, model, run_id))
         clickhouse.insert_df("forecasts", pd.concat(frames, ignore_index=True))
