@@ -1,0 +1,9 @@
+{
+  "installCommand": "cd web && npm ci",
+  "buildCommand": "cd web && npm run build",
+  "outputDirectory": "web/dist",
+  "rewrites": [
+    { "source": "/operator", "destination": "/index.html" },
+    { "source": "/operator/:path*", "destination": "/index.html" }
+  ]
+}
