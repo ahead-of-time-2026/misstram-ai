@@ -1,27 +1,28 @@
-"""Forecast daily entries from the command line.
+"""Forecast daily entries from the command line (one Langfuse trace per run).
 
     python -m forecast --venue "Accor Arena" --start 2026-12-05 --days 7
-    python -m forecast --stations 71607 71576 --start 2026-12-05 --days 7 --store
+    python -m forecast --all-venues --start 2026-12-05 --days 7 --store
 """
 
 from __future__ import annotations
 
 import argparse
 import time
-import uuid
 from datetime import date
 
 import pandas as pd
+from langfuse import get_client
 
 from .config import TIMESTRAL_MODEL
-from .run import forecast_frame, store_forecasts
-from .stations import VENUE_STATIONS
+from .run import forecast_run
+from .stations import VENUE_STATION_IDS, VENUE_STATIONS
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Timestral forecast of daily entries per station")
     parser.add_argument("--stations", nargs="*", default=[], help="IDFM id_zdc codes")
     parser.add_argument("--venue", choices=sorted(VENUE_STATIONS), help="all stations serving this venue")
+    parser.add_argument("--all-venues", action="store_true", help="every station next to a big venue")
     parser.add_argument("--start", type=date.fromisoformat, required=True, help="first target day")
     parser.add_argument("--days", type=int, default=7, help="number of target days")
     parser.add_argument("--model", default=TIMESTRAL_MODEL)
@@ -30,18 +31,22 @@ def main() -> None:
     parser.add_argument("--store", action="store_true", help="write the rows to ClickHouse `forecasts`")
     args = parser.parse_args()
 
-    station_ids = list(args.stations) + (list(VENUE_STATIONS[args.venue]) if args.venue else [])
+    station_ids = list(args.stations)
+    station_ids += list(VENUE_STATIONS[args.venue]) if args.venue else []
+    station_ids += VENUE_STATION_IDS if args.all_venues else []
+    station_ids = list(dict.fromkeys(station_ids))  # unique, order kept
     if not station_ids:
-        parser.error("give --stations or --venue")
+        parser.error("give --stations, --venue or --all-venues")
 
     started = time.perf_counter()
-    frame = forecast_frame(
+    run_id, frame, trace_id = forecast_run(
         station_ids,
         args.start,
         args.days,
         with_events=not args.no_events,
         with_calendar=not args.no_calendar,
         model=args.model,
+        store=args.store,
     )
     seconds = time.perf_counter() - started
 
@@ -52,9 +57,10 @@ def main() -> None:
         print(frame[columns].to_string(index=False))
 
     if args.store:
-        run_id = str(uuid.uuid4())
-        store_forecasts(frame, run_id, purpose="live")
         print(f"\nstored in ClickHouse `forecasts`, run_id {run_id}")
+    get_client().flush()
+    if trace_id:
+        print(f"Langfuse trace: {get_client().get_trace_url(trace_id=trace_id)}")
 
 
 if __name__ == "__main__":

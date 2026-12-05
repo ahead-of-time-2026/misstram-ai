@@ -7,6 +7,7 @@ from datetime import date, datetime, timezone
 
 import numpy as np
 import pandas as pd
+from langfuse import get_client, observe
 
 from . import db
 from .config import TIMESTRAL_MODEL
@@ -17,13 +18,14 @@ from .stations import STATION_NAMES
 
 CONTEXT_START = pd.Timestamp("2022-01-01")  # leave out the 2020–2021 Covid years
 FORECAST_COLUMNS = [
-    "run_id", "created_at", "purpose", "model", "model_size", "covariates_used",
+    "run_id", "trace_id", "created_at", "purpose", "model", "model_size", "covariates_used",
     "station_id", "station_name", "origin_day", "target_day", "horizon", "normal_entries",
     "q01", "q05", "q10", "q15", "q20", "q25", "q30", "q35", "q40", "q45", "q50",
     "q55", "q60", "q65", "q70", "q75", "q80", "q85", "q90", "q95", "q99",
 ]  # fmt: skip
 
 
+@observe(name="forecast.frame", as_type="chain", capture_input=False, capture_output=False)
 def forecast_frame(
     station_ids: list[str],
     start: date,
@@ -92,6 +94,14 @@ def forecast_frame(
     result["model"] = model
     result["model_size"] = model_size(model)
     result["covariates_used"] = [covariates_used] * len(result)
+
+    get_client().update_current_span(
+        input={"station_ids": station_ids, "start": str(start), "horizon_days": horizon_days, "model": model,
+               "with_calendar": with_calendar, "with_events": with_events},
+        output={"origin_day": str(origin.date()), "covariates_used": covariates_used,
+                "first_day": result.loc[result["target_day"] == target_days[0].date(),
+                                        ["station_name", "q10", "q50", "q90"]].round(0).to_dict("records")},
+    )
     return result
 
 
@@ -105,13 +115,38 @@ def normal_entries(series: pd.Series, target_days: pd.DatetimeIndex) -> np.ndarr
     return np.asarray(values)
 
 
-def store_forecasts(frame: pd.DataFrame, run_id: str, purpose: str) -> None:
+def store_forecasts(frame: pd.DataFrame, run_id: str, purpose: str, trace_id: str | None) -> None:
     """Append forecast rows to ClickHouse `forecasts` (created on first use from sql/forecasts.sql)."""
     if not db.configured():
         raise RuntimeError("ClickHouse is not configured: set CLICKHOUSE_HOST and friends in .env")
     db.run_sql_file("sql/forecasts.sql")
-    rows = frame.assign(run_id=run_id, purpose=purpose)[FORECAST_COLUMNS]
-    db.client().insert_df("forecasts", rows)
+    rows = frame.assign(run_id=run_id, purpose=purpose, trace_id=trace_id or "")[FORECAST_COLUMNS]
+    rows = rows.astype({"horizon": "int64"})  # a concat with baseline rows can turn it into float
+    db.insert_df("forecasts", rows)
+
+
+@observe(name="forecast", as_type="tool", capture_input=False, capture_output=False)
+def forecast_run(
+    station_ids: list[str],
+    start: date,
+    horizon_days: int,
+    with_events: bool = True,
+    with_calendar: bool = True,
+    model: str = TIMESTRAL_MODEL,
+    store: bool = True,
+) -> tuple[str, pd.DataFrame, str | None]:
+    """Forecast, store in ClickHouse when `store`, and return (run_id, rows, Langfuse trace id)."""
+    run_id = str(uuid.uuid4())
+    trace_id = get_client().get_current_trace_id()
+    frame = forecast_frame(station_ids, start, horizon_days, with_events=with_events,
+                           with_calendar=with_calendar, model=model)
+    if store:
+        store_forecasts(frame, run_id, purpose="live", trace_id=trace_id)
+    get_client().update_current_span(
+        input={"station_ids": list(station_ids), "start": str(start), "horizon_days": horizon_days, "model": model},
+        output={"run_id": run_id, "rows": len(frame), "stored": store},
+    )
+    return run_id, frame, trace_id
 
 
 def forecast_station_days(
@@ -122,7 +157,5 @@ def forecast_station_days(
     model: str = TIMESTRAL_MODEL,
 ) -> str:
     """Runs Timestral, writes rows to ClickHouse `forecasts`, returns the run_id (contract in docs/contracts.md)."""
-    run_id = str(uuid.uuid4())
-    frame = forecast_frame(station_ids, start, horizon_days, with_events=with_events, model=model)
-    store_forecasts(frame, run_id, purpose="live")
+    run_id, _, _ = forecast_run(station_ids, start, horizon_days, with_events=with_events, model=model)
     return run_id

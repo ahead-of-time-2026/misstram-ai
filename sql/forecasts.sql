@@ -3,6 +3,7 @@
 CREATE TABLE IF NOT EXISTS forecasts
 (
     run_id          String,
+    trace_id        String,                               -- Langfuse trace of the run that made the row
     created_at      DateTime64(3, 'UTC'),
     purpose         LowCardinality(String),               -- live | backtest
     model           LowCardinality(String),               -- e.g. mistralai/Timestral-28M

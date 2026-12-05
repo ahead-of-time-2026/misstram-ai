@@ -37,5 +37,27 @@ def worst_misses(frame: pd.DataFrame, n: int = 10) -> pd.DataFrame:
 
 
 def summary_table(frame: pd.DataFrame, group: str = "variant") -> pd.DataFrame:
-    """One row of metrics per value of `group`."""
-    return pd.DataFrame({key: score(rows) for key, rows in frame.groupby(group)}).T
+    """One row of metrics per value of `group`, plus skill_vs_naive = 1 − wape / seasonal-naive wape."""
+    table = pd.DataFrame({key: score(rows) for key, rows in frame.groupby(group)}).T
+    if "seasonal_naive" in table.index:
+        table["skill_vs_naive"] = 1 - table["wape"] / table.loc["seasonal_naive", "wape"]
+    return table
+
+
+def long_scores(result: pd.DataFrame) -> pd.DataFrame:
+    """Every metric as rows (variant, segment, metric, value), for ClickHouse `backtest_scores`.
+
+    Segments: all days, event days and other days (when events are known), and each station.
+    """
+    segments = [("all", result)]
+    if result["is_event_day"].any():
+        segments += [("event_days", result[result["is_event_day"]]), ("other_days", result[~result["is_event_day"]])]
+    segments += [(f"station:{station_id}", rows) for station_id, rows in result.groupby("station_id")]
+
+    rows = []
+    for segment, frame in segments:
+        table = summary_table(frame)
+        for variant, metrics in table.iterrows():
+            for metric, value in metrics.dropna().items():
+                rows.append({"variant": variant, "segment": segment, "metric": metric, "value": float(value)})
+    return pd.DataFrame(rows)

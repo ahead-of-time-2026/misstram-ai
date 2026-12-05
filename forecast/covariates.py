@@ -59,7 +59,7 @@ def calendar_covariates(days: pd.DatetimeIndex) -> pd.DataFrame:
     frame["bank_holiday"] = [1.0 if d.date() in holidays else 0.0 for d in days]
     frame["school_holiday"] = np.nan
     if db.has_table("calendar_daily"):
-        school = db.client().query_df(
+        school = db.query_df(
             "SELECT toDate(day) AS day, toFloat64(school_holiday) AS school_holiday FROM calendar_daily"
         )
         school = school.set_index(pd.to_datetime(school["day"]))["school_holiday"]
@@ -78,7 +78,7 @@ def event_flags(station_ids: list[str], days: pd.DatetimeIndex) -> pd.DataFrame 
     union = " UNION ALL ".join(
         f"SELECT toDate(start_ts) AS day, toString(arrayJoin(station_ids)) AS station_id FROM {t}" for t in tables
     )
-    events = db.client().query_df(f"SELECT DISTINCT day, station_id FROM ({union})")
+    events = db.query_df(f"SELECT DISTINCT day, station_id FROM ({union})")
     flags = pd.DataFrame(0.0, index=days, columns=list(station_ids))
     for row in events.itertuples():
         day = pd.Timestamp(row.day)

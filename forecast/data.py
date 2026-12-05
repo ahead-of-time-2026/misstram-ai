@@ -14,6 +14,7 @@ import urllib.parse
 import urllib.request
 
 import pandas as pd
+from langfuse import get_client, observe
 
 from . import db
 from .config import DATA_DIR
@@ -33,7 +34,7 @@ def load_daily(station_ids: list[str]) -> pd.DataFrame:
     Days with no data are NaN, which Timestral reads as missing values.
     """
     if db.has_table("ridership_daily"):
-        long = db.client().query_df(
+        long = db.query_df(
             """
             SELECT toString(station_id) AS station_id, toDate(day) AS day, sum(entries) AS entries
             FROM ridership_daily
@@ -54,17 +55,25 @@ def load_daily(station_ids: list[str]) -> pd.DataFrame:
     return wide.astype(float)
 
 
+@observe(name="idfm.daily_entries", as_type="tool", capture_input=False, capture_output=False)
 def _station_from_idfm_api(station_id: str) -> pd.DataFrame:
     """Daily entries for one station from the IDFM quarterly datasets (summed over ticket types)."""
     cache = DATA_DIR / "idfm_daily" / f"{station_id}.csv"
+    source = "local cache of the IDFM API"
     if cache.exists():
-        return pd.read_csv(cache, dtype={"station_id": str}, parse_dates=["day"])
-
-    frames = [_quarter_from_idfm_api(dataset, station_id) for dataset in QUARTERLY_DATASETS]
-    frame = pd.concat(frames, ignore_index=True).sort_values("day")
-    frame["station_id"] = station_id
-    cache.parent.mkdir(parents=True, exist_ok=True)
-    frame.to_csv(cache, index=False)
+        frame = pd.read_csv(cache, dtype={"station_id": str}, parse_dates=["day"])
+    else:
+        source = "IDFM API"
+        frames = [_quarter_from_idfm_api(dataset, station_id) for dataset in QUARTERLY_DATASETS]
+        frame = pd.concat(frames, ignore_index=True).sort_values("day")
+        frame["station_id"] = station_id
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        frame.to_csv(cache, index=False)
+    get_client().update_current_span(
+        input={"station_id": station_id, "datasets": QUARTERLY_DATASETS},
+        output={"source": source, "days": len(frame), "first": str(frame["day"].min().date()),
+                "last": str(frame["day"].max().date())},
+    )
     return frame
 
 
