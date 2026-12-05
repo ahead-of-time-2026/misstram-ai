@@ -1,0 +1,11 @@
+[{"proposal_id": "c3a7e8d2-1f40-4b9a-8c55-6a2e9d7b0f31", "run_id": "5b1f0c3e-7a64-4f7e-9a0e-2d6d1c8e4a10",
+  "kind": "broadcast",
+  "title": "Advise line 10 for the match exit at Parc des Princes",
+  "details": "Screens at Porte de Saint-Cloud, Exelmans, Porte d'Auteuil + app, 22:30-23:30",
+  "forecast": {"station": "Porte de Saint-Cloud", "ratio_q50": 2.1, "ratio_q90": 2.6},
+  "options": [
+    {"cover": "q90", "action": "2 extra trains on line 10, 22:30-23:30", "expected_entries": 5800},
+    {"cover": "q50", "action": "1 extra train on line 10, 22:45-23:15", "expected_entries": 4700}],
+  "recommended": "q90",
+  "max_redirected": 1500, "risk": "Line 10 saturates above ~1,500 redirected travelers",
+  "status": "pending"}]

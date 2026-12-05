@@ -1,0 +1,15 @@
+{"run_id": "5b1f0c3e-7a64-4f7e-9a0e-2d6d1c8e4a10",
+ "trigger": "Line 9 disrupted (injected)",
+ "plan": [
+   {"step": 1, "agent": "context", "goal": "Events, weather, calendar for tonight"},
+   {"step": 2, "agent": "forecast", "goal": "Crowd quantiles at the stations around Parc des Princes"},
+   {"step": 3, "agent": "disruption", "goal": "Move line 9 load onto nearby lines"},
+   {"step": 4, "agent": "drafter", "goal": "Traveler routes and operator proposal"}],
+ "steps": [
+   {"agent": "forecast", "tool": "forecast_station_days",
+    "args": {"stations": ["71200", "71201", "71202"], "model": "Timestral-209M"},
+    "sql": "SELECT station_id, day, entries FROM ridership_daily WHERE station_id IN ('71200','71201','71202')",
+    "timestral_call": "forecaster.forecast(context, prediction_length=1, known_covariates=known)",
+    "duration_ms": 840}],
+ "cost_eur": 0.012, "latency_ms": 6400,
+ "langfuse_trace_url": "https://cloud.langfuse.com/project/example/traces/5b1f0c3e"}
