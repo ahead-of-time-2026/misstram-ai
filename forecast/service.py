@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 from common import clickhouse
-from common.tracing import flush, span
+from common.tracing import flush, get_langfuse, span
 
 CONTEXT_DAYS = 730
 QUANTILE_LEVELS = (0.01, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5,
@@ -140,6 +140,9 @@ def forecast_station_days(station_ids: list[str], start: date, horizon_days: int
     ids = [int(s) for s in station_ids]
     args = {"stations": len(ids), "start": str(start), "horizon_days": horizon_days, "model": model}
     with span("forecast_station_days", input=args):
+        client = get_langfuse()
+        if client is not None:
+            print("langfuse trace:", client.get_trace_url())
         frames = [forecast_frame(ids, start, horizon_days, with_events, model, run_id)]
         if with_events:
             end = start + timedelta(days=horizon_days - 1)

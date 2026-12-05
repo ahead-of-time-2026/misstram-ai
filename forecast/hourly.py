@@ -8,9 +8,11 @@ SQL_FILE = Path(__file__).resolve().parent.parent / "sql" / "003_hourly.sql"
 
 
 def create_view() -> None:
-    """Create or replace the `hourly_forecast` view."""
-    lines = [line for line in SQL_FILE.read_text().splitlines() if not line.startswith("--")]
-    clickhouse.get_client().command("\n".join(lines).strip().rstrip(";"))
+    """Create or replace the `venue_event_uplift` and `hourly_forecast` views."""
+    lines = [line for line in SQL_FILE.read_text().splitlines() if not line.lstrip().startswith("--")]
+    for statement in "\n".join(lines).split(";"):
+        if statement.strip():
+            clickhouse.get_client().command(statement.strip())
 
 
 def materialize_hourly(run_id: str) -> int:
