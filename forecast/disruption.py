@@ -5,6 +5,8 @@ in sql/004_redistribution.sql (two parameterised views); this module runs it, st
 with source='disruption', and reports the redirected travelers per station.
 """
 import json
+import re
+import unicodedata
 from pathlib import Path
 
 import pandas as pd
@@ -33,18 +35,53 @@ def create_views(client=None) -> None:
             client.command(statement)
 
 
+def normalize_name(name: str, drop_parentheses: bool = False) -> str:
+    """Comparable form of a station name: no accents, no case, no punctuation.
+
+    'République (Paris)' -> 'republique paris', or 'republique' with drop_parentheses (the agents append the city).
+    """
+    text = str(name)
+    if drop_parentheses:
+        text = re.sub(r"\([^)]*\)", " ", text)
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(ch for ch in text if not unicodedata.combining(ch)).lower()
+    text = re.sub(r"[^a-z0-9]+", " ", text)
+    return text.strip()
+
+
+def match_station(value: str, stations) -> int | None:
+    """Station id for a free-text name among (station_id, name) pairs, or None.
+
+    Tried in order: exact name, exact name once parentheses are dropped on both sides, then the shortest name that
+    contains the query. All comparisons ignore accents, case and punctuation.
+    """
+    full = normalize_name(value)
+    bare = normalize_name(value, drop_parentheses=True)
+    if not bare:
+        return None
+    rows = [(int(sid), normalize_name(name), normalize_name(name, drop_parentheses=True)) for sid, name in stations]
+    for sid, name_full, _ in rows:
+        if name_full == full:
+            return sid
+    for sid, _, name_bare in rows:
+        if name_bare == bare:
+            return sid
+    pattern = re.compile(rf"(^| ){re.escape(bare)}( |$)")
+    contained = [(len(name_full), sid) for sid, name_full, _ in rows if pattern.search(name_full)]
+    return min(contained)[1] if contained else None
+
+
 def _station_id(client, value) -> int:
     """Accept a station id or a station name (the demo endpoint sends names); 0 means 'whole line'."""
     if value in (None, "", 0, "0"):
         return 0
     if str(value).isdigit():
         return int(value)
-    df = client.query_df(
-        "SELECT station_id FROM stations WHERE positionCaseInsensitiveUTF8(name, {n:String}) > 0 "
-        "ORDER BY length(name) LIMIT 1", parameters={"n": str(value)})
-    if df.empty:
+    df = client.query_df("SELECT station_id, name FROM stations")
+    station_id = match_station(str(value), zip(df.station_id, df.name))
+    if station_id is None:
         raise ValueError(f"Unknown station: {value!r}")
-    return int(df.station_id.iloc[0])
+    return station_id
 
 
 def _line_label(client, line) -> str:
