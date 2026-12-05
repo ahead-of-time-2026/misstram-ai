@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo  # noqa: E402
 from agents import get_run_summary, run_operator, run_traveler  # noqa: E402
 from api import store  # noqa: E402
 from common.clickhouse import get_client, query_df  # noqa: E402
+from forecast.service import load_forecaster  # noqa: E402
 
 PARIS = ZoneInfo("Europe/Paris")
 VENUE = "Parc des Princes"
@@ -109,9 +110,15 @@ def main() -> None:
     parser.add_argument("--line", default=DISRUPTION["line"])
     parser.add_argument("--from-station", default=DISRUPTION["from_station"])
     parser.add_argument("--to-station", default=DISRUPTION["to_station"])
+    parser.add_argument("--now", action="store_true", help="do not wait for Enter")
     args = parser.parse_args()
     check_station(args.from_station)
     check_station(args.to_station)
+
+    print("Loading Timestral...", flush=True)
+    load_forecaster("mistralai/Timestral-209M")
+    if not args.now:
+        input("Ready. Press Enter to inject the incident and run the agents.")
 
     today = date.today()
     depart_at = datetime.combine(today, datetime.strptime("22:50", "%H:%M").time())
@@ -123,7 +130,7 @@ def main() -> None:
     get_client().command("DELETE FROM disruptions WHERE source = 'injected'")
     print(f"Incident: line {args.line} disrupted between {args.from_station} and {args.to_station}")
     store.save_disruption(args.line, args.from_station, args.to_station, datetime.now(timezone.utc))
-    print("Running the agents (about 40 s)...", flush=True)
+    print("Running the agents (about a minute)...", flush=True)
 
     if args.side == "traveler":
         response = run_traveler({"from": coords(ORIGIN), "to": coords(DESTINATION),
