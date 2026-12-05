@@ -86,7 +86,7 @@ function Phone({ lang, setLang }) {
   useEffect(() => {
     setSearching(true); setRuns((x) => x + 1);
     const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const id = setTimeout(() => setSearching(false), calm ? 300 : 1900);
+    const id = setTimeout(() => setSearching(false), calm ? 300 : 2100);
     return () => clearTimeout(id);
   }, [searchKey]);
 
@@ -237,7 +237,7 @@ function Phone({ lang, setLang }) {
                 <div className="cherche" role="status" aria-live="polite">
                   {/* The tram pulls in, doors open, MissTram hops in, his head shows at the window, the tram leaves with him. */}
                   <div className="quai" key={runs} aria-hidden="true">
-                    <span className="voyageur-chat"><MissTram size={36} /></span>
+                    <span className="voyageur-chat"><span className="saut"><MissTram size={36} /></span></span>
                     <span className="convoi"><Rame size={3} /></span>
                   </div>
                   <p>{t("MissTram contrôle l'affluence de chaque gare…", "MissTram is checking the crowd at every station…")}</p>

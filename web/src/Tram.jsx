@@ -45,15 +45,18 @@ export function Rame({ size = 3 }) {
       {px(0, 1, 34, 10, "#2338d9")}
       {px(0, 1, 1, 10, "#0c1440")}{px(33, 1, 1, 10, "#0c1440")}{px(0, 10, 34, 1, "#0c1440")}
       {px(0, 8, 34, 1, "#ff8005")}
-      {px(2, 2, 3, 4, "#e9ecff")}{px(23, 2, 4, 4, "#e9ecff")}{px(29, 2, 3, 4, "#e9ecff")}
+      {px(1, 2, 3, 4, "#e9ecff")}{px(23, 2, 4, 4, "#e9ecff")}{px(29, 2, 3, 4, "#e9ecff")}
       {px(12, 2, 9, 6, "#e9ecff")}
       {/* MissTram at the window, drawn like the big sprite: ears beside the controller's cap and its white badge,
           two eyes, the nose between them, the blue collar. */}
-      <g className="tete-a-bord" transform="translate(12.333 2.333) scale(0.6667)">
-        {HEAD.flatMap((r, y) => [...r].map((q, x) => (HEAD_INK[q] ? <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={HEAD_INK[q]} /> : null)))}
-      </g>
-      {px(6, 2, 4, 8, "#0c1440")}
-      {px(6, 2, 2, 8, "#9fb0ff", "porte porte-g")}{px(8, 2, 2, 8, "#9fb0ff", "porte porte-d")}
+      <svg x="12" y="2" width="9" height="6" overflow="hidden">
+        <g className="tete-a-bord"><g transform="translate(0.333 0.333) scale(0.6667)">
+          {HEAD.flatMap((r, y) => [...r].map((q, x) => (HEAD_INK[q] ? <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={HEAD_INK[q]} /> : null)))}
+        </g></g>
+      </svg>
+      {px(5, 2, 6, 8, "#0c1440")}
+      {px(5, 2, 3, 8, "#9fb0ff", "porte porte-g")}{px(8, 2, 3, 8, "#9fb0ff", "porte porte-d")}
+      {px(5, 2, 6, 0.6, "#0c1440")}{px(7, 0.2, 2, 0.6, "#ff8005", "voyant")}
       {px(4, 11, 3, 1, "#060a2c")}{px(27, 11, 3, 1, "#060a2c")}
     </svg>
   );
