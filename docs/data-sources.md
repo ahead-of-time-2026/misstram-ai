@@ -28,18 +28,19 @@ Portal: https://data.iledefrance-mobilites.fr (Opendatasoft, API v2.1, no key ne
 
 Surface network (bus/tram) also exists per line (not per stop): `validations-reseau-surface-*`.
 
-## ✅ Vélib' — real time only
-- GBFS status: https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/station_status.json
-  (1,525 stations; `num_bikes_available`, `num_docks_available`, `num_bikes_available_types`, `is_renting`, `is_returning`)
-- Station info (names, coords, capacity): same base URL, `station_information.json`
-- ❌ **No official history** (checked data.gouv.fr, opendata.paris.fr, IDFM, PRIM).
-- ⚠️ **Community archive**: https://github.com/lovasoa/historique-velib-opendata — every 15 min, all stations,
-  **Dec 2019 → 9 Apr 2021 only** (collector stopped), `stations.zip` 236 MB in the release "new".
-  Columns: `date, capacity, available_mechanical, available_electrical, station_name, station_geo, operative`.
-  Covid years (lockdowns, curfews, few events) → usable to validate a Vélib forecasting method, not as recent context.
-- Live option: snapshot GBFS into ClickHouse every minute from now on (cheap) for short-horizon forecasts.
-- Previous note: Use it only as "availability now" at origin/destination,
-  or snapshot it into ClickHouse every minute from now on.
+## ✅ Weather (Open-Meteo, no key)
+- History: `https://archive-api.open-meteo.com/v1/archive?latitude=48.8566&longitude=2.3522&start_date=2015-01-01&end_date=2026-06-30&daily=precipitation_sum,temperature_2m_max,temperature_2m_min&timezone=Europe%2FParis`
+- Forecast (next days): `https://api.open-meteo.com/v1/forecast?latitude=48.8566&longitude=2.3522&daily=precipitation_sum,temperature_2m_max&forecast_days=7&timezone=Europe%2FParis`
+- Hourly variables also available (`hourly=precipitation`). One point for Paris is enough for a daily covariate.
+
+## ✅ Calendar (no key)
+- Bank holidays: `https://calendrier.api.gouv.fr/jours-feries/metropole/<year>.json`
+- School holidays, Paris = zone C: dataset `fr-en-calendrier-scolaire` on https://data.education.gouv.fr
+  (`where=zones="Zone C" and location="Paris"`, fields `description, start_date, end_date`).
+
+## ❌ Vélib' — out of scope
+We decided to work with IDFM public transport only. (No official Vélib history exists anyway; the only archive,
+github.com/lovasoa/historique-velib-opendata, covers Dec 2019 → Apr 2021.)
 
 ## ✅ Paris events — future only
 - Dataset `que-faire-a-paris-` on https://opendata.paris.fr (API v2.1, no key):
@@ -56,8 +57,8 @@ The team token is held by Lenny: ask him for `PRIM_API_KEY` and put it in your l
 - Journey planner: `https://prim.iledefrance-mobilites.fr/marketplace/v2/navitia/journeys?from=<lon>;<lat>&to=<lon>;<lat>`
 - Station join key to check: IDFM `id_zdc` (e.g. 71135) probably matches Navitia `stop_area:IDFM:71135`.
 - Fallback if no token in time: hard-code 3 A→B itineraries for the demo scenario.
+- Traffic info (disruptions) is **real time only**: no history, so disruptions are handled by redistribution, not by Timestral (see `docs/architecture.md`).
 
 ## Datasets preloaded on the hackathon ClickHouse cluster (backup / validation)
-`mexico_city_bikes` (494 stations, 2011–2022) can validate a bike-availability method.
-Others: M5, ClickStack telemetry, ercot, solar_1h, wind_farms_hourly, electricity_15min, weatherbench_hourly,
+Preloaded: M5, ClickStack telemetry, ercot, solar_1h, wind_farms_hourly, electricity_15min, weatherbench_hourly,
 taxi_1h, uber_tlc_hourly, exchange_rate, ClickPy (sql-clickhouse.clickhouse.com, user `demo`).

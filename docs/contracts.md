@@ -10,7 +10,7 @@ these shapes exactly, then switches to the API.
 [{"station_id": "71135", "name": "Bercy", "lat": 48.8402, "lon": 2.3794,
   "ratio_to_normal": {"q10": 1.4, "q50": 1.9, "q90": 2.3},
   "entries_hour": {"q10": 3100, "q50": 4200, "q90": 5100},
-  "reason": "Concert ending at Accor Arena at 22:45"}]
+  "drivers": ["Concert ending at Accor Arena at 22:45", "Rain 6 mm", "Line 13 disruption: +18% redistributed"]}]
 ```
 
 ### `POST /api/route`
@@ -21,7 +21,6 @@ Request: `{"from": {"lat": 48.84, "lon": 2.38}, "to": {"lat": 48.87, "lon": 2.30
    "rank": 1, "summary": "Line 6 then RER A",
    "arrival": {"q50": "23:21", "q90": "23:30"},
    "legs": [{"mode": "metro", "line": "6", "from": "Bercy", "to": "Nation", "crowd_ratio_q90": 1.3}],
-   "velib": {"origin_bikes": 7, "destination_docks": 12},
    "explanation": "Avoid line 14: concert exit at Bercy, crowding q90 2.3x normal."}],
  "uncertain": false,
  "question": null}
@@ -54,7 +53,9 @@ def forecast_station_days(station_ids: list[str], start: date, horizon_days: int
 ```python
 def upcoming_events(day: date) -> list[dict]          # venue, end_ts, size, station_ids
 def candidate_itineraries(origin, destination, depart_at) -> list[dict]  # 3 candidates, legs with station_ids
-def velib_now(lat: float, lon: float, radius_m: int = 300) -> dict      # bikes and docks nearby
+def weather(day: date) -> dict                       # rain_mm, temp_max (history or forecast)
+def calendar(day: date) -> dict                      # bank_holiday, school_holiday, day_of_week
+def active_disruptions(at: datetime) -> list[dict]   # line, from/to station, source (prim | injected)
 ```
 
 ## ClickHouse tables
