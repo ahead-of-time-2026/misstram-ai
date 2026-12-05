@@ -4,9 +4,9 @@
 
 <br>
 
-**2nd place out of 50 teams** at the final of the *Ahead of Time* hackathon by Mistral AI and ClickHouse, Paris, 5 December 2026.
+🏆 **2nd place out of 50 teams** at the final of the *Ahead of Time* hackathon by Mistral AI and ClickHouse, Paris, 5 December 2026.
 <br>
-Prize: €2,000 in Mistral AI credits and €1,400 in ClickHouse credits.
+🏆 Prize: €2,000 in Mistral AI credits and €1,400 in ClickHouse credits.
 
 <br>
 
