@@ -3,7 +3,7 @@
 ## Scope kept
 1. Core: Timestral forecasts entries at stations near big venues, with vs without event covariate, vs baseline.
 2. Operator screen: drafted actions + range, human approval, sandbox.
-3. Traveler screen: 3 A→B itineraries ranked (hard-coded unless the PRIM token arrives in time).
+3. Traveler screen: 3 A→B itineraries ranked (Navitia via PRIM; hard-coded fallback if the call fails).
 4. Vélib: availability now at origin and destination.
 
 ## Cut
@@ -24,7 +24,8 @@ proposal and approves it, then we show the Langfuse trace and the backtest table
 - [ ] Ask organizers how the judging holdout works for an open-track project with our own data.
       Prepare `backtest --start --end` runnable live on any window they pick.
 - [ ] Ask ClickHouse mentors: is Timestral callable from SQL on the cluster, with covariates?
-- [ ] PRIM token (one teammate creates an account) and check `id_zdc` ↔ `stop_area:IDFM:<id>` join.
+- [x] PRIM token: Lenny has it (ask him; never commit it).
+- [ ] Check `id_zdc` ↔ `stop_area:IDFM:<id>` join.
 - [ ] Build `events_history` (~50 events 2024–2025, big venues).
 - [ ] Langfuse: project shared with judges, Mistral pricing declared.
 - [ ] README section "What we built during the event".

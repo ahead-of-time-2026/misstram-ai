@@ -20,7 +20,7 @@ No native app: nothing to install, nothing to review on a store, and the jury ca
 | D5 | Backtest: Timestral with vs without event covariate vs seasonal-naive, scores in Langfuse | Derek | Table + chart + listed misses |
 | D6 | Orchestrator + agents with typed handoffs, all traced, cost per run | Lenny | One full run visible in Langfuse |
 | D7 | FastAPI endpoints from `docs/contracts.md` | Lenny | Front works on real data instead of mocks |
-| D8 | Itineraries: PRIM token + Navitia call, or hard-coded fallback; Vélib now | Noah | `itineraries` tool returns 3 candidates |
+| D8 | Itineraries: Navitia call through PRIM (token held by Lenny, shared privately as `PRIM_API_KEY` in `.env`), or hard-coded fallback; Vélib now | Noah | `itineraries` tool returns 3 candidates |
 | D9 | MissTram brand (name, logo, colors, type) | Guillaume | `web/` theme + logo |
 | D10 | Traveler view + operator view (approve / edit / reject) | Guillaume | Both views on real API |
 | D11 | Sandbox for approved broadcasts + `operator_decisions` | Lenny | Approved action logged, never sent for real |
@@ -43,7 +43,7 @@ Lenny also reviews and merges pull requests.
 ## Timeline (hard stop 16:00)
 | Time | Greg | Derek | Lenny | Guillaume | Noah |
 |---|---|---|---|---|---|
-| → 13:45 | Ingest 2024–2026 daily ridership | Timestral running on 1 station | Agent skeleton + Langfuse tracing | Brand + views on mock JSON | Organizers' questions, PRIM account, events_history |
+| → 13:45 | Ingest 2024–2026 daily ridership | Timestral running on 1 station | Agent skeleton + Langfuse tracing | Brand + views on mock JSON | Organizers' questions, events_history, get `PRIM_API_KEY` from Lenny |
 | → 14:45 | Profiles, Vélib, upcoming events, SQL views | Batch forecasts + backtest | Orchestrator end to end, API | Map + operator approve flow | Itineraries tool, README draft |
 | → 15:15 | Help Derek/Lenny | Evals in Langfuse | Integration, sandbox | Plug real API, polish | Pitch + demo script |
 | 15:15–15:45 | Freeze | Freeze | Merge last PRs | Screenshots | Video, submission |
