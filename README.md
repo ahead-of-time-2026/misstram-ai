@@ -1,7 +1,7 @@
 # MissTram
 
 Before a concert or a match, our agents forecast how crowded each Paris metro and RER station will be, using ten
-years of ridership data and the event calendar. They suggest the fastest, least crowded route to travelers, and draft
+years of ridership data, events, weather, holidays and live disruptions. They suggest the fastest, least crowded route to travelers, and draft
 crowd-control actions for operators with the forecast range alongside — nothing goes out until a human approves it.
 
 Built at the "Ahead of Time" hackathon (Mistral AI × ClickHouse, Paris, 5 December 2026).

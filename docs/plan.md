@@ -4,10 +4,10 @@
 1. Core: Timestral forecasts entries at stations near big venues, with vs without event covariate, vs baseline.
 2. Operator screen: drafted actions + range, human approval, sandbox.
 3. Traveler screen: 3 A→B itineraries ranked (Navitia via PRIM; hard-coded fallback if the call fails).
-4. Vélib: availability now at origin and destination.
+4. Forecast inputs: weather, bank/school holidays, events (venue → stations), disruptions (redistribution).
 
 ## Cut
-Generic routing engine, Vélib forecasting, real "Waze effect" backtest (presented as a simulation, one slide).
+Vélib (IDFM public transport only), generic routing engine, real "Waze effect" backtest (presented as a simulation, one slide).
 
 ## Checkpoints
 - **13:30** IDFM ridership 2024–2025 (+ 2026 quarters) in ClickHouse, one Timestral forecast for one station.

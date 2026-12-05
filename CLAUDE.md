@@ -12,7 +12,7 @@ Read this file first. Details live in `docs/`:
 ## The project in three lines
 App name: **MissTram** (mobile-first web app: traveler view + operator dashboard).
 Before a concert or a match, our agents forecast how crowded each Paris metro/RER station will be,
-using ten years of ridership data and the event calendar. They suggest the fastest, least crowded route
+using ten years of ridership data, events, weather, holidays and live disruptions. They suggest the fastest, least crowded route
 to travelers, and draft crowd-control actions for operators, with the forecast range alongside — nothing
 goes out until a human approves it.
 
