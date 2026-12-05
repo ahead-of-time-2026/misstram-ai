@@ -1,17 +1,98 @@
-# MissTram
+<div align="center">
 
-Before a concert or a match, MissTram forecasts how crowded each Paris metro and RER station will be, using four
-and a half years of ridership data (2022 to June 2026), events, weather, holidays and live disruptions. It suggests the fastest, least crowded
-route to travelers, and drafts crowd-control actions for operators with the forecast range alongside. Nothing goes
-out until a human approves it.
+<img src="docs/readme/banner.png" alt="MissTram, 2nd place at the Ahead of Time hackathon final (Mistral AI x ClickHouse), Paris, 5 December 2026" width="100%">
 
-Built at the "Ahead of Time" hackathon (Mistral AI x ClickHouse, Paris, 5 December 2026) by Guillaume, Greg, Lenny,
-Derek and Noah.
+<br>
 
-Demo video: [watch](https://github.com/ahead-of-time-2026/paris-crowd-forecast/blob/main/docs/videos/misstram-demo.mp4) · Langfuse project: [cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb](https://cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb) ·
-Example run: [operator run with line 9 closed](https://cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb/traces/382c8da7cf4cc402be67c9da8eeb649e)
+**2nd place out of 50 teams** at the final of the *Ahead of Time* hackathon by Mistral AI and ClickHouse, Paris, 5 December 2026.
+<br>
+Prize: €2,000 in Mistral AI credits and €1,400 in ClickHouse credits.
 
-## How it works
+<br>
+
+[![Demo video](https://img.shields.io/badge/Demo-watch%20the%20video-ff8005?style=flat-square&labelColor=10173a)](docs/videos/misstram-demo.mp4)
+[![Features](https://img.shields.io/badge/Features-full%20walkthrough-ff8005?style=flat-square&labelColor=10173a)](docs/videos/misstram-features.mp4)
+[![Langfuse](https://img.shields.io/badge/Langfuse-live%20trace-2338d9?style=flat-square&labelColor=10173a)](https://cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb/traces/382c8da7cf4cc402be67c9da8eeb649e)
+<br>
+![Mistral Large 4](https://img.shields.io/badge/Mistral%20Large%204-10173a?style=flat-square)
+![Timestral](https://img.shields.io/badge/Timestral-10173a?style=flat-square)
+![ClickHouse](https://img.shields.io/badge/ClickHouse-10173a?style=flat-square&logo=clickhouse&logoColor=ffcc01)
+![Langfuse](https://img.shields.io/badge/Langfuse-10173a?style=flat-square)
+![Python](https://img.shields.io/badge/Python-10173a?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-10173a?style=flat-square&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-10173a?style=flat-square&logo=react&logoColor=61dafb)
+
+</div>
+
+Saturday, 11 pm. Twenty thousand people walk out of the Accor Arena and the platforms at Bercy overflow. Nobody saw it
+coming.
+
+**MissTram** forecasts how crowded every Paris metro and RER station will be, up to two weeks ahead, from four and a
+half years of ridership data (2022 to June 2026), events, weather, holidays and live disruptions. Travelers get the
+fastest, least crowded route. Operators get drafted crowd-control actions with the forecast range alongside. Nothing
+goes out until a human approves it.
+
+| | |
+|---|---|
+| **Forecasting** | Timestral (Mistral AI's time-series model) forecasts every station, with q10-q90 ranges |
+| **Agents** | Mistral Large 4 decides what to forecast, four smaller agents gather context, handle disruptions, critique and draft |
+| **Data** | Everything lives in ClickHouse: 1.19 M ridership rows, 998 stations, every forecast and decision |
+| **Observability** | Every run, tool call, SQL query and forecast traced and scored in Langfuse |
+| **Human in the loop** | Operator actions are drafts; approved ones go to a sandbox table, never to the real world |
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/section-demo-dark.png">
+  <img src="docs/readme/section-demo-light.png" alt="01 Demo: MissTram in action" width="100%">
+</picture>
+
+
+<p align="center">
+  <img src="docs/readme/operator.gif" alt="The operator desk: forecasts for every station, an incident on line 9, proposals approved by a human" width="100%">
+</p>
+
+The operator's desk: Timestral forecasts every station 14 days ahead, a match lights up the stations around the
+stadium, line 9 goes down and the load moves to nearby stations, the agents draft actions and the operator approves,
+counters or rejects each one.
+
+**Videos:** [pitch demo (1 min)](docs/videos/misstram-demo.mp4) · [every feature (1 min 20)](docs/videos/misstram-features.mp4)
+· **Langfuse:** [project](https://cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb) ·
+[example run with line 9 closed](https://cloud.langfuse.com/project/cmxaf2s2l0105ad0eb2q4oldb/traces/382c8da7cf4cc402be67c9da8eeb649e)
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/section-phone-dark.png">
+  <img src="docs/readme/section-phone-light.png" alt="02 Traveler: on the phone" width="100%">
+</picture>
+
+
+<table>
+  <tr>
+    <td width="30%" align="center"><img src="docs/readme/phone.gif" alt="The traveler app: routes ranked by crowd, then following one" width="100%"></td>
+    <td width="70%">
+      <p><b>Routes ranked by crowd, and why.</b> Each option shows its time and a five-square crowd gauge for every
+      leg, with the high case (q90) spelled out. Estimates are labelled as such.</p>
+      <p><b>Fastest, or least crowded?</b> When the forecast range is too wide to choose for you, MissTram asks.</p>
+      <p><b>Follow a route.</b> Every stop with its time and its crowd. If the operator closes a line, the phone
+      knows at once and offers the way around.</p>
+      <p><b>Tonight.</b> The evening's events, each with a route from the exit.</p>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/readme/phones.png" alt="Three traveler screens: route options, following a route, tonight's events" width="100%">
+</p>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/section-how-dark.png">
+  <img src="docs/readme/section-how-light.png" alt="03 Architecture: how it works" width="100%">
+</picture>
+
 
 ```mermaid
 flowchart LR
@@ -60,9 +141,15 @@ Where the system stops and asks:
   approved actions are written to the `sandbox_messages` table and go nowhere else.
 - If the forecast range is too wide, the traveler answer says so and asks whether to favor speed or safety.
 
-## Evidence
+<br>
 
-### Backtest on unseen data
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/section-evidence-dark.png">
+  <img src="docs/readme/section-evidence-light.png" alt="04 Evidence: does it work?" width="100%">
+</picture>
+
+
+#### Backtest on unseen data
 Window 2026-04-01 to 2026-06-30, 11 stations, Timestral-209M. Each 28-day chunk is forecast from a context that ends
 the day before, so the window is never in the context. Full tables (28M model, event days, ablations, five worst
 misses): [`backtest/results.md`](backtest/results.md).
@@ -88,7 +175,7 @@ not change the overall score.
 Dashed lines are the matches the model was told about (3, 8 and 19 April). The PSG - Nantes match of 22 April is
 deliberately left out of the event list: without it, the forecast stays at a normal day and misses the spike.
 
-### Disruption impact on real closures
+#### Disruption impact on real closures
 No open dataset of incidents exists, so we measured six sourced planned closures (five on line 14, one on RER B)
 against a baseline corrected for the network trend. The median share of lost entries that reappears at other-line
 stations within 600 m is **1.16** (range 0.89-1.68 on line 14), which supports the redistribution rule (all of the
@@ -98,7 +185,7 @@ suburban sections have no station within 600 m. Details, sources and limits:
 
 ![Line 14 closure](backtest/disruption_impact.png)
 
-### Scenario evaluations (Langfuse)
+#### Scenario evaluations (Langfuse)
 Ten scenarios (match or not, rain, holiday, disruption; traveler and operator sides). Each run is scored by rule checks
 (0/1) and by a small-model judge (1-5). Full table and trace links: [`evals/results.md`](evals/results.md).
 
@@ -112,12 +199,13 @@ Ten scenarios (match or not, rain, holiday, disruption; traveler and operator si
 Demo scenario (`make demo`): after a line 9 incident is injected, the operator gets proposals with an option sized for
 the q90 and one at the median. With `make demo ARGS="--side traveler"`, the routes avoid the closed section.
 
-### ClickHouse scale
+#### ClickHouse scale
 All data lives in ClickHouse, and SQL does the aggregation, the hourly split and the nearby-station search
 (`geoDistance`). Approximate sizes at the time of submission: `ridership_daily` about 1.19 million rows,
 `hourly_profile` about 508 thousand rows, 998 stations, and tens of thousands of stored forecasts.
 
-## How the hackathon rules are met
+<details>
+<summary><b>How the hackathon rules are met</b></summary>
 
 | Rule | Where |
 |---|---|
@@ -128,7 +216,15 @@ All data lives in ClickHouse, and SQL does the aggregation, the hourly split and
 | Nothing touches the real world | `api/` writes approved actions to `sandbox_messages` only, after a human decision |
 | What we built during the event | Section at the end of this file |
 
-## How to run
+</details>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/section-run-dark.png">
+  <img src="docs/readme/section-run-light.png" alt="05 Run it yourself" width="100%">
+</picture>
+
 
 Requirements: Python with [uv](https://docs.astral.sh/uv/), Node.js for the web app, a ClickHouse instance, a Mistral
 API key and a Langfuse project.
@@ -174,7 +270,15 @@ uv run python -m backtest.forecast_any --csv holdout.csv --id-col store --time-c
 
 Forecasts are written to the `forecasts` table with `created_at` and the model size.
 
-## Data sources and licenses
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/section-data-dark.png">
+  <img src="docs/readme/section-data-light.png" alt="06 Data, limits and credits" width="100%">
+</picture>
+
+
+#### Data sources and licenses
 
 | Data | Source | License |
 |---|---|---|
@@ -188,7 +292,7 @@ Forecasts are written to the `forecasts` table with `created_at` and the model s
 Past events used for the backtest were collected by hand from public announcements. Past closures are listed with
 their sources in `backtest/disruption_impact.md`. Details of each source: [`docs/data-sources.md`](docs/data-sources.md).
 
-## Honest limits
+#### Honest limits
 
 - The ridership data is daily. Hours come from IDFM day-type profiles applied to the daily forecast, not from hourly
   observations.
@@ -204,7 +308,7 @@ their sources in `backtest/disruption_impact.md`. Details of each source: [`docs
 - Event hours from `events_upcoming` are stored in UTC and read as Paris time in the hourly split (1 h shift).
 - Live PRIM disruptions whose station names do not match ours are logged and skipped.
 
-## What we built during the event
+#### What we built during the event
 
 Everything in this repository was written on 5 December 2026 during the hackathon: ingest, schema, forecast service,
 backtest and holdout tools, agents, API, web app, evaluations and the disruption study.
@@ -213,6 +317,9 @@ Reused, not written by us: the open datasets listed above, Timestral (Mistral AI
 Langfuse, and open-source libraries (FastAPI, React, Vite, pandas, NumPy and others listed in `pyproject.toml` and
 `web/package.json`).
 
-## Docs
+#### Team
+
+Built in one day by [Guillaume Velé](https://github.com/guillaumevele), [Greg](https://github.com/gregdespa),
+[Lenny Murte](https://github.com/MINTYdv), [Derek Zhang](https://github.com/Derek2628) and Noah.
 
 [`docs/`](docs/) holds the architecture, API contracts, data sources and Timestral notes.
