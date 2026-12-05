@@ -19,19 +19,42 @@ KEY_COLUMNS = ["id_zdc", "ida", "lda", "id_refa_lda"]
 # ("Moins de 5", "?", empty) is a masked value counted as 0 entries and flagged.
 AGGREGATE_SQL = r"""
 INSERT INTO ridership_daily
+WITH
+    -- A stop (code_stif_res, code_stif_arret) can change zone id between years
+    -- (e.g. Bercy RER 73652 -> 71607). Its newest id is the station id for the whole series.
+    stop_ids AS
+    (
+        SELECT code_stif_res, code_stif_arret, argMax(station_id, day) AS station_id
+        FROM ridership_raw
+        GROUP BY code_stif_res, code_stif_arret
+    ),
+    -- One value per stop, day and ticket category (the same stop can be published
+    -- under its old and new id on the same day), then summed over everything.
+    stop_day AS
+    (
+        SELECT
+            code_stif_res, code_stif_arret, categorie_titre, day,
+            max(readable) AS is_readable,
+            max(if(readable, toUInt64OrZero(replaceRegexpAll(nb_vald, '[^0-9]', '')), 0)) AS day_entries,
+            anyLast(station_name) AS stop_name
+        FROM
+        (
+            SELECT code_stif_res, code_stif_arret, categorie_titre, day, station_name,
+                   replaceRegexpOne(nb_vald, '\\.0$', '') AS nb_vald,
+                   match(replaceRegexpOne(nb_vald, '\\.0$', ''), '^[0-9][0-9 \\x{a0}\\x{202f}]*$') AS readable
+            FROM ridership_raw
+        )
+        GROUP BY code_stif_res, code_stif_arret, categorie_titre, day
+    )
 SELECT
-    station_id,
-    trimBoth(anyLast(station_name)) AS station_name,
-    day,
-    sum(if(readable, toUInt64OrZero(replaceRegexpAll(nb_vald, '[^0-9]', '')), 0)) AS entries,
-    toUInt16(countIf(NOT readable)) AS masked_rows
-FROM
-(
-    SELECT station_id, station_name, day, replaceRegexpOne(nb_vald, '\\.0$', '') AS nb_vald,
-           match(replaceRegexpOne(nb_vald, '\\.0$', ''), '^[0-9][0-9 \\x{a0}\\x{202f}]*$') AS readable
-    FROM ridership_raw
-)
-GROUP BY station_id, day
+    i.station_id AS station_id,
+    trimBoth(anyLast(d.stop_name)) AS station_name,
+    d.day AS day,
+    sum(d.day_entries) AS entries,
+    toUInt16(countIf(NOT d.is_readable)) AS masked_rows
+FROM stop_day AS d
+INNER JOIN stop_ids AS i USING (code_stif_res, code_stif_arret)
+GROUP BY i.station_id, d.day
 """
 
 
@@ -56,7 +79,8 @@ def load_file(path: Path) -> int:
         "nb_vald": df["nb_vald"].str.strip(),
         "source_file": path.name,
     })
-    bad = out["day"].isna() | out["station_id"].isna()
+    # 999999 is the "Inconnu" placeholder; negative ids come from failed lookups
+    bad = out["day"].isna() | out["station_id"].isna() | (out["station_id"] <= 0) | (out["station_id"] == 999999)
     if bad.any():
         print(f"  {path.name}: dropped {bad.sum()} rows without a valid day or station id")
     out = out[~bad].astype({"station_id": "uint32"})
