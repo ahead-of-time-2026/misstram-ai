@@ -4,7 +4,9 @@ Each one is a single Mistral call with a typed output, wrapped in an agent span.
 its input (no invented station, line or number) and stored in `agent_outputs`. The `offline_*` answers are the
 deterministic replies used only when LLM_OFFLINE=true.
 """
+import json
 import math
+import re
 from datetime import datetime
 
 from common import config, tracing
@@ -98,20 +100,45 @@ def critic_agent(recorder: RunRecorder, facts: dict, forced_rejections: list[int
     return verdict
 
 
+_NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
+
+
+def _numbers(text: str) -> set[float]:
+    return {float(n.replace(",", ".")) for n in _NUMBER.findall(text)}
+
+
+def only_known_numbers(text: str, facts) -> bool:
+    """True when every number in `text` appears in `facts` (also rounded to 1 decimal). Guards rule 1."""
+    known = _numbers(json.dumps(facts, default=str, ensure_ascii=False))
+    known |= {round(n, 1) for n in known}
+    return all(any(abs(n - k) < 0.011 for k in known) for n in _numbers(text))
+
+
+def _template_explanation(item: dict) -> str:
+    text = (f"{item['summary']} : arrivée prévue à {item['arrival_scheduled']}, jusqu'à "
+            + f"{item['crowd_q90']:.1f}".replace(".", ",") + " fois plus de monde que d'habitude.")
+    if item.get("uses_disrupted_line"):
+        text += " Une ligne de ce trajet est perturbée."
+    return text
+
+
 def traveler_drafter(recorder: RunRecorder, facts: list[dict]) -> TravelerDraft:
     def offline_answer() -> TravelerDraft:
-        texts = []
-        for item in facts:
-            text = (f"{item['summary']} : arrivée prévue à {item['arrival_scheduled']}, jusqu'à "
-                    f"{item['crowd_q90']:.1f}".replace(".", ",") + " fois plus de monde que d'habitude.")
-            if item.get("uses_disrupted_line"):
-                text += " Une ligne de ce trajet est perturbée."
-            texts.append(ItineraryText(index=item["index"], explanation=text))
-        return TravelerDraft(texts=texts)
+        return TravelerDraft(texts=[ItineraryText(index=i["index"], explanation=_template_explanation(i))
+                                    for i in facts])
 
+    by_index = {item["index"]: item for item in facts}
     with tracing.span("drafter_agent", input=facts, as_type="agent") as obs:
         draft = llm.ask_json(recorder, "drafter", config.MISTRAL_SMALL_MODEL, llm.prompt("drafter_traveler"),
                              {"itineraries": facts}, TravelerDraft, offline_answer)
+        draft.texts = [text for text in draft.texts if text.index in by_index]
+        replaced = []
+        for text in draft.texts:
+            if not only_known_numbers(text.explanation, by_index[text.index]):
+                replaced.append(text.index)
+                text.explanation = _template_explanation(by_index[text.index])
+        if replaced:
+            recorder.output("drafter.number_check", {"replaced_by_template": replaced})
         if obs is not None:
             obs.update(output=draft.model_dump(mode="json"))
     recorder.output("drafter", draft)
@@ -133,29 +160,40 @@ def operator_facts(station, normal_hour: float, redirected: int, window: str) ->
 
 def operator_drafter(recorder: RunRecorder, facts: list[dict], drivers: list[str]) -> OperatorDraft:
     def offline_answer() -> OperatorDraft:
-        proposals = []
-        for item in facts:
-            kind = "extra_trains" if item["extra_trains_q90"] > 0 else "broadcast"
-            if kind == "extra_trains":
-                action_q90 = f"{item['extra_trains_q90']} extra train(s) at {item['station']}, {item['window']}"
-                action_q50 = f"{item['extra_trains_q50']} extra train(s) at {item['station']}, {item['window']}"
-            else:
-                action_q90 = f"Screens and app message at {item['station']}, {item['window']}"
-                action_q50 = f"App message only for {item['station']}, {item['window']}"
-            proposals.append(ProposalText(
-                kind=kind, station_id=item["station_id"], title=f"Crowd peak expected at {item['station']}",
-                details=f"{item['station']}, {item['window']}. " + "; ".join(drivers),
-                action_q90=action_q90, action_q50=action_q50,
-                recommended="q90" if item["ratio_q90"] >= 1.5 else "q50",
-                risk=f"Up to {item['ratio_q90']}x normal entries (q90) at {item['station']}"))
-        return OperatorDraft(proposals=proposals)
+        return OperatorDraft(proposals=[_template_proposal(item, drivers) for item in facts])
 
-    known_ids = {item["station_id"] for item in facts}
+    known = {item["station_id"]: item for item in facts}
     with tracing.span("drafter_agent", input={"facts": facts, "drivers": drivers}, as_type="agent") as obs:
         draft = llm.ask_json(recorder, "drafter", config.MISTRAL_SMALL_MODEL, llm.prompt("drafter_operator"),
                              {"stations": facts, "drivers": drivers}, OperatorDraft, offline_answer)
-        draft.proposals = [p for p in draft.proposals if p.station_id in known_ids]
+        draft.proposals = [p for p in draft.proposals if p.station_id in known]
+        replaced = []
+        for i, proposal in enumerate(draft.proposals):
+            item = known[proposal.station_id]
+            text = " ".join([proposal.title, proposal.details, proposal.action_q90, proposal.action_q50, proposal.risk])
+            if not only_known_numbers(text, {"facts": item, "drivers": drivers}):
+                replaced.append(proposal.station_id)
+                draft.proposals[i] = _template_proposal(item, drivers)
+        if replaced:
+            recorder.output("drafter.number_check", {"replaced_by_template": replaced})
         if obs is not None:
             obs.update(output=draft.model_dump(mode="json"))
     recorder.output("drafter", draft)
     return draft
+
+
+def _template_proposal(item: dict, drivers: list[str]) -> ProposalText:
+    """Deterministic proposal built only from the facts (offline mode, or when the draft invents a number)."""
+    kind = "extra_trains" if item["extra_trains_q90"] > 0 else "broadcast"
+    if kind == "extra_trains":
+        action_q90 = f"{item['extra_trains_q90']} extra train(s) at {item['station']}, {item['window']}"
+        action_q50 = f"{item['extra_trains_q50']} extra train(s) at {item['station']}, {item['window']}"
+    else:
+        action_q90 = f"Screens and app message at {item['station']}, {item['window']}"
+        action_q50 = f"App message only for {item['station']}, {item['window']}"
+    return ProposalText(
+        kind=kind, station_id=item["station_id"], title=f"Crowd peak expected at {item['station']}",
+        details=f"{item['station']}, {item['window']}. " + "; ".join(drivers),
+        action_q90=action_q90, action_q50=action_q50,
+        recommended="q90" if item["ratio_q90"] >= 1.5 else "q50",
+        risk=f"Up to {item['ratio_q90']}x normal entries (q90) at {item['station']}")

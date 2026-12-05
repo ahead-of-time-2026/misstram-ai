@@ -33,5 +33,14 @@ class OperatorRunTest(unittest.TestCase):
             self.assertEqual({o.cover for o in proposal.options}, {"q90", "q50"})
 
 
+class NumberGuardTest(unittest.TestCase):
+    def test_invented_numbers_are_caught(self):
+        from agents.subagents import only_known_numbers
+
+        facts = {"arrival_scheduled": "23:21", "crowd_q90": 1.93}
+        self.assertTrue(only_known_numbers("Arrivée à 23:21, jusqu'à 1,9 fois plus de monde.", facts))
+        self.assertFalse(only_known_numbers("Jusqu'à 2,41 fois plus de monde.", facts))
+
+
 if __name__ == "__main__":
     unittest.main()
