@@ -170,3 +170,7 @@
   .telephone .rame .tete-a-bord { animation: none; opacity: 1; }
   .telephone .voyageur-chat { display: none; }
 }
+.telephone .pourquoi { display: grid; gap: 6px; margin: 4px 0 8px; padding-top: 10px; border-top: 1px solid var(--trait); }
+.telephone .pq-gares { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.telephone .pq-gares button { flex: none; height: 28px; padding: 0 9px; font-size: 12px; font-weight: 600; white-space: nowrap; color: var(--gris); border: 1px solid var(--trait-fort); }
+.telephone .pq-gares button[aria-pressed="true"] { background: var(--encre); color: var(--blanc); border-color: var(--encre); }

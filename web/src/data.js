@@ -64,7 +64,7 @@ export function useCrowd(data, sc) {
       const k = boost * eff("pluie") * eff("chaleur") * eff("ferie");
       const down = !!sc.outage && s.lines.some((l) => l.short === sc.outage);
       const f = s.forecast;
-      const r = { s, u, near, boost, down, extra: 0, widen: 1, q10: f.q10[day] * k, q50: f.q50[day] * k, q90: f.q90[day] * k };
+      const r = { s, u, near, boost, down, extra: 0, widen: 1, base: f.q50[day], q10: f.q10[day] * k, q50: f.q50[day] * k, q90: f.q90[day] * k };
       rows.set(s.id, r);
       byName.set(s.name.toLowerCase(), r);
     }

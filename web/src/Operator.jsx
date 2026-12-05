@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import MapView from "./MapView.jsx";
 import MissTram from "./MissTram.jsx";
 import Tram from "./Tram.jsx";
-import { Badge, Chart, Range } from "./parts.jsx";
+import { Badge, Causes, Chart, Range } from "./parts.jsx";
 import { api, dayName, n, pct, pretty, trusted, usual, useCrowd, useData, useScenario } from "./data.js";
 import { LangContext, LangSwitch, fromApi as said, useLangState, useT } from "./i18n.jsx";
 
@@ -245,7 +245,7 @@ function Desk({ lang, setLang }) {
 
       <aside className="colonne">
         {station ? (
-          <StationDetail r={station} summary={summary} day={sc.day} date={crowd.date} onBack={() => setSelected(null)} />
+          <StationDetail r={station} summary={summary} day={sc.day} date={crowd.date} sc={sc} venue={crowd.venue} onBack={() => setSelected(null)} />
         ) : (
           <>
             <section className="resume">
@@ -512,7 +512,7 @@ function localRun(sc, crowd, summary, t) {
   return { trigger, plan, steps, cost_eur: null, latency_ms: null, langfuse_trace_url: null };
 }
 
-function StationDetail({ r, summary, day, date, onBack }) {
+function StationDetail({ r, summary, day, date, onBack, sc, venue }) {
   const { t } = useT();
   const s = r.s, ts = s.test, days = summary.test_dates.length;
   return (
@@ -524,6 +524,7 @@ function StationDetail({ r, summary, day, date, onBack }) {
       <p className="grand">{n(r.q50)} <small>{t("entrées prévues", "forecast entries")}, {dayName(date)}</small></p>
       <p className="ecart"><b>{pct(r.ratio - 1)}</b> {t(`par rapport à un ${dayName(date, { weekday: "long" })} habituel`, `vs a usual ${dayName(date, { weekday: "long" })}`)}{r.extra ? <>{t(` · dont ${n(r.extra)} venus de la ligne en panne`, ` · incl. ${n(r.extra)} from the line that is down`)} <span className="estime">{t("estimé", "estimate")}</span></> : ""}</p>
       <Range q10={r.q10} q50={r.q50} q90={r.q90} usual={r.u} />
+      <Causes r={r} sc={sc} venue={venue} />
       <Chart station={s} day={day} boost={r.q50 / s.forecast.q50[day]} summary={summary} />
       <p className="note-test">{t(`Testé sur ${days} jours cachés : ${n(ts.error)} entrées d'erreur moyenne, contre ${n(ts.naive_error)} en recopiant la semaine d'avant.`, `Tested on ${days} hidden days: mean error ${n(ts.error)} entries, against ${n(ts.naive_error)} when copying last week.`)}</p>
     </section>

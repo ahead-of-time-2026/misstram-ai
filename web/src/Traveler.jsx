@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import MissTram from "./MissTram.jsx";
 import Tram, { Rame } from "./Tram.jsx";
-import { Badge, Carreaux, Walk } from "./parts.jsx";
+import { Badge, Carreaux, Causes, Walk } from "./parts.jsx";
 import { api, dayName, metres, pct, pretty, useCrowd, useData, useScenario } from "./data.js";
 import { LangContext, LangSwitch, fromApi, useLangState, useT } from "./i18n.jsx";
 import routeMock from "../mocks/route.json";
@@ -270,6 +270,7 @@ function Phone({ lang, setLang }) {
                               </li>
                             ))}
                           </ol>
+                          <Pourquoi o={o} crowd={crowd} sc={sc} />
                           {(o.blocked || o.explanation) && <p className="v-pourquoi">{o.blocked ? t("Ce trajet utilise une ligne interrompue.", "This route uses a line that is down.") : o.explanation}</p>}
                           {!o.blocked && (followed === i
                             ? <p className="suivi"><i className="carre" aria-hidden="true" />{t("Trajet suivi sur cet écran. Démo : aucune alerte n'est envoyée.", "Route followed on this screen. Demo: no alert is sent.")}</p>
@@ -402,6 +403,25 @@ function Phone({ lang, setLang }) {
 }
 
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+/* The route's stations, the busiest first selected: why each is as crowded as it is. */
+function Pourquoi({ o, crowd, sc }) {
+  const stops = [...new Map(o.legs.flatMap((l) => [l.from, l.to]).filter((s) => s?.id && crowd.rows.get(s.id)).map((s) => [s.id, s])).values()];
+  const worst = stops.reduce((a, s) => (!a || crowd.rows.get(s.id).q90 / crowd.rows.get(s.id).u > crowd.rows.get(a.id).q90 / crowd.rows.get(a.id).u ? s : a), null);
+  const [pick, setPick] = useState(null);
+  const at = stops.find((s) => s.id === pick) || worst;
+  if (!at) return null;
+  return (
+    <div className="pourquoi">
+      {stops.length > 1 && (
+        <div className="pq-gares" role="group">
+          {stops.map((s) => <button key={s.id} type="button" aria-pressed={s.id === at.id} onClick={() => setPick(s.id)}>{pretty(s.name)}</button>)}
+        </div>
+      )}
+      <Causes r={crowd.rows.get(at.id)} sc={sc} venue={crowd.venue} />
+    </div>
+  );
+}
 /* A walking leg between two stations: the straight line plus 30 %, at 80 m a minute. An estimate the planner replaces. */
 const walk = (l) => {
   if (!l.from?.lat || !l.to?.lat) return { minutes: null, metres: null };
