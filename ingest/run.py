@@ -10,9 +10,15 @@ from ingest.files import SCHEMA_FILE
 
 
 def schema_statements() -> list[str]:
-    """Split sql/001_schema.sql into statements (comment lines are dropped first)."""
-    lines = [ln for ln in SCHEMA_FILE.read_text().splitlines() if not ln.strip().startswith("--")]
-    return [s.strip() for s in "\n".join(lines).split(";") if s.strip()]
+    """Split every sql/NNN_*.sql file, in name order, into statements (comment lines dropped).
+
+    001 is the base schema; later files (covariates, API tables) are applied the same way.
+    """
+    statements = []
+    for file in sorted(SCHEMA_FILE.parent.glob("*.sql")):
+        lines = [ln for ln in file.read_text().splitlines() if not ln.strip().startswith("--")]
+        statements += [s.strip() for s in "\n".join(lines).split(";") if s.strip()]
+    return statements
 
 
 def create_schema() -> None:
