@@ -34,12 +34,15 @@ def forecast_frame(
     with_calendar: bool = True,
     model: str = TIMESTRAL_MODEL,
     history: pd.DataFrame | None = None,
+    extra_known: dict[str, pd.DataFrame] | None = None,
 ) -> pd.DataFrame:
     """Forecast daily entries for `start` … `start + horizon_days - 1`, one row per station and day.
 
     The model only sees observed days before `start`; the origin is the last of them. IDFM publishes with a
     delay, so when the data stops before `start - 1` the gap is forecast too and dropped from the result.
     `history` (days × stations, as returned by `load_daily`) can be passed in to avoid reloading it.
+    `extra_known` adds numeric known covariates (name -> days × stations, history and horizon), e.g. the
+    weather or event flags of a what-if scenario.
     """
     station_ids = list(station_ids)
     history = load_daily(station_ids) if history is None else history[station_ids]
@@ -67,6 +70,10 @@ def forecast_frame(
         if flags is not None:
             known_rows.append(flags.to_numpy().T)
             covariates_used.append("event_flag")
+    for name, values in (extra_known or {}).items():
+        values = values.reindex(all_days).ffill().bfill()
+        known_rows.append(values[station_ids].to_numpy(dtype=float).T)
+        covariates_used.append(name)
 
     quantiles, columns = predict(
         context.to_numpy().T,  # (B, T)
