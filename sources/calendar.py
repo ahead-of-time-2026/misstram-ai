@@ -1,6 +1,7 @@
-"""Bank holidays, school holidays (zone C, Paris) and day of week."""
+"""Bank holidays, school holidays (zone C, Paris), strike days and day of week."""
 from datetime import date, datetime, timedelta
 from functools import lru_cache
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import httpx
@@ -59,23 +60,32 @@ def calendar(day: date) -> dict:
     }
 
 
+STRIKE_CSV = Path(__file__).resolve().parent.parent / "data" / "strike_days.csv"
+
+
+def strike_dates() -> set[date]:
+    """Strike days listed in data/strike_days.csv."""
+    return set(pd.read_csv(STRIKE_CSV)["date"].map(date.fromisoformat))
+
+
 def calendar_frame(first_year: int = FIRST_YEAR, last_year: int = LAST_YEAR) -> pd.DataFrame:
     """One row per day between 1 January of first_year and 31 December of last_year."""
     days = pd.date_range(date(first_year, 1, 1), date(last_year, 12, 31)).date
+    strikes = strike_dates()
     return pd.DataFrame({
         "day": days,
         "bank_holiday": [int(d in bank_holidays(d.year)) for d in days],
         "school_holiday": [int(is_school_holiday(d)) for d in days],
         "day_of_week": [d.weekday() for d in days],
+        "strike": [int(d in strikes) for d in days],
     })
 
 
 def load_calendar() -> int:
     """Fill `calendar_daily`. Returns the row count."""
-    from common.clickhouse import get_client, insert_df
+    from common.clickhouse import insert_df
 
     df = calendar_frame()
-    get_client().command("TRUNCATE TABLE IF EXISTS calendar_daily")
     insert_df("calendar_daily", df)
     return len(df)
 

@@ -46,14 +46,13 @@ def fetch_forecast(days: int = 7) -> pd.DataFrame:
 
 def load_weather(start: date = HISTORY_START, end: date = HISTORY_END) -> int:
     """Fill `weather_daily` with history from start to end, plus the next 7 days. Returns the row count."""
-    from common.clickhouse import get_client, insert_df
+    from common.clickhouse import insert_df
 
     frames = [fetch_archive(start, end), fetch_forecast(7)]
     df = pd.concat(frames).drop_duplicates(subset="day", keep="last").sort_values("day")
     # Forecast rows replace nothing that history already holds: history wins when both exist.
     history = frames[0]
     df = df[~(df["day"].isin(history["day"]) & (df["is_forecast"] == 1))]
-    get_client().command("TRUNCATE TABLE IF EXISTS weather_daily")
     insert_df("weather_daily", df[["day", "rain_mm", "temp_max", "temp_min", "is_forecast"]])
     return len(df)
 
