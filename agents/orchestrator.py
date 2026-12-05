@@ -6,7 +6,9 @@ Two entry points:
 
 Numbers shown to people come only from Timestral quantiles (via the forecasts table) and the journey planner.
 """
+import contextvars
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
 from common import config, tracing
@@ -40,6 +42,11 @@ def _trace_url(obs) -> str:
     if obs is None or client is None:
         return ""
     return client.get_trace_url(trace_id=obs.trace_id) or ""
+
+
+def start_plan(pool: ThreadPoolExecutor, recorder: RunRecorder, side: str, request: dict):
+    """Write the plan while the sources are read (latency): the plan call keeps the trace context of the run."""
+    return pool.submit(contextvars.copy_context().run, make_plan, recorder, side, request)
 
 
 def make_plan(recorder: RunRecorder, side: str, request: dict) -> list[PlanStep]:
@@ -136,9 +143,9 @@ def run_traveler(request: RouteRequest) -> RouteResponse:
     at = request.depart_at.replace(tzinfo=None)
     payload = request.model_dump(mode="json", by_alias=True)
     recorder = RunRecorder(trigger=f"Route request at {at:%Y-%m-%d %H:%M}")
-    with tracing.span("traveler_run", input=payload, as_type="agent") as root:
+    with tracing.span("traveler_run", input=payload, as_type="agent") as root, ThreadPoolExecutor(1) as pool:
         recorder.trace_url = _trace_url(root)
-        make_plan(recorder, "traveler", payload)
+        plan = start_plan(pool, recorder, "traveler", payload)
 
         candidates = tools.candidate_itineraries(recorder, request.from_, request.to, at)
         raw = tools.gather_context(recorder, at.date())
@@ -158,6 +165,7 @@ def run_traveler(request: RouteRequest) -> RouteResponse:
 
         leg_ids = list(dict.fromkeys(sid for c in candidates for leg in c["legs"]
                                      for sid in (leg["from_station_id"], leg["to_station_id"])))
+        plan.result()
         crowd, _ = _forecast_and_redistribute(recorder, at, leg_ids, context, disruption, area_ids)
 
         scored = _score_candidates(candidates, crowd,
@@ -237,15 +245,16 @@ def run_operator(trigger) -> list[Proposal]:
     window = f"{trigger.start:%H:%M}-{trigger.end:%H:%M}"
     payload = trigger.model_dump(mode="json")
     recorder = RunRecorder(trigger=f"{trigger.reason} ({trigger.start:%Y-%m-%d} {window})")
-    with tracing.span("operator_run", input=payload, as_type="agent") as root:
+    with tracing.span("operator_run", input=payload, as_type="agent") as root, ThreadPoolExecutor(1) as pool:
         recorder.trace_url = _trace_url(root)
-        make_plan(recorder, "operator", payload)
+        plan = start_plan(pool, recorder, "operator", payload)
 
         raw = tools.gather_context(recorder, at.date())
         context = subagents.context_agent(recorder, at, raw)
         active = tools.list_disruptions(recorder, at)
         injected = [item for item in active if item.source == "injected"]
         disruption = subagents.disruption_agent(recorder, injected or active, [])
+        plan.result()
         crowd, adjustments = _forecast_and_redistribute(recorder, at, [], context, disruption)
 
         redirected = _redirected_per_station(adjustments, crowd)
