@@ -71,14 +71,24 @@ function Phone({ lang, setLang }) {
   useEffect(() => {
     setApiRoute(null); setOpen(0); setFollowed(null);
     if (!a || !b || !date) return;
-    const body = { from: { lat: a.lat, lon: a.lon }, to: { lat: b.lat, lon: b.lon }, depart_at: `${date}T${when.hhmm}:00` };
-    if (when.mode === "arriver") body.arrive_by = `${date}T${when.hhmm}:00`;
+    const body = { from: { lat: a.lat, lon: a.lon }, to: { lat: b.lat, lon: b.lon }, depart_at: `${date}T${when.hhmm}` };
     /* Kept only if it answers this trip: in stub mode the API returns the team's sample whatever is asked. */
     api("/api/route", { method: "POST", body: JSON.stringify(body) }).then((r) => {
-      const legs = r?.itineraries?.[0]?.legs || [];
+      const legs = (Array.isArray(r?.itineraries) && r.itineraries[0]?.legs) || [];
       setApiRoute(legs.length && norm(legs[0].from) === norm(trip.from) && norm(legs.at(-1).to) === norm(trip.to) ? r : null);
     }).catch(() => setApiRoute(null));
   }, [trip.from, trip.to, !!data, date, when.mode, when.hhmm]);
+
+  /* Every new search plays a short check: MissTram, the inspector, rides the tram while the crowd gauge fills. */
+  const searchKey = `${trip.from}|${trip.to}|${pref}|${when.mode}|${when.hhmm}|${sc.outage}|${sc.venue}`;
+  const [searching, setSearching] = useState(true);
+  const [runs, setRuns] = useState(0);
+  useEffect(() => {
+    setSearching(true); setRuns((x) => x + 1);
+    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const id = setTimeout(() => setSearching(false), calm ? 250 : 1100);
+    return () => clearTimeout(id);
+  }, [searchKey]);
 
   const mockLegs = routeMock.itineraries?.[0]?.legs || [];
   const mockFits = !!mockLegs.length && norm(mockLegs[0].from) === norm(trip.from) && norm(mockLegs.at(-1).to) === norm(trip.to);
@@ -95,11 +105,12 @@ function Phone({ lang, setLang }) {
       const t0 = apiRoute ? start : minutesOf("22:50"); // the team's sample is timed for a 22:50 exit
       list = src.itineraries.map((it) => {
         const arrival = it.arrival_scheduled || it.arrival?.q50;
+        let d = minutesOf(arrival) - t0; if (d < 0) d += 1440; // an arrival after midnight
         const english = fromApi(it.explanation, lang) === it.explanation && lang === "fr";
         return {
           title: it.summary, explanation: english ? null : fromApi(it.explanation, lang), estimate: false,
-          minutes: Math.max(1, minutesOf(arrival) - t0),
-          legs: it.legs.map((l) => {
+          minutes: Math.max(1, d),
+          legs: (it.legs || []).map((l) => {
             const from = st(l.from) || { name: l.from }, to = st(l.to) || { name: l.to };
             const colour = data.stations.flatMap((s) => s.lines).find((x) => x.short === l.line)?.colour;
             return { line: l.line ? { short: l.line, mode: l.mode === "rer" ? "RER" : "METRO", colour } : null, from, to, load: from.id ? load(from) : l.crowd_ratio_q90 };
@@ -222,6 +233,16 @@ function Phone({ lang, setLang }) {
                   <div><button type="button" onClick={() => setPref("rapide")}>{t("Le plus rapide", "Fastest")}</button><button type="button" onClick={() => setPref("calme")}>{t("Le moins bondé", "Least crowded")}</button></div>
                 </div>
               )}
+              {searching ? (
+                <div className="cherche" role="status" aria-live="polite">
+                  <div className="cherche-scene">
+                    <MissTram size={48} talking={runs} />
+                    <Tram run={runs} size={2} />
+                  </div>
+                  <p>{t("MissTram contrôle l'affluence de chaque gare…", "MissTram is checking the crowd at every station…")}</p>
+                  <span className="cherche-jauge" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <i key={i} style={{ animationDelay: `${i * 160}ms` }} />)}</span>
+                </div>
+              ) : <>
               <Tram run={drivers.length + open + (pref ? 1 : 0)} size={2} />
               <ol className="v-options">
                 {options.map((o, i) => {
@@ -236,7 +257,7 @@ function Phone({ lang, setLang }) {
                           {!o.blocked && <small>{when.mode === "arriver" ? t(`départ ${clock(o.leave)}`, `leave ${clock(o.leave)}`) : t(`${o.minutes} min`, `${o.minutes} min`)}{o.estimate && <Estime />}</small>}
                         </span>
                       </button>
-                      <div className="v-charge"><Carreaux ratio={o.worst} /><span>{o.blocked ? t("ligne interrompue", "line down") : t(`au plus chargé : ${pct(o.worst - 1)}`, `busiest point: ${pct(o.worst - 1)}`)}</span></div>
+                      <div className="v-charge"><Carreaux ratio={o.worst} /><span>{o.blocked ? t("ligne interrompue", "line down") : t(`cas haut (q90) : ${pct(o.worst - 1)}`, `high case (q90): ${pct(o.worst - 1)}`)}</span></div>
                       {isOpen && (
                         <div className="v-detail">
                           <ol className="etapes-v">
@@ -250,7 +271,7 @@ function Phone({ lang, setLang }) {
                           </ol>
                           {(o.blocked || o.explanation) && <p className="v-pourquoi">{o.blocked ? t("Ce trajet utilise une ligne interrompue.", "This route uses a line that is down.") : o.explanation}</p>}
                           {!o.blocked && (followed === i
-                            ? <p className="suivi"><i className="carre" aria-hidden="true" />{t("Trajet suivi. MissTram vous préviendra si l'affluence change.", "Route followed. MissTram will tell you if the crowd changes.")}</p>
+                            ? <p className="suivi"><i className="carre" aria-hidden="true" />{t("Trajet suivi sur cet écran. Démo : aucune alerte n'est envoyée.", "Route followed on this screen. Demo: no alert is sent.")}</p>
                             : <button type="button" className="suivre" onClick={() => setFollowed(i)}>{t("Suivre ce trajet", "Follow this route")}</button>)}
                         </div>
                       )}
@@ -259,6 +280,7 @@ function Phone({ lang, setLang }) {
                 })}
                 {options.length === 0 && <li className="vide">{t("Aucun trajet trouvé entre ces deux gares.", "No route found between these two stations.")}</li>}
               </ol>
+              </>}
               <p className="v-pied">
                 <span className="source-tag">{source === "live" ? t("En direct · agents", "Live · agents") : source === "exemple" ? t("Exemple de l'équipe", "Team sample") : t("Durées estimées", "Estimated durations")}</span>
                 {t(" Affluence prévue par Timestral, gare par gare.", " Crowd forecast by Timestral, station by station.")}
@@ -306,7 +328,7 @@ function Phone({ lang, setLang }) {
                   const on = venueNow?.id === id, r = crowd.byName.get(String(f).toLowerCase());
                   return (
                     <li key={label} className={on ? "evt on" : "evt"}>
-                      <div><p className="evt-titre">{label}</p><p className="evt-sous">{on ? t(`${id === "bercy" ? "Concert" : "Match"} ce soir · sortie vers 22 h 45`, `${id === "bercy" ? "Concert" : "Match"} tonight · exit around 10:45 pm`) : t("Rien d'annoncé", "Nothing announced")}</p></div>
+                      <div><p className="evt-titre">{label}</p><p className="evt-sous">{on ? t(`${id === "bercy" ? "Concert" : "Match"} ce soir · sortie estimée vers 22 h 45`, `${id === "bercy" ? "Concert" : "Match"} tonight · exit estimated around 10:45 pm`) : t("Rien d'annoncé", "Nothing announced")}</p></div>
                       {r && <Carreaux ratio={r.q90 / r.u} />}
                       <button type="button" onClick={() => go({ from: f, to })}>{t("Itinéraire depuis la sortie", "Route from the exit")}</button>
                     </li>
@@ -317,7 +339,7 @@ function Phone({ lang, setLang }) {
               <ul className="liste-soir">
                 {sc.outage ? <li className="evt alerte"><div><p className="evt-titre">{t(`${lineName(sc.outage)} interrompue`, `${lineName(sc.outage)} down`)}</p><p className="evt-sous">{t("Les trajets qui l'utilisent sont écartés.", "Routes using it are set aside.")}</p></div></li>
                   : <li className="evt"><div><p className="evt-titre">{t("Trafic normal", "Normal service")}</p><p className="evt-sous">{t("Aucune perturbation annoncée.", "No disruption announced.")}</p></div></li>}
-                {sc.weather?.pluie && <li className="evt"><div><p className="evt-titre">{t("Pluie", "Rain")}</p><p className="evt-sous">{t("Effet mesuré sur l'année : presque nul sur le métro.", "Effect measured over the year: almost none on the metro.")}</p></div></li>}
+                {sc.weather?.pluie && <li className="evt"><div><p className="evt-titre">{t("Pluie", "Rain")}</p><p className="evt-sous">{t("Effet mesuré sur l'année : presque nul sur le réseau.", "Effect measured over the year: almost none on the network.")}</p></div></li>}
                 {sc.weather?.ferie && <li className="evt"><div><p className="evt-titre">{t("Jour férié", "Bank holiday")}</p><p className="evt-sous">{t("Le réseau est bien plus calme qu'un jour ordinaire.", "The network is much quieter than on an ordinary day.")}</p></div></li>}
               </ul>
             </section>

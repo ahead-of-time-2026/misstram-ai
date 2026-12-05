@@ -52,8 +52,10 @@ function Desk({ lang, setLang }) {
       const proposals = fits && p.status === "fulfilled" && Array.isArray(p.value) && p.value.length ? p.value : null;
       const byId = !stubs && c.status === "fulfilled" && Array.isArray(c.value) ? new Map(c.value.map((x) => [String(x.station_id), x])) : null;
       setLive({ proposals, crowd: byId, run: null, stubs: h.status === "fulfilled" && stubs });
+      /* Proposals already decided on the server keep their decision: no second approval, no duplicate sandbox message. */
+      if (proposals) setDecided(Object.fromEntries(proposals.filter((x) => x.status && x.status !== "pending").map((x) => [x.proposal_id, { d: x.status }])));
       const id = proposals?.[0]?.run_id;
-      if (id) api(`/api/runs/${id}`).then((run) => setLive((l) => ({ ...l, run }))).catch(() => {});
+      if (id) api(`/api/runs/${id}`).then((run) => Array.isArray(run?.plan) && setLive((l) => ({ ...l, run }))).catch(() => {});
     });
   }, [sc, !!data]);
   const say = (text, tone = "") => { const id = Date.now(); setToast({ text, tone, id }); setTimeout(() => setToast((x) => (x?.id === id ? null : x)), 3400); };
@@ -65,7 +67,8 @@ function Desk({ lang, setLang }) {
     const out = new Map();
     for (const [id, r] of crowd.rows) {
       const x = live.crowd.get(id);
-      out.set(id, x ? { ...r, ratio: x.ratio_to_normal.q50, q10: r.u * x.ratio_to_normal.q10, q50: r.u * x.ratio_to_normal.q50, q90: r.u * x.ratio_to_normal.q90, drivers: x.drivers, live: true } : r);
+      const q = x?.ratio_to_normal, ok = q && [q.q10, q.q50, q.q90].every(Number.isFinite);
+      out.set(id, ok ? { ...r, ratio: x.ratio_to_normal.q50, q10: r.u * x.ratio_to_normal.q10, q50: r.u * x.ratio_to_normal.q50, q90: r.u * x.ratio_to_normal.q90, drivers: x.drivers, live: true } : r);
     }
     return out;
   }, [crowd, live.crowd]);
@@ -100,10 +103,11 @@ function Desk({ lang, setLang }) {
     if (!data) return [];
     const { stations, summary } = data, best = new Map();
     for (const s of stations) {
-      if (s.normal < 10000 || !s.forecast) continue;
+      if (s.normal < 3000 || !s.forecast) continue;
       summary.forecast_dates.forEach((d, i) => {
         const u = usual(s, summary.history_dates, d), extra = s.forecast.q50[i] - u, r = s.forecast.q50[i] / u;
-        if (r >= 1.1 && (!best.has(s.id) || best.get(s.id).extra < extra)) best.set(s.id, { s, day: i, date: d, u, r, extra, r90: s.forecast.q90[i] / u, q50: s.forecast.q50[i], q90: s.forecast.q90[i] });
+        const noise = s.test?.error ? s.test.error / s.normal : 0.1; // the model's own error at this station
+        if (r >= 1.1 && r - 1 > 2 * noise && (!best.has(s.id) || best.get(s.id).extra < extra)) best.set(s.id, { s, day: i, date: d, u, r, extra, r90: s.forecast.q90[i] / u, q50: s.forecast.q50[i], q90: s.forecast.q90[i] });
       });
     }
     return [...best.values()].sort((x, y) => y.extra - x.extra).slice(0, 5).sort((x, y) => x.day - y.day || y.extra - x.extra);
@@ -131,8 +135,8 @@ function Desk({ lang, setLang }) {
       notify(msg + (extra.demo ? t(" (mode démo, non enregistré)", " (demo mode, not recorded)") : ""), d);
     };
     try {
-      const res = await api(`/api/operator/proposals/${p.proposal_id}/decision`, { method: "POST", body: JSON.stringify({ decision: d, cover, edited_details: details }) });
-      done({ sandbox: res.sandbox_message_id });
+      const res = await api(`/api/operator/proposals/${p.proposal_id}/decision`, { method: "POST", body: JSON.stringify({ decision: d, ...(d === "edited" ? { edited_details: details } : {}) }) });
+      done({ sandbox: res?.sandbox_message_id });
       say(d === "approved" ? t("Validé · envoyé au bac à sable, rien ne part pour de vrai", "Approved · sent to the sandbox, nothing goes out for real")
         : d === "edited" ? t("Contre-proposition envoyée · l'agent recalcule", "Counter-proposal sent · the agent recomputes") : t("Refusé · rien n'est envoyé", "Rejected · nothing is sent"), d === "approved" ? "ok" : "");
     } catch {
@@ -160,7 +164,7 @@ function Desk({ lang, setLang }) {
       if (Array.isArray(out) && out.length && !live.stubs) {
         setLive((l) => ({ ...l, proposals: out }));
         notify(t(`Les agents ont rendu ${out.length} proposition${out.length > 1 ? "s" : ""}`, `The agents returned ${out.length} proposal${out.length > 1 ? "s" : ""}`), "nouveau");
-        if (out[0].run_id) api(`/api/runs/${out[0].run_id}`).then((run) => setLive((l) => ({ ...l, run }))).catch(() => {});
+        if (out[0].run_id) api(`/api/runs/${out[0].run_id}`).then((run) => Array.isArray(run?.plan) && setLive((l) => ({ ...l, run }))).catch(() => {});
       }
     } catch { /* agents' API unreachable: this screen's drafts stay, labelled as such */ }
   };
@@ -234,7 +238,7 @@ function Desk({ lang, setLang }) {
               <button type="button" className="principal" onClick={() => closeIntro(true)}>{t("Lancer la démo", "Start the demo")}</button>
               <button type="button" onClick={() => closeIntro(false)}>{t("Explorer la carte", "Explore the map")}</button>
             </div>
-            <p className="intro-pied">{n(summary.data.rows)} {t("validations réelles", "real validations")} · {n(summary.data.stations)} {t("gares", "stations")} · {t("prévisions", "forecasts")} {summary.model.replace("mistralai/", "")}</p>
+            <p className="intro-pied">{n(summary.data.rows)} {t("lignes de validations IDFM", "rows of IDFM validations")} · {n(summary.data.stations)} {t("gares", "stations")} · {t("prévisions", "forecasts")} {summary.model.replace("mistralai/", "")}</p>
           </div>
         </div>
       )}
@@ -246,7 +250,7 @@ function Desk({ lang, setLang }) {
           <>
             <section className="resume">
               <Tram run={sc.day + (sc.venue ? 7 : 0) + (sc.outage ? 13 : 0)} size={2} />
-              <p className="source-ligne"><Source live={!!live.crowd} t={t} /></p>
+              <p className="source-ligne"><Source live={!!live.crowd} scene={!!(sc.venue || sc.outage || sc.weather?.pluie || sc.weather?.ferie)} t={t} /></p>
               {hot ? (
                 <>
                   <p className="phrase">
@@ -277,7 +281,7 @@ function Desk({ lang, setLang }) {
                   );
                 })}
               </ol>
-              <p className="source">{t("Prévisions Timestral seules, médiane comparée au même jour habituel. Choisir un pic prépare ses propositions.", "Timestral forecasts alone, median against a usual same weekday. Pick a peak to draft its proposals.")}</p>
+              <p className="source">{peaks.length ? t("Prévisions Timestral seules : médiane au-dessus du même jour habituel, au-delà de deux fois l'erreur du modèle sur cette gare. Délais de décision indicatifs. Choisir un pic prépare ses propositions.", "Timestral forecasts alone: median above a usual same weekday, beyond twice the model's error at that station. Decision lead times are indicative. Pick a peak to draft its proposals.") : t("Aucun pic net au-delà de l'incertitude du modèle sur 14 jours. Les événements déclarés s'ajoutent au-dessus.", "No clear peak beyond the model's uncertainty over 14 days. Declared events add on top.")}</p>
             </section>
 
             <section className="a-valider">
@@ -298,7 +302,7 @@ function Desk({ lang, setLang }) {
                       {dd ? (
                         <p className="statut">{dd.demo ? t("Mode démo · non enregistré", "Demo mode · not recorded")
                           : dd.d === "approved" ? `${t("Validé · bac à sable", "Approved · sandbox")}${dd.sandbox ? ` · ${String(dd.sandbox).slice(0, 8)}` : ""}`
-                          : dd.d === "edited" ? t(`Contre-proposition · ${n(dd.counter.entries)} entrées, ${Math.round(dd.counter.p * 100)} % des cas couverts · l'agent recalcule`, `Counter-proposal · ${n(dd.counter.entries)} entries, ${Math.round(dd.counter.p * 100)} % of cases covered · the agent recomputes`) : t("Refusé", "Rejected")}</p>
+                          : dd.d === "edited" && !dd.counter ? t("Contre-proposition envoyée", "Counter-proposal sent") : dd.d === "edited" ? t(`Contre-proposition · ${n(dd.counter.entries)} entrées, ${Math.round(dd.counter.p * 100)} % des cas couverts · l'agent recalcule`, `Counter-proposal · ${n(dd.counter.entries)} entries, ${Math.round(dd.counter.p * 100)} % of cases covered · the agent recomputes`) : t("Refusé", "Rejected")}</p>
                       ) : editing === p.proposal_id ? null : (
                         <div className="boutons">
                           <button type="button" className="principal" onClick={() => decide(p, "approved")}>{t("Valider", "Approve")}</button>
@@ -330,9 +334,9 @@ function Desk({ lang, setLang }) {
                 <div className="run">
                   <p className="declencheur">{said(run.trigger, lang)}</p>
                   {!live.run && <p className="source">{t("Aperçu du déroulé, en attendant l'orchestrateur.", "Preview of the run, until the orchestrator answers.")}</p>}
-                  <ol>{run.plan.map((st) => <li key={st.step}><b>{agent[st.agent] || st.agent}</b>{said(st.goal, lang)}</li>)}</ol>
+                  <ol>{(run.plan || []).map((st) => <li key={st.step}><b>{agent[st.agent] || st.agent}</b>{said(st.goal, lang)}</li>)}</ol>
                   {run.steps?.length > 0 && (
-                    <details className="requete">
+                    <details className="requete" key={demo >= 0 && steps[demo]?.trace ? "ouvert" : "ferme"} open={demo >= 0 && !!steps[demo]?.trace}>
                       <summary>{t("Requête et appel Timestral", "Query and Timestral call")}</summary>
                       {run.steps.map((st, i) => (
                         <div key={i} className="appel">
@@ -356,7 +360,7 @@ function Desk({ lang, setLang }) {
       </aside>
 
       <footer className="pied">
-        {n(summary.data.rows)} {t("validations réelles", "real validations")} · {n(summary.data.stations)} {t("gares", "stations")} · {t("prévisions", "forecasts")} {summary.model.replace("mistralai/", "")}
+        {n(summary.data.rows)} {t("lignes de validations IDFM", "rows of IDFM validations")} · {n(summary.data.stations)} {t("gares", "stations")} · {t("prévisions", "forecasts")} {summary.model.replace("mistralai/", "")}
       </footer>
     </div>
   );
@@ -365,8 +369,8 @@ function Desk({ lang, setLang }) {
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const times = (v) => `${(v ?? 1).toLocaleString(document.documentElement.lang === "en" ? "en-GB" : "fr-FR", { maximumFractionDigits: 1 })}×`;
 
-function Source({ live, t }) {
-  return <span className={live ? "source-tag direct" : "source-tag"}>{live ? t("En direct · agents", "Live · agents") : t("Prévisions Timestral · données réelles", "Timestral forecasts · real data")}</span>;
+function Source({ live, scene, t }) {
+  return <span className={live ? "source-tag direct" : "source-tag"}>{live ? t("En direct · agents", "Live · agents") : scene ? t("Timestral × effet estimé de la scène", "Timestral × estimated scene effect") : t("Prévisions Timestral · données réelles", "Timestral forecasts · real data")}</span>;
 }
 
 function Chip({ on, alert, onClick, children }) {
@@ -388,7 +392,7 @@ function Choix({ p, cover, onPick }) {
         ))}
       </div>
       <p className="quoi">{said(o.action, lang)}</p>
-      {o.expected_entries != null && <p className="micro">{t(`${n(o.expected_entries)} entrées à couvrir`, `${n(o.expected_entries)} entries to cover`)}</p>}
+      {o.expected_entries != null && <p className="micro">{t(`${n(o.expected_entries)} voyageurs attendus sur la journée (${o.cover})`, `${n(o.expected_entries)} travelers expected over the day (${o.cover})`)}</p>}
     </div>
   );
 }
@@ -406,7 +410,7 @@ function rangeOf(p, rows) {
 /* Share of forecast cases a capacity covers, reading the Timestral range (q10 to q90) as a normal distribution:
    an approximation, labelled as such on screen. */
 function coverage(c, { q10, q50, q90 }) {
-  const sd = (q90 - q10) / 2.5631;
+  const sd = (c >= q50 ? q90 - q50 : q50 - q10) / 1.2816; // one spread per side: the ranges are not symmetric
   if (!(sd > 0)) return c >= q50 ? 1 : 0;
   const z = (c - q50) / sd / Math.SQRT2, t = 1 / (1 + 0.3275911 * Math.abs(z));
   const erf = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z);
@@ -431,7 +435,7 @@ function Contre({ p, range, start, onCancel, onSend }) {
           <input id={`r-${p.proposal_id}`} type="range" min={lo} max={hi} step={100} value={entries} onChange={(e) => setEntries(Number(e.target.value))} />
           <div className="echelle"><span>q10 {n(range.q10)}</span><span>q50 {n(range.q50)}</span><span>q90 {n(range.q90)}</span></div>
           <p className="recalcul">
-            <b>{Math.round(share * 100)} %</b> {t("des cas prévus couverts", "of forecast cases covered")} <span className="estime">{t("estimé", "estimate")}</span>
+            <b>{Math.min(99, Math.round(share * 100))} %</b> {t("des cas prévus couverts", "of forecast cases covered")} <span className="estime">{t("estimé", "estimate")}</span>
             <br />{left > 0 ? t(`Il manque ${n(left)} entrées pour couvrir le pire probable (q90).`, `${n(left)} entries short of the worst likely case (q90).`) : t("Le pire probable (q90) est couvert.", "The worst likely case (q90) is covered.")}
           </p>
         </>
@@ -448,12 +452,12 @@ function Contre({ p, range, start, onCancel, onSend }) {
 function demoSteps(summary, t) {
   const sat = Math.max(0, summary.forecast_dates.findIndex((d) => new Date(d + "T12:00:00").getDay() === 6));
   return [
-    { say: t(`Samedi. Je prévois l'affluence des ${summary.data.stations} gares, chacune avec sa fourchette, à partir de ${n(summary.data.rows)} validations réelles.`, `Saturday. I forecast the crowd at all ${summary.data.stations} stations, each with its range, from ${n(summary.data.rows)} real validations.`), set: { day: sat, venue: null, outage: null, weather: {} } },
-    { say: t("Concert ce soir à l'Accor Arena. Les gares autour se remplissent : l'effet est mesuré sur leurs soirs de concert passés.", "Concert tonight at Accor Arena. The stations around it fill up: the effect is measured on their past concert nights."), set: { venue: "bercy" } },
-    { say: t("Le jury coupe la ligne 13. Sa charge passe sur les gares voisines et je prépare de nouvelles propositions, sans elle.", "The jury cuts line 13. Its load moves to nearby stations and I draft new proposals that avoid it."), set: { outage: "13" } },
+    { say: t(`Samedi. Je prévois l'affluence des ${summary.data.stations} gares, chacune avec sa fourchette, à partir de ${n(summary.data.rows)} lignes de validations IDFM.`, `Saturday. I forecast the crowd at all ${summary.data.stations} stations, each with its range, from ${n(summary.data.rows)} rows of IDFM validations.`), set: { day: sat, venue: null, outage: null, weather: {} } },
+    { say: t("Concert ce soir à l'Accor Arena. Les gares autour se remplissent : l'effet est estimé d'après leurs jours de forte affluence passés.", "Concert tonight at Accor Arena. The stations around it fill up: the effect is estimated from their past peak days."), set: { venue: "bercy" } },
+    { say: t("Incident : la ligne 14, qui dessert Bercy et Gare de Lyon, est coupée. Sa charge passe sur les gares voisines et je prépare de nouvelles propositions, sans elle.", "Incident: line 14, serving Bercy and Gare de Lyon, is down. Its load moves to nearby stations and I draft new proposals that avoid it."), set: { outage: "14" } },
     { say: t("Chaque action a deux tailles : le pire probable (q90) ou le cas médian. Vous validez, refusez, ou contre-proposez : je recalcule. Tout part au bac à sable.", "Every action comes in two sizes: the worst likely case (q90) or the median. You approve, reject, or counter: I recompute. Everything goes to the sandbox."), scroll: ".a-valider" },
-    { say: t("Voici comment c'est décidé : le plan des agents, la requête ClickHouse, l'appel Timestral, le coût et la trace Langfuse.", "Here is how it was decided: the agents' plan, the ClickHouse query, the Timestral call, the cost and the Langfuse trace."), trace: true, scroll: ".trace" },
     { say: t(`Et la preuve : testé sur ${summary.test_dates.length} jours cachés, ratés compris.`, `And the proof: tested on ${summary.test_dates.length} hidden days, misses included.`), scroll: ".preuve-test" },
+    { say: t("Voici comment c'est décidé : le plan des agents, la requête ClickHouse, l'appel Timestral, le coût et la trace Langfuse.", "Here is how it was decided: the agents' plan, the ClickHouse query, the Timestral call, the cost and the Langfuse trace."), trace: true, scroll: ".trace" },
   ];
 }
 
@@ -503,7 +507,7 @@ function localRun(sc, crowd, summary, t) {
     { step: 5, agent: "drafter", goal: t("Préparer les actions pour l'opérateur", "Draft the actions for the operator") },
   ];
   const steps = [{ agent: "forecast", tool: "forecast_station_days", args: { model: summary.model.replace("mistralai/", "") },
-    sql: "SELECT station_id, day, sum(nb_vald) AS entries FROM ridership_daily GROUP BY station_id, day",
+    sql: "-- requête type, pas celle de ce run\nSELECT station_id, day, sum(nb_vald) AS entries FROM ridership_daily GROUP BY station_id, day",
     timestral_call: `forecaster.forecast(context, prediction_length=${summary.horizon_days})` }];
   return { trigger, plan, steps, cost_eur: null, latency_ms: null, langfuse_trace_url: null };
 }
@@ -518,7 +522,7 @@ function StationDetail({ r, summary, day, date, onBack }) {
       <h2>{pretty(s.name)}</h2>
       <p className="lieu">{s.district || s.town} · {s.postcodes[0]}</p>
       <p className="grand">{n(r.q50)} <small>{t("entrées prévues", "forecast entries")}, {dayName(date)}</small></p>
-      <p className="ecart"><b>{pct(r.ratio - 1)}</b> {t(`par rapport à un ${dayName(date, { weekday: "long" })} habituel`, `vs a usual ${dayName(date, { weekday: "long" })}`)}{r.extra ? t(` · dont ${n(r.extra)} venus de la ligne en panne`, ` · incl. ${n(r.extra)} from the line that is down`) : ""}</p>
+      <p className="ecart"><b>{pct(r.ratio - 1)}</b> {t(`par rapport à un ${dayName(date, { weekday: "long" })} habituel`, `vs a usual ${dayName(date, { weekday: "long" })}`)}{r.extra ? <>{t(` · dont ${n(r.extra)} venus de la ligne en panne`, ` · incl. ${n(r.extra)} from the line that is down`)} <span className="estime">{t("estimé", "estimate")}</span></> : ""}</p>
       <Range q10={r.q10} q50={r.q50} q90={r.q90} usual={r.u} />
       <Chart station={s} day={day} boost={r.q50 / s.forecast.q50[day]} summary={summary} />
       <p className="note-test">{t(`Testé sur ${days} jours cachés : ${n(ts.error)} entrées d'erreur moyenne, contre ${n(ts.naive_error)} en recopiant la semaine d'avant.`, `Tested on ${days} hidden days: mean error ${n(ts.error)} entries, against ${n(ts.naive_error)} when copying last week.`)}</p>

@@ -90,3 +90,16 @@
 .telephone .etoile { width: 40px; height: 40px; display: grid; place-items: center; color: var(--pale); }
 .telephone .etoile.on { color: var(--encre); }
 .telephone .favoris, .telephone .quand { flex: none; }
+
+/* --- the search: MissTram the inspector rides the tram while the five-square gauge fills ------------------------ */
+.telephone .cherche { display: grid; justify-items: center; gap: 12px; padding: 28px 0 20px; text-align: center; animation: monte .25s var(--ressort) both; }
+.telephone .cherche-scene { width: 100%; display: grid; justify-items: center; gap: 4px; }
+.telephone .cherche-scene .voie { width: 100%; }
+.telephone .cherche p { font-size: 14px; font-weight: 600; color: var(--encre); }
+.telephone .cherche-jauge { display: flex; gap: 4px; }
+.telephone .cherche-jauge i { width: 12px; height: 12px; background: var(--trait); animation: remplit 1s steps(1) both; }
+.telephone .cherche-jauge i:nth-child(4) { animation-name: remplit-orange; }
+.telephone .cherche-jauge i:nth-child(5) { animation-name: remplit-orange; }
+@keyframes remplit { 0% { background: var(--trait); } 30%, 100% { background: var(--encre); } }
+@keyframes remplit-orange { 0% { background: var(--trait); } 30%, 100% { background: var(--charge); } }
+@media (prefers-reduced-motion: reduce) { .telephone .cherche, .telephone .cherche-jauge i { animation: none; } .telephone .cherche-jauge i { background: var(--encre); } }

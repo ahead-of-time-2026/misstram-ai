@@ -46,9 +46,10 @@ export function Walk({ minutes, metres }) {
 
 /* How full, in five squares: the mascot's pixels used as a gauge. One to three in ink, four in orange, five in red. */
 export function Carreaux({ ratio = 1 }) {
+  const { t } = useT();
   const n = ratio <= 0.85 ? 1 : ratio <= 1.1 ? 2 : ratio <= 1.25 ? 3 : ratio <= 1.6 ? 4 : 5;
   const tone = n >= 5 ? "rouge" : n === 4 ? "orange" : "encre";
-  return <span className={`carreaux ${tone}`} role="img" aria-label={`Affluence ${n} sur 5`}>{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= n ? "plein" : ""} />)}</span>;
+  return <span className={`carreaux ${tone}`} role="img" aria-label={t(`Affluence ${n} sur 5`, `Crowding ${n} out of 5`)}>{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= n ? "plein" : ""} />)}</span>;
 }
 
 /* Small pieces: a line badge readable on any colour, the 14-day strip, the station chart. */
@@ -106,6 +107,7 @@ export function DayStrip({ dates, dataEnd, day, setDay, playing, setPlaying, loa
 }
 
 export function Chart({ station, day, boost, summary }) {
+  const { t } = useT();
   const past = station.history.slice(-28), f = station.forecast, k = boost || 1;
   const q10 = f.q10.map((v) => v * k), q50 = f.q50.map((v) => v * k), q90 = f.q90.map((v) => v * k);
   const W = 320, H = 120, L = 34, cols = past.length + q50.length, w = (W - L) / (cols - 1);
@@ -119,7 +121,7 @@ export function Chart({ station, day, boost, summary }) {
   const today = X(p0 + 1 + day);
   return (
     <figure className="graphe">
-      <svg viewBox={`0 0 ${W} ${H + 18}`} role="img" aria-label="Entrées des 4 dernières semaines, puis la prévision et sa fourchette">
+      <svg viewBox={`0 0 ${W} ${H + 18}`} role="img" aria-label={t("Entrées des 4 dernières semaines, puis la prévision et sa fourchette", "Entries over the last 4 weeks, then the forecast and its range")}>
         {ticks.map((v) => <g key={v}><line x1={L} x2={W} y1={Y(v)} y2={Y(v)} className="grille" /><text x={L - 4} y={Y(v) + 3} textAnchor="end">{v >= 1000 ? `${v / 1000} k` : v}</text></g>)}
         <line x1={L} x2={W} y1={Y(station.normal)} y2={Y(station.normal)} className="normale" />
         <path d={band} className="fourch" />
@@ -127,11 +129,11 @@ export function Chart({ station, day, boost, summary }) {
         <path d={`M${X(p0)},${Y(past[p0] ?? q50[0])}` + q50.map((v, i) => `L${X(p0 + 1 + i)},${Y(v)}`).join("")} className="prevu" />
         <line x1={X(p0 + 0.5)} x2={X(p0 + 0.5)} y1={0} y2={H} className="coupure" />
         <rect x={today - 4} y={Y(q50[day]) - 4} width={8} height={8} className="point" />
-        <text x={L} y={H + 14}>4 semaines réelles</text>
-        <text x={W} y={H + 14} textAnchor="end">prévision Timestral</text>
+        <text x={L} y={H + 14}>{t("4 semaines réelles", "4 real weeks")}</text>
+        <text x={W} y={H + 14} textAnchor="end">{t("prévision Timestral", "Timestral forecast")}</text>
       </svg>
       <figcaption>
-        <span><i className="k-reel" />Réel</span><span><i className="k-prevu" />Prévu</span><span><i className="k-fourch" />Fourchette q10 à q90</span><span><i className="k-normale" />Habitude</span>
+        <span><i className="k-reel" />{t("Réel", "Actual")}</span><span><i className="k-prevu" />{t("Prévu", "Forecast")}</span><span><i className="k-fourch" />{t("Fourchette q10 à q90", "Range q10 to q90")}</span><span><i className="k-normale" />{t("Habitude", "Usual")}</span>
       </figcaption>
     </figure>
   );
