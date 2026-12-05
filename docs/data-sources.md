@@ -43,7 +43,8 @@ Surface network (bus/tram) also exists per line (not per stop): `validations-res
   → For the backtest we build `events_history` **by hand**: ~50 big events 2024–2025 at Accor Arena (Bercy),
   Stade de France, Parc des Princes, Paris La Défense Arena, with date, end time, venue, nearest stations.
 
-## ⚠️ PRIM (IDFM) — journeys (Navitia) and traffic info
+## ✅ PRIM (IDFM) — journeys (Navitia) and traffic info
+The team token is held by Lenny: ask him for `PRIM_API_KEY` and put it in your local `.env` only.
 - Portal: https://prim.iledefrance-mobilites.fr — free account, then generate a token in your account space.
 - Requests need header `apikey: <token>`; without it the API returns 401 (checked).
 - Journey planner: `https://prim.iledefrance-mobilites.fr/marketplace/v2/navitia/journeys?from=<lon>;<lat>&to=<lon>;<lat>`
