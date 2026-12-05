@@ -62,6 +62,19 @@ organizers' example ("order 420 units to cover the q90, or 310 at the median").
  "cost_eur": 0.012, "latency_ms": 6400, "langfuse_trace_url": "https://..."}
 ```
 
+### `POST /api/demo/incident`
+Injects a disruption (`source=injected`) into `disruptions`. Request (all optional, default line 9):
+`{"line": "9", "from_station": "Exelmans", "to_station": "Porte de Saint-Cloud"}`
+Response: `{"line": "9", "from_station": "Exelmans", "to_station": "Porte de Saint-Cloud", "source": "injected", "start_ts": "2026-12-05T22:40:00"}`
+
+### `POST /api/operator/trigger`
+Runs `agents.run_operator` on a time window. Request: `{"start": "2026-12-05T22:00", "end": "2026-12-05T23:30", "reason": "optional"}`
+(passed to the agent as that dict). Response: a list of proposals, same shape as `GET /api/operator/proposals`; they also
+appear in that list afterwards.
+
+`GET /api/runs/{run_id}` reads the run summary from `agent_outputs` (`agent = 'run_summary'`, payload = the `RunSummary` JSON).
+With `USE_STUBS=true` an unknown id returns the mock run.
+
 ## Forecast module (`forecast/`) → used by agents
 ```python
 def forecast_station_days(station_ids: list[str], start: date, horizon_days: int,
