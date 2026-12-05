@@ -5,6 +5,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 from common import clickhouse
@@ -15,17 +16,23 @@ LABELS = {"timestral_full": "Timestral, all covariates", "timestral_no_covariate
           "timestral_no_strikes": "Ablation: without strikes"}
 
 
-def markdown_table(table: pd.DataFrame) -> str:
+def markdown_table(table: pd.DataFrame, compare: pd.DataFrame | None = None, compare_label: str = "") -> str:
     lines = []
+    if compare is not None:
+        table = table.merge(compare[["variant", "subset", "mae", "wape", "cov80"]], on=["variant", "subset"],
+                            how="left", suffixes=("", "_cmp"))
+        table.loc[table["variant"] == "seasonal_naive", "cov80_cmp"] = np.nan
     for subset in ("all", "event_days", "normal_days"):
         part = table[table["subset"] == subset]
         lines += [f"### {subset.replace('_', ' ')}", "",
-                  "| Variant | n | MAE | MAPE % | WAPE % | q10-q90 cov. % | q05-q95 cov. % | Pinball |",
-                  "|---|---:|---:|---:|---:|---:|---:|---:|"]
+                  "| Variant | n | MAE | MAPE % | WAPE % | q10-q90 cov. % | q05-q95 cov. % | Pinball |"
+                  + (f" MAE {compare_label} | WAPE % {compare_label} | q10-q90 % {compare_label} |" if compare is not None else ""),
+                  "|---|---:|---:|---:|---:|---:|---:|---:|" + ("---:|---:|---:|" if compare is not None else "")]
         for r in part.itertuples():
             fmt = lambda v, d=1: "-" if pd.isna(v) else f"{v:,.{d}f}"
             lines.append(f"| {LABELS.get(r.variant, r.variant)} | {r.n:,} | {fmt(r.mae, 0)} | {fmt(r.mape)} | {fmt(r.wape)} | "
-                         f"{fmt(r.cov80)} | {fmt(r.cov90)} | {fmt(r.pinball, 0)} |")
+                         f"{fmt(r.cov80)} | {fmt(r.cov90)} | {fmt(r.pinball, 0)} |"
+                         + (f" {fmt(r.mae_cmp, 0)} | {fmt(r.wape_cmp)} | {fmt(r.cov80_cmp)} |" if compare is not None else ""))
         lines.append("")
     return "\n".join(lines)
 
@@ -99,7 +106,8 @@ def match_day_chart(results: pd.DataFrame, path: Path) -> str:
     return f"Match day chart: {events.iloc[0]['title']} on {match_day:%Y-%m-%d}."
 
 
-def write_report(results: pd.DataFrame, table: pd.DataFrame, out_dir: str, model: str, start, end) -> None:
+def write_report(results: pd.DataFrame, table: pd.DataFrame, out_dir: str, model: str, start, end,
+                 compare: pd.DataFrame | None = None, compare_label: str = "") -> None:
     out = Path(out_dir)
     ids = sorted(results["station_id"].unique().tolist())
     covariates = clickhouse.query_df(
@@ -123,10 +131,11 @@ at a linked venue. The seasonal naive baseline has no quantiles, so its coverage
 MAPE is dominated by station-days with near-zero entries (closures: a station's minimum day is 3 entries), so
 WAPE (sum of absolute errors over sum of actuals) is the fairer headline. Only 9 station-days carry an event flag in
 this window (venue stations only, events_history is hand-built), so the event-day rows are an anecdote, not a
-statistic: with all covariates Timestral does worse than seasonal naive on coverage there, and the match-day
-chart shows the 8 April spike (26k entries against a q50 of 15.7k) falling far above q90.
+statistic. With the 209M model all nine fall inside q10-q90 when events are known and only 22-33% do
+without them; the 8 April PSG match (26k entries) is caught by the band, while the 3 April spike (26k, no
+logged event) is missed.
 
-{markdown_table(table)}
+{markdown_table(table, compare, compare_label)}
 ## Five worst station-days (Timestral, all covariates)
 
 {worst_days(results, covariates, names)}

@@ -155,6 +155,7 @@ def main() -> None:
     p.add_argument("--model", default="28M", help="28M or 209M")
     p.add_argument("--chunk-days", type=int, default=28)
     p.add_argument("--max-stations", type=int, default=100, help="cap for --stations all")
+    p.add_argument("--compare-run", help="run_id of an earlier run (other model size) shown as extra columns")
     p.add_argument("--no-ablation", action="store_true")
     p.add_argument("--no-store", action="store_true")
     p.add_argument("--no-report", action="store_true")
@@ -178,7 +179,12 @@ def main() -> None:
     if not args.no_report:
         from backtest.report import write_report
 
-        write_report(results, table, args.out_dir, args.model, args.start, args.end)
+        compare, label = None, ""
+        if args.compare_run:
+            compare = clickhouse.query_df("SELECT variant, subset, mae, wape, cov80, model_size FROM backtest_metrics "
+                                          "WHERE run_id = {r:String}", {"r": args.compare_run})
+            label = compare["model_size"].iloc[0]
+        write_report(results, table, args.out_dir, args.model, args.start, args.end, compare, label)
 
 
 if __name__ == "__main__":
