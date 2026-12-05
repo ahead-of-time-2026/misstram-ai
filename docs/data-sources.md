@@ -59,6 +59,12 @@ The team token is held by Lenny: ask him for `PRIM_API_KEY` and put it in your l
 - Fallback if no token in time: hard-code 3 A→B itineraries for the demo scenario.
 - Traffic info (disruptions) is **real time only**: no history, so disruptions are handled by redistribution, not by Timestral (see `docs/architecture.md`).
 
+## Our ClickHouse Cloud service
+- Use **port 443** (HTTPS): the venue Wi-Fi blocks 8443 and 9440. Checked: `SELECT version()` → 26.6.
+- No Timestral function exists in `system.functions` of our service → forecasting runs in the Python service,
+  which reads from and writes to ClickHouse.
+- Mistral SDK v3: import with `from mistralai.client import Mistral` (`from mistralai import Mistral` fails).
+
 ## Datasets preloaded on the hackathon ClickHouse cluster (backup / validation)
 Preloaded: M5, ClickStack telemetry, ercot, solar_1h, wind_farms_hourly, electricity_15min, weatherbench_hourly,
 taxi_1h, uber_tlc_hourly, exchange_rate, ClickPy (sql-clickhouse.clickhouse.com, user `demo`).

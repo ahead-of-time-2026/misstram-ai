@@ -20,7 +20,7 @@ MISTRAL_LARGE_MODEL = os.getenv("MISTRAL_LARGE_MODEL", "mistral-large-4-0")
 MISTRAL_SMALL_MODEL = os.getenv("MISTRAL_SMALL_MODEL", "mistral-small-latest")
 
 CLICKHOUSE_HOST = os.getenv("CLICKHOUSE_HOST", "")
-CLICKHOUSE_PORT = int(os.getenv("CLICKHOUSE_PORT", "8443"))
+CLICKHOUSE_PORT = int(os.getenv("CLICKHOUSE_PORT", "443"))
 CLICKHOUSE_USER = os.getenv("CLICKHOUSE_USER", "default")
 CLICKHOUSE_PASSWORD = os.getenv("CLICKHOUSE_PASSWORD", "")
 
