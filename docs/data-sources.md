@@ -32,7 +32,13 @@ Surface network (bus/tram) also exists per line (not per stop): `validations-res
 - GBFS status: https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/station_status.json
   (1,525 stations; `num_bikes_available`, `num_docks_available`, `num_bikes_available_types`, `is_renting`, `is_returning`)
 - Station info (names, coords, capacity): same base URL, `station_information.json`
-- ❌ **No history in open data** → no backtest possible. Use it only as "availability now" at origin/destination,
+- ❌ **No official history** (checked data.gouv.fr, opendata.paris.fr, IDFM, PRIM).
+- ⚠️ **Community archive**: https://github.com/lovasoa/historique-velib-opendata — every 15 min, all stations,
+  **Dec 2019 → 9 Apr 2021 only** (collector stopped), `stations.zip` 236 MB in the release "new".
+  Columns: `date, capacity, available_mechanical, available_electrical, station_name, station_geo, operative`.
+  Covid years (lockdowns, curfews, few events) → usable to validate a Vélib forecasting method, not as recent context.
+- Live option: snapshot GBFS into ClickHouse every minute from now on (cheap) for short-horizon forecasts.
+- Previous note: Use it only as "availability now" at origin/destination,
   or snapshot it into ClickHouse every minute from now on.
 
 ## ✅ Paris events — future only
