@@ -100,12 +100,13 @@ Ten scenarios (match or not, rain, holiday, disruption; traveler and operator si
 
 | | Result |
 |---|---|
-| Average judge score | 4.20 / 5 (nine scenarios scored 4-5, one empty answer scored 1) |
-| Cost per run | about 0.007-0.013 EUR (0.0935 EUR for the 10 runs) |
-| Latency per run | 29-71 s |
-| Crowd numbers in that table | stubbed (`USE_STUBS=true`): it checks agent behavior, not forecast accuracy |
+| Average judge score | 4.40 / 5 on live Timestral forecasts (operator answers 5/5; traveler answers 3-5, mostly for not stating the trade-off between routes) |
+| Rule checks | all passed: disrupted lines avoided, operator actions pending until a human decides, ranges shown |
+| Cost per run | about 0.005-0.010 USD (0.0734 USD for the 10 runs, agents only) |
+| Latency per run | 26-56 s |
 
-The scenario `disruption_rain_operator` returned an empty answer in that run; we report it as it is.
+Demo scenario (`make demo`): after a line 9 incident is injected, the line 9 routes are rejected and the ranking moves
+to line 10 alternatives; the operator gets proposals with an option sized for the q90 and one at the median.
 
 ### ClickHouse scale
 All data lives in ClickHouse, and SQL does the aggregation, the hourly split and the nearby-station search
@@ -193,8 +194,10 @@ their sources in `backtest/disruption_impact.md`. Details of each source: [`docs
 - The backtest uses observed weather for the target day (archived forecasts do not exist), which flatters the
   covariate variants slightly. The q10-q90 band covers 83 % of days, close to its nominal 80 %, but only 9 event
   station-days fall in the window. The worst misses are La Défense on bank holidays and unlogged closures.
-- An agent run takes about 30 to 70 seconds because of the LLM calls.
-- The evaluation judge is a small model, and the scenario table uses stubbed crowd numbers.
+- An agent run takes about 25 to 55 seconds, mostly Mistral Large 4 reasoning on the plan, forecast choice and critic.
+- The evaluation judge is a small model and tends to be lenient.
+- Event hours from `events_upcoming` are stored in UTC and read as Paris time in the hourly split (1 h shift).
+- Live PRIM disruptions whose station names do not match ours are logged and skipped.
 
 ## What we built during the event
 
