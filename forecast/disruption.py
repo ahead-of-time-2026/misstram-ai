@@ -47,10 +47,21 @@ def _station_id(client, value) -> int:
     return int(df.station_id.iloc[0])
 
 
+def _line_label(client, line) -> str:
+    """Match the label used in stations.lines ('METRO 9', 'RER A', 'TRAM 1'); a bare '9' means 'METRO 9'."""
+    line = str(line).strip()
+    df = client.query_df(
+        "SELECT DISTINCT arrayJoin(lines) AS l FROM stations WHERE l IN ({a:String}, {b:String}) ORDER BY l",
+        parameters={"a": line, "b": f"METRO {line}"})
+    if df.empty:
+        raise ValueError(f"No station serves line {line!r}")
+    return line if line in set(df.l) else str(df.l.iloc[0])
+
+
 def _params(client, run_id: str, disruption: dict, radius_m: float) -> dict:
     return {
         "run_id": run_id,
-        "line": str(disruption["line"]),
+        "line": _line_label(client, disruption["line"]),
         "from_station": _station_id(client, disruption.get("from_station")),
         "to_station": _station_id(client, disruption.get("to_station")),
         "radius_m": float(radius_m),
@@ -70,6 +81,8 @@ def redirected_travelers(flows: pd.DataFrame) -> pd.DataFrame:
     by the Waze-effect cap.
     """
     columns = ["station_id", "target_day", "target_hour", "redirected_q50", "redirected_q90", "from_stations"]
+    if flows.empty:
+        return pd.DataFrame(columns=columns)
     nearby = flows[flows["kind"] == "nearby"]
     rows = []
     for (dst, day, hour), grp in nearby.groupby(["dst", "target_day", "target_hour"]):
@@ -92,7 +105,7 @@ def apply_disruption(run_id: str, disruption: dict, radius_m: float = RADIUS_M, 
     """
     client = client or clickhouse.get_client()
     params = _params(client, run_id, disruption, radius_m)
-    adjusted = client.query_df(_call("redistribution_adjusted"), parameters=params)[FORECAST_COLUMNS]
+    adjusted = client.query_df(_call("redistribution_adjusted"), parameters=params).reindex(columns=FORECAST_COLUMNS)
     flows = client.query_df(_call("redistribution_flows"), parameters=params)
     if not adjusted.empty:
         client.insert_df("forecasts", adjusted)

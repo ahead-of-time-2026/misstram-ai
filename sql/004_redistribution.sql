@@ -47,7 +47,7 @@ WITH
     candidates AS
     (
         SELECT c.station_id AS src, c.target_day AS target_day, c.target_hour AS target_hour, c.moved AS moved,
-               t.station_id AS dst, b.q[11] AS dst_q50
+               t.station_id AS dst, arrayElement(b.q, 11) AS dst_q50
         FROM closed AS c
         INNER JOIN stations AS t ON c.n_lines = 1 AND NOT has(t.lines, {line:String})
              AND geoDistance(c.lon, c.lat, t.lon, t.lat) <= {radius_m:Float64}
@@ -55,13 +55,18 @@ WITH
              AND b.target_day = c.target_day AND b.target_hour = c.target_hour
         WHERE t.station_id NOT IN (SELECT station_id FROM seg)
     ),
-    nearby AS
+    weighted AS
     (
-        SELECT src, dst, target_day, target_hour, 'nearby' AS kind,
-               dst_q50 / sum(dst_q50) OVER (PARTITION BY src, target_day, target_hour) AS weight,
-               arrayMap(x -> x * weight, moved) AS moved
+        SELECT src, dst, target_day, target_hour, moved,
+               dst_q50 / sum(dst_q50) OVER (PARTITION BY src, target_day, target_hour) AS weight
         FROM candidates
         WHERE dst_q50 > 0
+    ),
+    nearby AS
+    (
+        SELECT src, dst, target_day, target_hour, 'nearby' AS kind, weight,
+               arrayMap(x -> x * weight, moved) AS moved_share
+        FROM weighted
     ),
     same_station AS
     (
@@ -69,7 +74,7 @@ WITH
                toFloat64(1) AS weight, moved
         FROM closed WHERE n_lines > 1
     )
-SELECT src, dst, target_day, target_hour, kind, weight, moved FROM nearby
+SELECT src, dst, target_day, target_hour, kind, weight, moved_share AS moved FROM nearby
 UNION ALL
 SELECT src, dst, target_day, target_hour, kind, weight, moved FROM same_station;
 
