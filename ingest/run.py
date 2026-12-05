@@ -1,4 +1,4 @@
-"""Ingest entry point: uv run python -m ingest.run [download|schema|stations|ridership|profiles|check]
+"""Ingest entry point: uv run python -m ingest.run [download|schema|ridership|profiles|stations|check]
 
 With no argument it runs everything in order. Downloads go to the git-ignored data/ folder.
 """
@@ -36,9 +36,9 @@ def check() -> None:
 STEPS = {
     "download": download.run,
     "schema": create_schema,
-    "stations": stations.run,
     "ridership": ridership.run,
     "profiles": profiles.run,
+    "stations": stations.run,  # after ridership: unmatched ids are matched by name
     "check": check,
 }
 

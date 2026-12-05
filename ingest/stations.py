@@ -1,4 +1,7 @@
 """Station coordinates and lines from the IDFM station location dataset."""
+import re
+import unicodedata
+
 import httpx
 import pandas as pd
 
@@ -36,6 +39,38 @@ def build(records: list[dict]) -> pd.DataFrame:
     )
 
 
+def name_key(name: str) -> str:
+    """'Châtelet - Les Halles' -> 'chateletleshalles' (accents, case, punctuation dropped)."""
+    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]", "", ascii_name.lower())
+
+
+def name_fallback(unmatched: pd.DataFrame, stations: pd.DataFrame) -> pd.DataFrame:
+    """Give ridership ids missing from the location dataset the position and lines of the
+    station with the same name: exact normalised name, else a unique name containing the other.
+    `unmatched` has station_id and station_name; the result is shaped like `stations`."""
+    keys = stations["name"].map(name_key)
+    rows = []
+    for station_id, name in zip(unmatched["station_id"], unmatched["station_name"]):
+        key = name_key(name)
+        if len(key) < 5:
+            continue
+        hit = stations[keys == key]
+        if hit.empty:
+            hit = stations[keys.map(lambda k: key in k or (len(k) >= 5 and k in key))]
+        if len(hit) == 1:
+            row = hit.iloc[0].to_dict()
+            row.update(station_id=int(station_id), name=name.strip())
+            rows.append(row)
+    return pd.DataFrame(rows, columns=list(stations.columns))
+
+
+def unmatched_ridership() -> pd.DataFrame:
+    return get_client().query_df(
+        "SELECT station_id, any(station_name) AS station_name FROM ridership_daily "
+        "WHERE station_id NOT IN (SELECT station_id FROM stations) GROUP BY station_id")
+
+
 def match_report() -> str:
     """Join rate between ridership station ids and stations, by station and by entries."""
     sql = """
@@ -56,4 +91,8 @@ def run() -> None:
     client = get_client()
     client.command("TRUNCATE TABLE stations")
     client.insert_df("stations", df)
-    print(f"stations: {len(df)} rows")
+    print(f"stations: {len(df)} rows from the location dataset")
+    extra = name_fallback(unmatched_ridership(), df)
+    if len(extra):
+        client.insert_df("stations", extra)
+        print(f"stations: {len(extra)} ids added by name match: {', '.join(extra['name'])}")
