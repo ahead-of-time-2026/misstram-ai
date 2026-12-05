@@ -57,9 +57,13 @@ def make_plan(recorder: RunRecorder, side: str, request: dict) -> list[PlanStep]
 
 
 def decide_forecast(recorder: RunRecorder, at: datetime, candidate_ids: list[str], context: ContextReport,
-                    disruption: DisruptionReport) -> ForecastRequest:
-    """Mistral Large chooses stations, horizon, model size and covariates through a tool call."""
-    allowed = list(dict.fromkeys(candidate_ids + context.event_station_ids))
+                    disruption: DisruptionReport, area_ids: list[str] | None = None) -> ForecastRequest:
+    """Mistral Large chooses stations, horizon, model size and covariates through a tool call.
+
+    `area_ids` are the stations around a disrupted segment: the redistribution needs them in the same run.
+    """
+    area_ids = area_ids or []
+    allowed = list(dict.fromkeys(candidate_ids + context.event_station_ids + area_ids))
 
     def offline_args() -> dict:
         return {"station_ids": allowed, "start": at.date().isoformat(), "horizon_days": 1,
@@ -68,16 +72,19 @@ def decide_forecast(recorder: RunRecorder, at: datetime, candidate_ids: list[str
                 "reason": "Leg and event stations for the target day"}
 
     facts = {"target_time": at, "candidate_station_ids": candidate_ids,
-             "event_station_ids": context.event_station_ids, "drivers": context.drivers + disruption.drivers,
+             "event_station_ids": context.event_station_ids, "disruption_area_station_ids": area_ids, "drivers": context.drivers + disruption.drivers,
              "covariates": context.covariates.model_dump(mode="json")}
     with tracing.span("orchestrator.decide_forecast", input=facts, as_type="agent") as obs:
         calls = llm.call_tool(recorder, "orchestrator", config.MISTRAL_LARGE_MODEL,
                               llm.prompt("orchestrator_forecast"), facts, tools.FORECAST_TOOL, offline_args)
         request = ForecastRequest.model_validate(calls[0] if calls else offline_args())
-        # Guardrail: only known stations; every leg station must be forecast or the route cannot be scored.
+        # Guardrail: only known stations; every leg station must be forecast or the route cannot be scored,
+        # and every station around a disrupted segment must be forecast or the load cannot be moved.
         chosen = [sid for sid in request.station_ids if sid in allowed]
-        missing = [sid for sid in candidate_ids if sid not in chosen]
+        missing = [sid for sid in dict.fromkeys(candidate_ids + area_ids) if sid not in chosen]
         request.station_ids = chosen + missing
+        # The hourly split (sql/003_hourly.sql) reads the with-event forecast; without an event the covariate is 0.
+        request.with_events = True
         if obs is not None:
             obs.update(output={**request.model_dump(mode="json"), "added_by_guardrail": missing})
     recorder.output("orchestrator.forecast_request", request)
@@ -94,7 +101,8 @@ def _apply_stub_redistribution(crowd: dict[str, StationForecast], adjustments: l
 
 
 def _forecast_and_redistribute(recorder, at, candidate_ids, context, disruption):
-    request = decide_forecast(recorder, at, candidate_ids, context, disruption)
+    area_ids = tools.disruption_area(recorder, disruption.active) if disruption.redistribute else []
+    request = decide_forecast(recorder, at, candidate_ids, context, disruption, area_ids)
     forecast_run_id = tools.run_forecast(recorder, request)
     adjustments = []
     if disruption.redistribute:
@@ -126,7 +134,8 @@ def run_traveler(request: RouteRequest) -> RouteResponse:
                                      for sid in (leg["from_station_id"], leg["to_station_id"])))
         crowd, _ = _forecast_and_redistribute(recorder, at, leg_ids, context, disruption)
 
-        scored = _score_candidates(candidates, crowd, set(disruption.affected_lines))
+        scored = _score_candidates(candidates, crowd,
+                                   {subagents.normalize_line(line) for line in disruption.affected_lines})
         verdict = subagents.critic_agent(
             recorder, {"side": "traveler", "disrupted_lines": disruption.affected_lines,
                        "max_relative_width": subagents.MAX_RELATIVE_WIDTH, "candidates": scored},
@@ -163,7 +172,8 @@ def _score_candidates(candidates: list[dict], crowd: dict[str, StationForecast],
                 "legs": legs, "crowd_q10": round(max(q10s), 2), "crowd_q50": round(max(q50s), 2),
                 "crowd_q90": round(max(q90s), 2),
                 "relative_width": round(subagents.relative_width(max(q10s), max(q50s), max(q90s)), 2),
-                "uses_disrupted_line": any(leg["line"] in disrupted for leg in candidate["legs"])})
+                "uses_disrupted_line": any(subagents.normalize_line(leg["line"]) in disrupted
+                                           for leg in candidate["legs"])})
     return scored
 
 
@@ -211,14 +221,20 @@ def run_operator(trigger) -> list[Proposal]:
         crowd, adjustments = _forecast_and_redistribute(recorder, at, [], context, disruption)
 
         redirected = _redirected_per_station(adjustments, crowd)
-        alternatives = _alternative_lines(adjustments)
-        facts = [subagents.operator_facts(station, _normal_hour(station), redirected.get(sid, 0), window,
+        alternatives = _alternative_lines(adjustments, crowd, disruption.affected_lines)
+        watched = _stations_to_act_on(crowd, redirected, context.event_station_ids)
+        facts = [subagents.operator_facts(crowd[sid], _normal_hour(crowd[sid]), redirected.get(sid, 0), window,
                                           disruption.affected_lines, alternatives)
-                 for sid, station in crowd.items()]
+                 for sid in watched]
         verdict = subagents.critic_agent(recorder, {"side": "operator", "stations": facts,
                                                     "disrupted_lines": disruption.affected_lines}, [])
-        draft = subagents.operator_drafter(recorder, facts, context.drivers + disruption.drivers)
-        proposals = _final_operator_call(recorder, draft, facts, verdict)
+        if facts:
+            draft = subagents.operator_drafter(recorder, facts, context.drivers + disruption.drivers)
+            proposals = _final_operator_call(recorder, draft, facts, verdict)
+        else:
+            proposals = []
+        if not proposals:
+            proposals = [_monitoring_proposal(recorder, crowd, window)]
         if root is not None:
             root.update(output=[p.model_dump(mode="json") for p in proposals], metadata={"run_id": recorder.run_id})
     recorder.finish()
@@ -226,17 +242,57 @@ def run_operator(trigger) -> list[Proposal]:
     return proposals
 
 
-def _alternative_lines(adjustments: list[dict]) -> list[str]:
-    """Lines that receive the redistributed load, when the redistribution names them."""
-    lines: list[str] = []
+ACTION_RATIO_Q90 = 1.2  # q90 above 1.2x normal: worth an operator's look
+MAX_PROPOSALS = 4
+
+
+def _stations_to_act_on(crowd: dict[str, StationForecast], redirected: dict[str, int],
+                        event_ids: list[str]) -> list[str]:
+    """Stations that receive redirected load, host an event or are forecast well above normal (busiest first)."""
+    keep = [sid for sid, s in crowd.items()
+            if redirected.get(sid, 0) > 0 or s.ratio_q90 >= ACTION_RATIO_Q90 or (sid in event_ids and s.ratio_q90 > 1)]
+    keep.sort(key=lambda sid: (redirected.get(sid, 0), crowd[sid].ratio_q90), reverse=True)
+    return keep[:MAX_PROPOSALS]
+
+
+def _alternative_lines(adjustments: list[dict], crowd: dict[str, StationForecast], disrupted) -> list[str]:
+    """Lines serving the stations that receive the redistributed load, without the disrupted ones."""
+    closed = {subagents.normalize_line(line) for line in disrupted}
+    lines = set()
     for item in adjustments:
-        value = item.get("to_lines") or item.get("to_line") or []
-        lines += [str(v) for v in ([value] if isinstance(value, str) else value)]
-    return sorted(set(lines))
+        station = crowd.get(str(item.get("station_id")))
+        for label in (station.lines if station else []):
+            if subagents.normalize_line(label) not in closed:
+                lines.add(subagents.normalize_line(label).upper())
+    return sorted(lines)
 
 
 def _normal_hour(station: StationForecast) -> float:
+    if station.normal_hour:
+        return station.normal_hour
     return station.entries_hour_q50 / station.ratio_q50 if station.ratio_q50 else 0.0
+
+
+def _monitoring_proposal(recorder: RunRecorder, crowd: dict[str, StationForecast], window: str) -> Proposal:
+    """Explicit "no action needed" answer: one `staff` proposal to keep watching the busiest forecast station.
+
+    The operator view always shows something to approve or reject, and the numbers are still Timestral's.
+    """
+    busiest = max(crowd.values(), key=lambda s: s.ratio_q90, default=None)
+    station = busiest.name if busiest else "Network"
+    proposal = Proposal(
+        proposal_id=str(uuid.uuid4()), run_id=recorder.run_id, kind="staff",
+        title="No action needed: keep monitoring",
+        details=f"No station needs extra trains or messages for {window}. Busiest forecast: {station}.",
+        forecast=ProposalForecast(station=station, ratio_q50=round(busiest.ratio_q50, 2) if busiest else 0.0,
+                                  ratio_q90=round(busiest.ratio_q90, 2) if busiest else 0.0),
+        options=[ProposalOption(cover="q90", action=f"Usual staff, watch {station}",
+                                expected_entries=round(busiest.entries_hour_q90) if busiest else 0),
+                 ProposalOption(cover="q50", action="No change",
+                                expected_entries=round(busiest.entries_hour_q50) if busiest else 0)],
+        recommended="q50", max_redirected=0, risk="Forecast within the usual range.", status="pending")
+    recorder.output("orchestrator.final", [proposal.model_dump(mode="json")])
+    return proposal
 
 
 def _redirected_per_station(adjustments: list[dict], crowd: dict[str, StationForecast]) -> dict[str, int]:
