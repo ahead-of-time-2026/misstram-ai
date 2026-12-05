@@ -4,6 +4,8 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
+# Timestral checkpoints stall through the Xet transfer backend on some networks; plain HTTP works.
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
 
 def _flag(name: str, default: bool) -> bool:
