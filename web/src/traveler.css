@@ -103,9 +103,28 @@
 @keyframes remplit { 0% { background: var(--trait); } 30%, 100% { background: var(--encre); } }
 @keyframes remplit-orange { 0% { background: var(--trait); } 30%, 100% { background: var(--charge); } }
 @media (prefers-reduced-motion: reduce) { .telephone .cherche, .telephone .cherche-jauge i { animation: none; } .telephone .cherche-jauge i { background: var(--encre); } }
-/* During the search the tram crosses its whole rail once, and the inspector hops three times: finite, under 1.1 s. */
-.telephone .cherche .tram { animation: traverse 1.05s cubic-bezier(.45, 0, .3, 1) both; }
-@keyframes traverse { from { left: -64px; } to { left: calc(100% + 8px); } }
-.telephone .cherche .saute { display: block; animation: hop .34s cubic-bezier(.3, 0, .3, 1) 3 both; }
-@keyframes hop { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-7px); } }
-@media (prefers-reduced-motion: reduce) { .telephone .cherche .tram, .telephone .cherche .saute { animation: none; } .telephone .cherche .tram { left: calc(50% - 28px); } }
+/* --- the search scene: one rail, the tram pulls in, MissTram hops aboard, the tram leaves (1.6 s, finite) ---------- */
+.telephone .quai { position: relative; width: 100%; height: 72px; overflow: hidden; }
+.telephone .quai::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: var(--trait-fort); }
+.telephone .convoi { position: absolute; bottom: 3px; left: calc(50% - 42px); z-index: 2; animation: convoi 1.6s both; }
+.telephone .convoi svg { display: block; }
+.telephone .voyageur-chat { position: absolute; bottom: 3px; left: calc(50% - 82px); z-index: 1; animation: monte-a-bord 1.6s both; }
+.telephone .voyageur-chat canvas { display: block; }
+.telephone .passager { animation: allume 1.6s steps(1) both; }
+@keyframes convoi {
+  0% { transform: translateX(-260px); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  30% { transform: translateX(0); }
+  62% { transform: translateX(0); animation-timing-function: cubic-bezier(.6, 0, .9, .4); }
+  100% { transform: translateX(320px); }
+}
+@keyframes monte-a-bord {
+  0%, 32% { transform: translate(0, 0); }
+  37% { transform: translate(0, 2px) scaleY(.88); animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+  46% { transform: translate(26px, -24px); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  56%, 100% { transform: translate(50px, 52px); }
+}
+@keyframes allume { 0%, 54% { opacity: 0; } 55%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .telephone .convoi, .telephone .passager { animation: none; }
+  .telephone .voyageur-chat { display: none; }
+}

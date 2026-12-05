@@ -86,7 +86,7 @@ function Phone({ lang, setLang }) {
   useEffect(() => {
     setSearching(true); setRuns((x) => x + 1);
     const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const id = setTimeout(() => setSearching(false), calm ? 250 : 1100);
+    const id = setTimeout(() => setSearching(false), calm ? 300 : 1650);
     return () => clearTimeout(id);
   }, [searchKey]);
 
@@ -235,9 +235,10 @@ function Phone({ lang, setLang }) {
               )}
               {searching ? (
                 <div className="cherche" role="status" aria-live="polite">
-                  <div className="cherche-scene">
-                    <span className="saute"><MissTram size={48} talking={runs} /></span>
-                    <Tram run={runs} size={2} />
+                  {/* The tram pulls in, MissTram hops aboard (a window lights up), the tram leaves with the search. */}
+                  <div className="quai" key={runs} aria-hidden="true">
+                    <span className="voyageur-chat"><MissTram size={36} /></span>
+                    <span className="convoi"><Tram bare size={3} /></span>
                   </div>
                   <p>{t("MissTram contrôle l'affluence de chaque gare…", "MissTram is checking the crowd at every station…")}</p>
                   <span className="cherche-jauge" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <i key={i} style={{ animationDelay: `${i * 160}ms` }} />)}</span>
