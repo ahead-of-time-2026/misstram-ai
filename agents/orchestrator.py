@@ -211,7 +211,9 @@ def run_operator(trigger) -> list[Proposal]:
         crowd, adjustments = _forecast_and_redistribute(recorder, at, [], context, disruption)
 
         redirected = _redirected_per_station(adjustments, crowd)
-        facts = [subagents.operator_facts(station, _normal_hour(station), redirected.get(sid, 0), window)
+        alternatives = _alternative_lines(adjustments)
+        facts = [subagents.operator_facts(station, _normal_hour(station), redirected.get(sid, 0), window,
+                                          disruption.affected_lines, alternatives)
                  for sid, station in crowd.items()]
         verdict = subagents.critic_agent(recorder, {"side": "operator", "stations": facts,
                                                     "disrupted_lines": disruption.affected_lines}, [])
@@ -222,6 +224,15 @@ def run_operator(trigger) -> list[Proposal]:
     recorder.finish()
     tracing.flush()
     return proposals
+
+
+def _alternative_lines(adjustments: list[dict]) -> list[str]:
+    """Lines that receive the redistributed load, when the redistribution names them."""
+    lines: list[str] = []
+    for item in adjustments:
+        value = item.get("to_lines") or item.get("to_line") or []
+        lines += [str(v) for v in ([value] if isinstance(value, str) else value)]
+    return sorted(set(lines))
 
 
 def _normal_hour(station: StationForecast) -> float:

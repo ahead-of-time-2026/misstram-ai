@@ -42,5 +42,23 @@ class NumberGuardTest(unittest.TestCase):
         self.assertFalse(only_known_numbers("Jusqu'à 2,41 fois plus de monde.", facts))
 
 
+class DisruptedLineGuardTest(unittest.TestCase):
+    def test_extra_trains_on_disrupted_line_are_rewritten_to_alternative_lines(self):
+        from agents.handoffs import OperatorDraft, ProposalText
+        from agents.subagents import enforce_no_disrupted_line, relies_on_disrupted_line
+
+        item = {"station_id": "s1", "station": "Bercy", "window": "22:00-23:30", "extra_trains_q90": 2,
+                "extra_trains_q50": 1, "ratio_q90": 1.8, "disrupted_lines": ["9"], "alternative_lines": ["6", "14"]}
+        bad = ProposalText(kind="extra_trains", station_id="s1", title="Peak", details="Line 9 is busy",
+                           action_q90="Request 2 extra trains on Line 9", action_q50="Request 1 extra train on ligne 9",
+                           recommended="q90", risk="Up to 1.8x")
+        draft = OperatorDraft(proposals=[bad])
+        self.assertEqual(enforce_no_disrupted_line(draft, {"s1": item}, []), ["s1"])
+        fixed = draft.proposals[0]
+        self.assertFalse(relies_on_disrupted_line(fixed.action_q90 + fixed.action_q50, ["9"]))
+        self.assertIn("line 6, 14", fixed.action_q90)
+        self.assertFalse(relies_on_disrupted_line("Line 14 and RER A", ["9"]))
+
+
 if __name__ == "__main__":
     unittest.main()
